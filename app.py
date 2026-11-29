@@ -1935,25 +1935,7 @@ Official reference:
                 st.write(
                     f"**Incorrect answers:** {len(questions) - score}"
                 )
-                if percentage >= 80:
-                  st.markdown(
-    '<div style="background-color:#E3F2FD;color:#0D47A1;'
-    'padding:14px;border-radius:10px;font-size:16px;'
-    'font-weight:800;border:2px solid #1565C0;">'
-    '🌟 Excellent! Outstanding knowledge. Keep up the great work!'
-    '</div>',
-    unsafe_allow_html=True
-)
-                elif percentage >= 60:
-                    st.markdown(
-    '<div style="background-color:#E8F5E9;color:#1B5E20;'
-    'padding:14px;border-radius:10px;font-size:16px;'
-    'font-weight:800;border:2px solid #2E7D32;">'
-    '👍 Good performance! Keep learning.'
-    '</div>',
-    unsafe_allow_html=True
-)    
-               
+          
                 if percentage == 100:
                     message = "🏆 Perfect Score! You have mastered this topic."
                     bg = "#FFF3CD"
