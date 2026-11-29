@@ -1879,7 +1879,13 @@ Official reference:
                 st.subheader("Your Quiz Result")
                 st.metric("Score", f"{score}/10")
                 st.metric("Percentage", f"{percentage:.0f}%")
+                st.write(
+                    f"**Correct answers:** {score} / {len(questions)}"
+                )
 
+                st.write(
+                    f"**Incorrect answers:** {len(questions) - score}"
+                )
                 if percentage >= 80:
                     st.success("Excellent! Outstanding knowledge.")
                 elif percentage >= 60:
