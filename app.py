@@ -1991,11 +1991,16 @@ Official reference:
                     st.rerun()
 
     st.info(
-        "Educational content for pharmacy students and healthcare "
-        "professionals. Refer to current official guidelines and "
-        "regulatory documents for professional practice."
-    )
-
+        st.markdown(
+    '<div style="background-color:#E3F2FD;color:#0D47A1;'
+    'padding:12px 16px;border-radius:8px;font-size:14px;'
+    'font-weight:600;border-left:4px solid #1565C0;">'
+    'Educational content for pharmacy students and healthcare professionals. '
+    'Refer to current official guidelines and regulatory documents for professional practice.'
+    '</div>',
+    unsafe_allow_html=True
+)
+    
 elif page == "Research Dashboard":
 
     st.header("📊 Research Dashboard")
