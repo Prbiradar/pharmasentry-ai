@@ -1970,7 +1970,17 @@ Official reference:
 )
                 for i, q in enumerate(questions):
 
-                    with st.expander(f"Question {i + 1}: {q[0]}"):
+                  st.markdown(
+    f'<div style="background:linear-gradient(90deg,#0D47A1,#1976D2);'
+    f'color:#FFFFFF;padding:12px 15px;border-radius:9px;'
+    f'font-size:15px;font-weight:700;'
+    f'border-left:5px solid #FFD166;margin:8px 0;">'
+    f'📝 Question {i + 1}: {q[0]}'
+    f'</div>',
+    unsafe_allow_html=True
+)
+
+with st.expander("View Answer and Explanation"):
 
                         correct_answer = q[1][q[2]]
 
