@@ -1961,26 +1961,28 @@ Official reference:
                 )
 
                 st.subheader("Answer Review")
+
                 st.markdown(
-    f'<div style="background-color:#E3F2FD;color:#0D47A1;'
-    'padding:12px;border-radius:8px;font-size:15px;font-weight:700;">'
-    f'📖 Keep practising and revise this topic: {topic}.'
-    '</div>',
-    unsafe_allow_html=True
-)
+                    f'<div style="background-color:#E3F2FD;color:#0D47A1;'
+                    'padding:12px;border-radius:8px;font-size:15px;font-weight:700;">'
+                    f'📖 Keep practising and revise this topic: {topic}.'
+                    '</div>',
+                    unsafe_allow_html=True
+                )
+
                 for i, q in enumerate(questions):
 
-                  st.markdown(
-    f'<div style="background:linear-gradient(90deg,#0D47A1,#1976D2);'
-    f'color:#FFFFFF;padding:12px 15px;border-radius:9px;'
-    f'font-size:15px;font-weight:700;'
-    f'border-left:5px solid #FFD166;margin:8px 0;">'
-    f'📝 Question {i + 1}: {q[0]}'
-    f'</div>',
-    unsafe_allow_html=True
-)
+                st.markdown(
+                        f'<div style="background:linear-gradient(90deg,#0D47A1,#1976D2);'
+                        f'color:#FFFFFF;padding:12px 15px;border-radius:9px;'
+                        f'font-size:15px;font-weight:700;'
+                        f'border-left:5px solid #FFD166;margin:8px 0;">'
+                        f'📝 Question {i + 1}: {q[0]}'
+                        f'</div>',
+                        unsafe_allow_html=True
+                    )
 
-with st.expander("View Answer and Explanation"):
+                    with st.expander("View Answer and Explanation"):
 
                         correct_answer = q[1][q[2]]
 
@@ -2008,13 +2010,14 @@ with st.expander("View Answer and Explanation"):
                         else:
                             st.error("Incorrect answer")
 
-                        if st.button("Retake Quiz"):
+                if st.button("Retake Quiz"):
                     for i in range(len(questions)):
                         key = f"pv_{topic}_{i}"
                         if key in st.session_state:
                             del st.session_state[key]
 
                     st.rerun()
+
     st.markdown(
         '<div style="background-color:#E3F2FD;color:#0D47A1;'
         'padding:12px 16px;border-radius:8px;font-size:14px;'
