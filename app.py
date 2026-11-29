@@ -1941,33 +1941,31 @@ Official reference:
                     st.info("Good performance! Keep learning.")
                 else:
                     st.warning("Keep practising and revise this topic.")
+               
                 if percentage == 100:
                     message = "🏆 Perfect Score! You have mastered this topic."
                     bg = "#FFF3CD"
                     fg = "#7A4B00"
-
                 elif percentage >= 80:
                     message = "🌟 Excellent! Outstanding knowledge. Keep up the great work!"
                     bg = "#E3F2FD"
                     fg = "#0D47A1"
-
                 elif percentage >= 60:
                     message = "👍 Good effort! Revise the incorrect answers to improve."
                     bg = "#E8F5E9"
                     fg = "#1B5E20"
-
                 else:
                     message = "📚 More practice is needed. Review the explanations and try again."
                     bg = "#FCE4EC"
                     fg = "#880E4F"
 
                 st.markdown(
-                    f'<div style="background-color:{bg};color:{fg};'
-                    'padding:14px;border-radius:10px;font-weight:700;'
-                    'font-size:16px;">'
+                    f'<div style="background-color:{bg};color:{fg};padding:14px;'
+                    'border-radius:10px;font-weight:700;font-size:16px;">'
                     f'{message}</div>',
                     unsafe_allow_html=True
                 )
+
                 st.subheader("Answer Review")
                 st.caption(f"📖 Revision focus: Review the explanations below for {topic}.")
                 for i, q in enumerate(questions):
