@@ -1879,6 +1879,27 @@ Official reference:
                 st.subheader("Your Quiz Result")
                 st.metric("Score", f"{score}/10")
                 st.metric("Percentage", f"{percentage:.0f}%")
+                if percentage >= 90:
+                    grade = "A+"
+                elif percentage >= 80:
+                    grade = "A"
+                elif percentage >= 70:
+                    grade = "B"
+                elif percentage >= 60:
+                    grade = "C"
+                else:
+                    grade = "Needs Improvement"
+
+                st.metric("Performance Grade", grade)
+                st.progress(int(percentage))
+                if percentage >= 90:
+                    st.success("🥇 Gold Achievement Badge")
+                elif percentage >= 75:
+                    st.info("🥈 Silver Achievement Badge")
+                elif percentage >= 60:
+                    st.info("🥉 Bronze Achievement Badge")
+                else:
+                    st.warning("🎯 Practice Badge - Keep Improving!")
                 st.write(
                     f"**Correct answers:** {score} / {len(questions)}"
                 )
@@ -1892,9 +1913,16 @@ Official reference:
                     st.info("Good performance! Keep learning.")
                 else:
                     st.warning("Keep practising and revise this topic.")
-
+                if percentage == 100:
+                    st.success("🏆 Perfect score! You have mastered this topic.")
+                elif percentage >= 80:
+                    st.info("🌟 Excellent understanding. Keep up the great work!")
+                elif percentage >= 60:
+                    st.info("👍 Good effort! Revise the incorrect answers to improve.")
+                else:
+                    st.warning("📚 More practice is needed. Review the explanations and try again.")
                 st.subheader("Answer Review")
-
+                st.caption(f"📖 Revision focus: Review the explanations below for {topic}.")
                 for i, q in enumerate(questions):
 
                     with st.expander(f"Question {i + 1}: {q[0]}"):
