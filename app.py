@@ -116,7 +116,15 @@ st.markdown("""
     font-weight: 700 !important;
     min-height: 45px;
 }
-
+/* Quiz Submit Button */
+.stFormSubmitButton button {
+    background-color: #1565C0 !important;
+    color: #FFFFFF !important;
+    border: 2px solid #90CAF9 !important;
+    border-radius: 10px !important;
+    font-weight: 800 !important;
+    min-height: 48px !important;
+}
 /* Sidebar */
 section[data-testid="stSidebar"] {
     background-color: #071A35;
