@@ -1967,7 +1967,13 @@ Official reference:
                 )
 
                 st.subheader("Answer Review")
-                st.caption(f"📖 Revision focus: Review the explanations below for {topic}.")
+                st.markdown(
+    f'<div style="background-color:#E3F2FD;color:#0D47A1;'
+    'padding:12px;border-radius:8px;font-size:15px;font-weight:700;">'
+    f'📖 Keep practising and revise this topic: {topic}.'
+    '</div>',
+    unsafe_allow_html=True
+)
                 for i, q in enumerate(questions):
 
                     with st.expander(f"Question {i + 1}: {q[0]}"):
