@@ -2072,71 +2072,71 @@ Official reference:
         '</div>',
         unsafe_allow_html=True
     )
+    
+    st.divider()
+    st.subheader("🏆 Daily Student Leaderboard")
 
-        st.divider()
-        st.subheader("🏆 Daily Student Leaderboard")
+    today = pd.Timestamp.now(
+        tz="Asia/Kolkata"
+    ).date().isoformat()
 
-        today = pd.Timestamp.now(
-            tz="Asia/Kolkata"
-        ).date().isoformat()
+    try:
+        response = (
+            supabase.table("daily_quiz_scores")
+            .select("student_name, score, percentage, achievement, created_at")
+            .eq("quiz_date", today)
+            .order("score", desc=True)
+            .order("created_at")
+            .execute()
+        )
 
-        try:
-            response = (
-                supabase.table("daily_quiz_scores")
-                .select("student_name, score, percentage, achievement, created_at")
-                .eq("quiz_date", today)
-                .order("score", desc=True)
-                .order("created_at")
-                .execute()
+        leaderboard_data = response.data or []
+
+        top_students = []
+        seen_students = set()
+
+        for student in leaderboard_data:
+            name_key = student["student_name"].strip().casefold()
+
+            if name_key not in seen_students:
+                seen_students.add(name_key)
+                top_students.append(student)
+
+            if len(top_students) == 10:
+                break
+
+        if top_students:
+            leaderboard_df = pd.DataFrame(top_students)
+
+            leaderboard_df.insert(
+                0,
+                "Rank",
+                range(1, len(leaderboard_df) + 1)
             )
 
-            leaderboard_data = response.data or []
+            leaderboard_df = leaderboard_df.rename(
+                columns={
+                    "student_name": "Student Name",
+                    "score": "Score",
+                    "percentage": "Percentage",
+                    "achievement": "Achievement"
+                }
+            )
 
-            top_students = []
-            seen_students = set()
+            st.dataframe(
+                leaderboard_df[
+                    ["Rank", "Student Name", "Score",
+                     "Percentage", "Achievement"]
+                ],
+                use_container_width=True,
+                hide_index=True
+            )
 
-            for student in leaderboard_data:
-                name_key = student["student_name"].strip().casefold()
+        else:
+            st.info("No quiz scores submitted today. Be the first to participate!")
 
-                if name_key not in seen_students:
-                    seen_students.add(name_key)
-                    top_students.append(student)
-
-                if len(top_students) == 10:
-                    break
-
-            if top_students:
-                leaderboard_df = pd.DataFrame(top_students)
-
-                leaderboard_df.insert(
-                    0,
-                    "Rank",
-                    range(1, len(leaderboard_df) + 1)
-                )
-
-                leaderboard_df = leaderboard_df.rename(
-                    columns={
-                        "student_name": "Student Name",
-                        "score": "Score",
-                        "percentage": "Percentage",
-                        "achievement": "Achievement"
-                    }
-                )
-
-                st.dataframe(
-                    leaderboard_df[
-                        ["Rank", "Student Name", "Score",
-                         "Percentage", "Achievement"]
-                    ],
-                    use_container_width=True,
-                    hide_index=True
-                )
-
-            else:
-                st.info("No quiz scores submitted today. Be the first to participate!")
-
-        except Exception:
-            st.warning("Leaderboard is temporarily unavailable.")
+    except Exception as e:
+        st.warning("Leaderboard is temporarily unavailable.")
 
 elif page == "Research Dashboard":
 
