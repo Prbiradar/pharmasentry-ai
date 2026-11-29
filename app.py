@@ -2005,7 +2005,7 @@ Official reference:
                             unsafe_allow_html=True
                         )
 
-                         if answers[i] == correct_answer:
+                        if answers[i] == correct_answer:
                             st.markdown(
                                 '<div style="background-color:#D1FAE5;color:#065F46;'
                                 'padding:9px 12px;border-radius:8px;font-weight:800;'
@@ -2021,7 +2021,7 @@ Official reference:
                                 '✗ Incorrect answer</div>',
                                 unsafe_allow_html=True
                             )
-
+      
                 if st.button("Retake Quiz"):
                     for i in range(len(questions)):
                         key = f"pv_{topic}_{i}"
