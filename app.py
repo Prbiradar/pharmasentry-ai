@@ -1940,7 +1940,14 @@ Official reference:
                 elif percentage >= 60:
                     st.info("Good performance! Keep learning.")
                 else:
-                    st.warning("Keep practising and revise this topic.")
+                    st.markdown(
+                        '<div style="background-color:#FCE4EC;color:#880E4F;'
+                        'padding:14px;border-radius:10px;font-size:16px;'
+                        'font-weight:800;">'
+                        '📚 Keep practising and revise this topic.'
+                        '</div>',
+                        unsafe_allow_html=True
+                    )
                
                 if percentage == 100:
                     message = "🏆 Perfect Score! You have mastered this topic."
