@@ -2008,11 +2008,12 @@ with st.expander("View Answer and Explanation"):
                         else:
                             st.error("Incorrect answer")
 
-                if st.button("Retake Quiz"):
+                        if st.button("Retake Quiz"):
                     for i in range(len(questions)):
                         key = f"pv_{topic}_{i}"
                         if key in st.session_state:
                             del st.session_state[key]
+
                     st.rerun()
     st.markdown(
         '<div style="background-color:#E3F2FD;color:#0D47A1;'
