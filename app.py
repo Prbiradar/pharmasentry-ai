@@ -1876,12 +1876,15 @@ Official reference:
                 use_container_width=True
             )
 
-        if submitted:
+            if submitted:
 
-            if any(answer is None for answer in answers):
+            if not student_name.strip():
+                st.warning("Please enter your name before submitting the quiz.")
+
+            elif any(answer is None for answer in answers):
                 st.warning("Please answer all 10 questions before submitting.")
 
-            else:
+            else:        
                 score = 0
 
                 for i, q in enumerate(questions):
