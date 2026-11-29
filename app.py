@@ -1921,7 +1921,7 @@ Official reference:
                         'font-size:18px;">🥉 Bronze Achievement Badge</div>',
                         unsafe_allow_html=True
                     )
-                 else:
+                else:
                     st.markdown(
                         '<div style="background-color:#FCE4EC;color:#880E4F;'
                         'padding:14px;border-radius:10px;font-weight:800;'
