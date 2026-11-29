@@ -1972,7 +1972,7 @@ Official reference:
 
                 for i, q in enumerate(questions):
 
-                st.markdown(
+                    st.markdown(
                         f'<div style="background:linear-gradient(90deg,#0D47A1,#1976D2);'
                         f'color:#FFFFFF;padding:12px 15px;border-radius:9px;'
                         f'font-size:15px;font-weight:700;'
@@ -2017,7 +2017,7 @@ Official reference:
                             del st.session_state[key]
 
                     st.rerun()
-
+         
     st.markdown(
         '<div style="background-color:#E3F2FD;color:#0D47A1;'
         'padding:12px 16px;border-radius:8px;font-size:14px;'
