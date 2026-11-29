@@ -1848,7 +1848,13 @@ Official reference:
         st.write("**Maximum marks:** 10")
 
         with st.form("pv_quiz_form"):
+            student_name = st.text_input(
+                "Enter Your Name",
+                max_chars=80,
+                placeholder="Enter your full name"
+            )
 
+            st.divider()
             answers = []
 
             for i, q in enumerate(questions):
