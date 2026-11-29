@@ -1974,9 +1974,24 @@ Official reference:
 
                         correct_answer = q[1][q[2]]
 
-                        st.write("Your answer:", answers[i])
-                        st.write("Correct answer:", correct_answer)
-                        st.write("Explanation:", q[3])
+                        st.markdown(
+                            f'<p style="color:#FFFFFF;font-size:15px;">'
+                            f'Your answer: {answers[i]}</p>',
+                            unsafe_allow_html=True
+                        )
+
+                        st.markdown(
+                            f'<p style="color:#86EFAC;font-size:15px;font-weight:700;">'
+                            f'Correct answer: {correct_answer}</p>',
+                            unsafe_allow_html=True
+                        )
+
+                        st.markdown(
+                            f'<div style="background-color:#E3F2FD;color:#0D47A1;'
+                            f'padding:10px;border-radius:8px;font-size:14px;">'
+                            f'<b>Explanation:</b> {q[3]}</div>',
+                            unsafe_allow_html=True
+                        )
 
                         if answers[i] == correct_answer:
                             st.success("Correct answer")
