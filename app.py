@@ -1901,13 +1901,33 @@ Official reference:
                 st.metric("Performance Grade", grade)
                 st.progress(int(percentage))
                 if percentage >= 90:
-                    st.success("🥇 Gold Achievement Badge")
+                    st.markdown(
+                        '<div style="background-color:#FFF3CD;color:#7A4B00;'
+                        'padding:14px;border-radius:10px;font-weight:800;'
+                        'font-size:18px;">🥇 Gold Achievement Badge</div>',
+                        unsafe_allow_html=True
+                    )
                 elif percentage >= 75:
-                    st.info("🥈 Silver Achievement Badge")
+                    st.markdown(
+                        '<div style="background-color:#E3F2FD;color:#0D47A1;'
+                        'padding:14px;border-radius:10px;font-weight:800;'
+                        'font-size:18px;">🥈 Silver Achievement Badge</div>',
+                        unsafe_allow_html=True
+                    )
                 elif percentage >= 60:
-                    st.info("🥉 Bronze Achievement Badge")
+                    st.markdown(
+                        '<div style="background-color:#E8F5E9;color:#1B5E20;'
+                        'padding:14px;border-radius:10px;font-weight:800;'
+                        'font-size:18px;">🥉 Bronze Achievement Badge</div>',
+                        unsafe_allow_html=True
+                    )
                 else:
-                    st.warning("🎯 Practice Badge - Keep Improving!")
+                    st.markdown(
+                        '<div style="background-color:#FCE4EC;color:#880E4F;'
+                        'padding:14px;border-radius:10px;font-weight:800;'
+                        'font-size:18px;">🎯 Practice Badge - Keep Improving!</div>',
+                        unsafe_allow_html=True
+                    )
                 st.write(
                     f"**Correct answers:** {score} / {len(questions)}"
                 )
