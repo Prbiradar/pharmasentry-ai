@@ -1936,7 +1936,31 @@ Official reference:
                         'padding:14px;border-radius:10px;font-weight:800;'
                         'font-size:18px;">🎯 Practice Badge - Keep Improving!</div>',
                         unsafe_allow_html=True
-                    )
+                    ) 
+                 
+                if percentage >= 90:
+                    achievement = "Gold"
+                elif percentage >= 75:
+                    achievement = "Silver"
+                elif percentage >= 60:
+                    achievement = "Bronze"
+                else:
+                    achievement = "Practice"
+
+                try:
+                    supabase.table("daily_quiz_scores").insert({
+                        "student_name": student_name.strip(),
+                        "topic": topic,
+                        "score": score,
+                        "percentage": round(percentage, 2),
+                        "achievement": achievement
+                    }).execute()
+
+                    st.success("Your quiz score has been saved successfully!")
+
+                except Exception:
+                    st.error("Unable to save your score. Please try again.")
+   
                 st.write(
                     f"**Correct answers:** {score} / {len(questions)}"
                 )
