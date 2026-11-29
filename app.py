@@ -1938,16 +1938,14 @@ Official reference:
                 if percentage >= 80:
                     st.success("Excellent! Outstanding knowledge.")
                 elif percentage >= 60:
-                    st.info("Good performance! Keep learning.")
-                else:
                     st.markdown(
-                        '<div style="background-color:#FCE4EC;color:#880E4F;'
-                        'padding:14px;border-radius:10px;font-size:16px;'
-                        'font-weight:800;">'
-                        '📚 Keep practising and revise this topic.'
-                        '</div>',
-                        unsafe_allow_html=True
-                    )
+    '<div style="background-color:#E8F5E9;color:#1B5E20;'
+    'padding:14px;border-radius:10px;font-size:16px;'
+    'font-weight:800;border:2px solid #2E7D32;">'
+    '👍 Good performance! Keep learning.'
+    '</div>',
+    unsafe_allow_html=True
+)    
                
                 if percentage == 100:
                     message = "🏆 Perfect Score! You have mastered this topic."
