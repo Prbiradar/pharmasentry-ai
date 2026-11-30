@@ -257,6 +257,7 @@ auth_option = st.radio(
     key="authentication_option"
 )
 
+
 # ======================================
 # SIGN IN
 # ======================================
@@ -299,9 +300,9 @@ if auth_option == "Sign In":
 
                 else:
                     st.error("Unable to sign in. Please try again.")
-                except Exception as e:
-                    st.error("Sign in failed.")
-                    st.code(str(e))
+
+            except Exception as e:
+                st.error(f"Login failed: {e}")
 
     # ======================================
     # CREATE ACCOUNT
