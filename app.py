@@ -248,14 +248,14 @@ if st.session_state.authenticated_user is None:
     unsafe_allow_html=True
 )
 
-  st.markdown("---")
+st.markdown("---")
 
-    auth_option = st.radio(
-        "Choose an option",
-        ["Sign In", "Create Account", "Forgot Password"],
-        horizontal=True,
-        key="authentication_option"
-    )
+auth_option = st.radio(
+    "Choose an option",
+    ["Sign In", "Create Account", "Forgot Password"],
+    horizontal=True,
+    key="authentication_option"
+)
 
     # ======================================
     # SIGN IN
