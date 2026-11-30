@@ -824,14 +824,23 @@ elif page == "Drug-ADR Safety Screening":
                 st.write("Reported Reaction:", reaction)
 
                 if serious_matches:
-                    st.markdown(
-                        '<div style="background-color:#FEE2E2;'
-                        'color:#991B1B !important;padding:12px;'
-                        'border-radius:8px;font-size:16px;font-weight:800;">'
-                        '⚠️ Potential Serious ADR Match</div>',
-                        unsafe_allow_html=True
-                    )
-
+                      st.markdown(
+                            """
+                            <div style="
+                                background-color: #FEE2E2;
+                                color: #7F1D1D !important;
+                                padding: 12px;
+                                border-radius: 8px;
+                                font-size: 16px;
+                                font-weight: 800;
+                                text-align: left;
+                                border: 1px solid #DC2626;
+                            ">
+                                ⚠️ Potential Serious ADR Match
+                            </div>
+                            """,
+                            unsafe_allow_html=True
+                                      )
                     for reported, matched in serious_matches:
                         st.write(f"{reported} → {matched}")
 
