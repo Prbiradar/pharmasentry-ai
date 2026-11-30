@@ -495,9 +495,9 @@ page = st.sidebar.radio(
         "Drug Interaction Checker",
         "ADR Completeness Checker",
         "Pharmacovigilance Learning Centre",
+        "🧬 ADR Signal Explorer",
         "Research Dashboard",
         "About"
-        "🧬 ADR Signal Explorer",
     ]
 )
 
