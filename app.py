@@ -257,24 +257,24 @@ auth_option = st.radio(
     key="authentication_option"
 )
 
-    # ======================================
-    # SIGN IN
-    # ======================================
+# ======================================
+# SIGN IN
+# ======================================
 
-   if auth_option == "Sign In":
+if auth_option == "Sign In":
 
-        st.subheader("Welcome Back")
+    st.subheader("Welcome Back")
 
-        email = st.text_input(
-            "Email Address",
-            key="login_email"
-        )
+    email = st.text_input(
+        "Email Address",
+        key="login_email"
+    )
 
-        password = st.text_input(
-            "Password",
-            type="password",
-            key="login_password"
-        )
+    password = st.text_input(
+        "Password",
+        type="password",
+        key="login_password"
+    )
 
         if st.button(
             "Sign In",
