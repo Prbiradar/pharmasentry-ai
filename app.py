@@ -267,8 +267,7 @@ if st.session_state.authenticated_user is None:
         unsafe_allow_html=True
     )
 
-    st.markdown("---")
-
+        st.markdown("---")
     # AUTHENTICATION OPTIONS
 
     auth_option = st.radio(
