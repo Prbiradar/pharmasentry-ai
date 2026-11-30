@@ -263,11 +263,12 @@ if st.session_state.authenticated_user is None:
                 background:linear-gradient(90deg,transparent,#00E5FF,#FFD166,transparent);
             "></div>
         </div>
-        """,
+               """,
         unsafe_allow_html=True
     )
 
-        st.markdown("---")
+    st.markdown("---")
+
     # AUTHENTICATION OPTIONS
 
     auth_option = st.radio(
