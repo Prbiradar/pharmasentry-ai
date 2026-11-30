@@ -221,17 +221,32 @@ if st.session_state.recovery_mode:
 
 if st.session_state.authenticated_user is None:
 
-    st.markdown(
-        '<div class="login-title">🛡️ PharmaSentry AI</div>',
-        unsafe_allow_html=True
-    )
+ st.markdown(
+    """
+    <div style="text-align:center;padding:10px 5px;">
+        <h1 style="
+            background:linear-gradient(90deg,#00E5FF,#FFFFFF,#FFD166);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            font-size:38px;
+            font-weight:900;
+            letter-spacing:1.5px;
+            margin-bottom:8px;">
+            🛡️ PharmaSentry AI
+        </h1>
 
-    st.markdown(
-        '<div class="login-subtitle">'
-        'Intelligent Pharmacovigilance & Drug Safety Platform'
-        '</div>',
-        unsafe_allow_html=True
-    )
+        <p style="
+            color:#7DF9FF !important;
+            font-size:19px;
+            font-weight:700;
+            letter-spacing:0.8px;
+            text-shadow:0 0 8px rgba(0,229,255,0.35);">
+            Intelligent Pharmacovigilance &amp; Drug Safety Platform
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
     st.markdown("---")
 
