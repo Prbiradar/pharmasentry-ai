@@ -218,54 +218,63 @@ if st.session_state.recovery_mode:
 # ==========================================
 
 if st.session_state.authenticated_user is None:
+   
+# ==========================================
+# PHARMASENTRY AI LOGIN HEADER
+# ==========================================
 
-    # PHARMASENTRY AI LOGIN HEADER
+st.markdown(
+    """
+    <div style="
+        text-align:center;
+        padding:24px 10px 20px;
+    ">
 
-    st.markdown(
-        """
-        <div style="text-align:center;padding:24px 10px 20px;">
-            <div style="
-                display:flex;
+        <div style="
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:14px;
+            flex-wrap:wrap;
+        ">
+
+            <span style="
+                display:inline-flex;
                 align-items:center;
                 justify-content:center;
-                gap:14px;
-                flex-wrap:wrap;
-            ">
-                <span style="
-                    display:inline-flex;
-                    align-items:center;
-                    justify-content:center;
-                    width:65px;
-                    height:65px;
-                    border-radius:18px;
-                    background:linear-gradient(145deg,#073B5C,#087E8B);
-                    border:2px solid #FFD166;
-                    box-shadow:0 0 16px rgba(0,229,255,0.45);
-                    font-size:37px;
-                ">🛡️</span>
+                width:65px;
+                height:65px;
+                border-radius:18px;
+                background:linear-gradient(145deg,#073B5C,#087E8B);
+                border:2px solid #FFD166;
+                box-shadow:0 0 16px rgba(0,229,255,0.45);
+                font-size:37px;
+            ">🛡️</span>
 
-                <span style="
-                    font-size:clamp(27px,5vw,43px);
-                    font-weight:900;
-                    letter-spacing:1.2px;
-                    background:linear-gradient(100deg,#00E5FF,#FFFFFF,#FFD166);
-                    -webkit-background-clip:text;
-                    background-clip:text;
-                    -webkit-text-fill-color:transparent;
-                ">PharmaSentry AI</span>
-            </div>
+            <span style="
+                font-size:clamp(27px,5vw,43px);
+                font-weight:900;
+                letter-spacing:1.2px;
+                background:linear-gradient(100deg,#00E5FF,#FFFFFF,#FFD166);
+                -webkit-background-clip:text;
+                background-clip:text;
+                -webkit-text-fill-color:transparent;
+            ">PharmaSentry AI</span>
 
-            <div style="
-                width:180px;
-                height:3px;
-                margin:17px auto 0;
-                border-radius:5px;
-                background:linear-gradient(90deg,transparent,#00E5FF,#FFD166,transparent);
-            "></div>
         </div>
-        """,
-        unsafe_allow_html=True
-    )
+
+        <div style="
+            width:180px;
+            height:3px;
+            margin:17px auto 0;
+            border-radius:5px;
+            background:linear-gradient(90deg,transparent,#00E5FF,#FFD166,transparent);
+        "></div>
+
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
     st.markdown("---")
 
