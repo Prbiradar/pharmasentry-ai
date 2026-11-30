@@ -731,6 +731,7 @@ elif page == "Drug-ADR Safety Screening":
                     value = re.sub(r"[^a-z0-9 ]", " ", value)
                     return " ".join(value.split())
 
+                
                 aliases = {
                     "liver damage": ["hepatotoxicity", "liver injury"],
                     "hepatotoxicity": ["liver damage", "liver injury"],
@@ -741,8 +742,34 @@ elif page == "Drug-ADR Safety Screening":
                     "abdominal pain": ["stomach pain"],
                     "skin rash": ["rash"],
                     "rash": ["skin rash"],
-                    "kidney injury": ["renal injury"],
-                    "renal injury": ["kidney injury"],
+
+                    "kidney damage": [
+                        "nephrotoxicity",
+                        "kidney injury",
+                        "renal injury",
+                        "renal toxicity"
+                    ],
+                    "nephrotoxicity": [
+                        "kidney damage",
+                        "kidney injury",
+                        "renal injury",
+                        "renal toxicity"
+                    ],
+                    "kidney injury": [
+                        "nephrotoxicity",
+                        "kidney damage",
+                        "renal injury"
+                    ],
+                    "renal injury": [
+                        "nephrotoxicity",
+                        "kidney damage",
+                        "kidney injury"
+                    ],
+                    "renal toxicity": [
+                        "nephrotoxicity",
+                        "kidney damage"
+                    ],
+
                     "muscle pain": ["myalgia"],
                     "myalgia": ["muscle pain"]
                 }
