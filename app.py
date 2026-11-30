@@ -241,6 +241,8 @@ if st.session_state.authenticated_user is None:
 
     st.markdown("---")
 
+    # AUTHENTICATION OPTIONS
+
     auth_option = st.radio(
         "Choose an option",
         ["Sign In", "Create Account", "Forgot Password"],
@@ -248,60 +250,54 @@ if st.session_state.authenticated_user is None:
         key="authentication_option"
     )
 
-st.markdown("---")
+    st.markdown("---")
 
-auth_option = st.radio(
-    "Choose an option",
-    ["Sign In", "Create Account", "Forgot Password"],
-    horizontal=True,
-    key="login_auth_option"
-)
+    # ======================================
+    # SIGN IN
+    # ======================================
 
-# ======================================
-# SIGN IN
-# ======================================
+    if auth_option == "Sign In":
 
-if auth_option == "Sign In":
+        st.subheader("Welcome Back")
 
-    st.subheader("Welcome Back")
+        email = st.text_input(
+            "Email Address",
+            key="login_email"
+        )
 
-    email = st.text_input(
-        "Email Address",
-        key="login_email"
-    )
+        password = st.text_input(
+            "Password",
+            type="password",
+            key="login_password"
+        )
 
-    password = st.text_input(
-        "Password",
-        type="password",
-        key="login_password"
-    )
+        if st.button(
+            "Sign In",
+            use_container_width=True,
+            key="login_button"
+        ):
 
-    if st.button(
-        "Sign In",
-        use_container_width=True,
-        key="login_button"
-    ):
+            if not email.strip() or not password:
+                st.warning("Please enter your email and password.")
 
-        if not email.strip() or not password:
-            st.warning("Please enter your email and password.")
+            else:
+                try:
+                    response = supabase.auth.sign_in_with_password({
+                        "email": email.strip(),
+                        "password": password
+                    })
 
-        else:
-            try:
-                response = supabase.auth.sign_in_with_password({
-                    "email": email.strip(),
-                    "password": password
-                })
+                    if response.user is not None:
+                        st.session_state.authenticated_user = response.user
+                        st.success("Login successful!")
+                        st.rerun()
 
-                if response.user is not None:
-                    st.session_state.authenticated_user = response.user
-                    st.success("Login successful!")
-                    st.rerun()
+                    else:
+                        st.error("Unable to sign in. Please try again.")
 
-                else:
-                    st.error("Unable to sign in. Please try again.")
-
-            except Exception as e:
-                st.error(f"Login failed: {e}")
+                except Exception as e:
+                    st.error("Login failed. Please check your credentials.")
+                    st.code(str(e))
 
     # ======================================
     # CREATE ACCOUNT
@@ -346,9 +342,7 @@ if auth_option == "Sign In":
                 st.warning("Please enter your email address.")
 
             elif len(password) < 8:
-                st.warning(
-                    "Password must contain at least 8 characters."
-                )
+                st.warning("Password must contain at least 8 characters.")
 
             elif password != confirm_password:
                 st.error("Passwords do not match.")
@@ -376,7 +370,6 @@ if auth_option == "Sign In":
 
                 except Exception as e:
                     st.error("Registration failed.")
-                    st.error("Supabase error details:")
                     st.code(str(e))
 
     # ======================================
@@ -403,6 +396,10 @@ if auth_option == "Sign In":
             "Check your inbox for the password reset link."
         )
 
+    # ======================================
+    # LOGIN FOOTER
+    # ======================================
+
     st.markdown("---")
 
     st.markdown(
@@ -411,6 +408,8 @@ if auth_option == "Sign In":
         "</center>",
         unsafe_allow_html=True
     )
+
+    # STOP ONLY WHEN USER IS NOT AUTHENTICATED
 
     st.stop()
 
