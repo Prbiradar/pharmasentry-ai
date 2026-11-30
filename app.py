@@ -752,22 +752,39 @@ elif page == "Drug-ADR Safety Screening":
                 st.write("Reported Reaction:", reaction)
 
                 if serious_matches:
-                    st.error("Potential Serious ADR Match")
+                   st.markdown(
+    '<div style="background-color:#FEE2E2;'
+    'color:#991B1B !important;padding:12px;'
+    'border-radius:8px;font-size:16px;font-weight:800;">'
+    '⚠️ Potential Serious ADR Match</div>',
+    unsafe_allow_html=True
+)
 
                     for reported, matched in serious_matches:
                         st.write(f"{reported} → {matched}")
 
                 if common_matches:
-                    st.success("Potential Common ADR Match")
+                    st.markdown(
+    '<div style="background-color:#DCFCE7;'
+    'color:#166534 !important;'
+    'padding:12px;border-radius:8px;font-size:16px;'
+    'font-weight:800;">'
+    '✓ Potential Common ADR Match</div>',
+    unsafe_allow_html=True
+)
 
                     for reported, matched in common_matches:
                         st.write(f"{reported} → {matched}")
 
                 if not serious_matches and not common_matches:
-                    st.info(
-                        "No direct ADR match found in the available database."
-                    )
-
+                  st.markdown(
+    '<div style="background-color:#DBEAFE;'
+    'color:#1E40AF !important;'
+    'padding:12px;border-radius:8px;font-size:15px;'
+    'font-weight:800;">'
+    'ℹ️ No direct ADR match found in the available database.</div>',
+    unsafe_allow_html=True
+)
                 st.caption(
                     "Educational keyword matching only. These database "
                     "categories do not determine individual patient severity "
