@@ -22,17 +22,21 @@ if "supabase_client" not in st.session_state:
     )
 
 supabase = st.session_state.supabase_client
-@st.cache_data
+@st.cache_data(ttl=60)
 def load_drugs():
-    file_path = "Drug_Master.csv"
+    file_path = "drugs.csv"
 
     if os.path.exists(file_path):
-        df = pd.read_csv(file_path, encoding="utf-8-sig").fillna("")
+        df = pd.read_csv(
+            file_path,
+            encoding="utf-8-sig"
+        ).fillna("")
+
         df.columns = df.columns.str.strip()
+
         return df
 
     return pd.DataFrame()
-
 @st.cache_data
 def load_interactions():
     file_path = "Interaction_Master.csv"
