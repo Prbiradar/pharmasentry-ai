@@ -276,30 +276,29 @@ if auth_option == "Sign In":
         key="login_password"
     )
 
-        if st.button(
-            "Sign In",
-            use_container_width=True,
-            key="login_button"
-        ):
+    if st.button(
+        "Sign In",
+        use_container_width=True,
+        key="login_button"
+    ):
 
-            if not email.strip() or not password:
-                st.warning("Please enter your email and password.")
+        if not email.strip() or not password:
+            st.warning("Please enter your email and password.")
 
-            else:
-                try:
-                    response = supabase.auth.sign_in_with_password({
-                        "email": email.strip(),
-                        "password": password
-                    })
+        else:
+            try:
+                response = supabase.auth.sign_in_with_password({
+                    "email": email.strip(),
+                    "password": password
+                })
 
-                    if response.user is not None:
-                        st.session_state.authenticated_user = response.user
-                        st.success("Login successful!")
-                        st.rerun()
+                if response.user is not None:
+                    st.session_state.authenticated_user = response.user
+                    st.success("Login successful!")
+                    st.rerun()
 
-                    else:
-                        st.error("Unable to sign in. Please try again.")
-
+                else:
+                    st.error("Unable to sign in. Please try again.")
                 except Exception as e:
                     st.error("Sign in failed.")
                     st.code(str(e))
