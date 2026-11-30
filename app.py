@@ -261,7 +261,7 @@ auth_option = st.radio(
     # SIGN IN
     # ======================================
 
-    if auth_option == "Sign In":
+   if auth_option == "Sign In":
 
         st.subheader("Welcome Back")
 
