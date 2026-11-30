@@ -2237,6 +2237,9 @@ Official reference:
     except Exception as e:
         st.warning("Leaderboard is temporarily unavailable.")
 
+elif page == "🧬 ADR Signal Explorer":
+    adr_signal_explorer(drugs)
+    
 elif page == "Research Dashboard":
 
     st.header("📊 Research Dashboard")
