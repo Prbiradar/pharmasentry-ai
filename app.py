@@ -213,7 +213,6 @@ if st.session_state.recovery_mode:
                 st.error("Password update failed.")
                 st.code(str(e))
 
-
 # ==========================================
 # LOGIN SCREEN
 # ==========================================
@@ -222,15 +221,11 @@ if st.session_state.authenticated_user is None:
 
     # PHARMASENTRY AI LOGIN HEADER
  
-    st.markdown(
+       st.markdown(
         """
-        <div style="
-            text-align:center;
-            padding:24px 10px 20px;
-            margin:5px 0 15px;
-        ">
+        <div style="text-align:center;padding:24px 10px 20px;">
             <div style="
-                display:inline-flex;
+                display:flex;
                 align-items:center;
                 justify-content:center;
                 gap:14px;
@@ -253,13 +248,10 @@ if st.session_state.authenticated_user is None:
                     font-size:clamp(27px,5vw,43px);
                     font-weight:900;
                     letter-spacing:1.2px;
-                    background:linear-gradient(
-                        100deg,#00E5FF,#FFFFFF,#FFD166
-                    );
+                    background:linear-gradient(100deg,#00E5FF,#FFFFFF,#FFD166);
                     -webkit-background-clip:text;
                     background-clip:text;
                     -webkit-text-fill-color:transparent;
-                    text-shadow:0 0 18px rgba(0,229,255,0.15);
                 ">PharmaSentry AI</span>
             </div>
 
@@ -268,9 +260,7 @@ if st.session_state.authenticated_user is None:
                 height:3px;
                 margin:17px auto 0;
                 border-radius:5px;
-                background:linear-gradient(
-                    90deg,transparent,#00E5FF,#FFD166,transparent
-                );
+                background:linear-gradient(90deg,transparent,#00E5FF,#FFD166,transparent);
             "></div>
         </div>
         """,
