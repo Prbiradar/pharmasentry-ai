@@ -2473,4 +2473,82 @@ elif page == "About":
         "PharmaSentry AI | Conceptualised and Developed by "
         "Dr. Praveen R Biradar | Shantha College of Pharmacy, "
         "Peresandra, Chikkaballapura, Karnataka – 562104"
+    ) 
+
+# ==========================================
+# PHARMASENTRY AI - ADR SIGNAL EXPLORER
+# ==========================================
+
+def adr_signal_explorer(drugs):
+
+    import streamlit as st
+
+    st.markdown("## 🧬 ADR Signal Explorer")
+    st.caption(
+        "Explore adverse reaction patterns across the drug database."
+    )
+
+    if drugs.empty:
+        st.warning("Drug database is not available.")
+        return
+
+    reaction = st.text_input(
+        "Enter an adverse drug reaction",
+        placeholder="Example: Nephrotoxicity"
+    )
+
+    if st.button("Explore ADR Signals"):
+
+        if not reaction.strip():
+            st.warning("Please enter an adverse reaction.")
+            return
+
+        search_term = reaction.strip().lower()
+
+        results = []
+
+        for _, record in drugs.iterrows():
+
+            common = str(record.get("Common_ADR", "")).lower()
+            serious = str(record.get("Serious_ADR", "")).lower()
+
+            common_match = search_term in common
+            serious_match = search_term in serious
+
+            if common_match or serious_match:
+
+                results.append({
+                    "Drug Name": record.get("Drug_Name", ""),
+                    "Drug Class": record.get("Drug_Class", ""),
+                    "ADR Category": (
+                        "Serious ADR"
+                        if serious_match
+                        else "Common ADR"
+                    )
+                })
+
+        if results:
+
+            import pandas as pd
+
+            result_df = pd.DataFrame(results)
+
+            st.success(
+                f"{len(result_df)} matching drug record(s) found."
+            )
+
+            st.dataframe(
+                result_df,
+                use_container_width=True,
+                hide_index=True
+            )
+
+        else:
+            st.info(
+                "No direct keyword match found in the available database."
+            )
+
+    st.caption(
+        "Educational database search only. "
+        "A keyword match does not establish ADR causality."
     )
