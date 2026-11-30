@@ -213,7 +213,7 @@ if st.session_state.recovery_mode:
                 st.error("Password update failed.")
                 st.code(str(e))
 
-st.stop()
+    st.stop()
 
 # ==========================================
 # LOGIN SCREEN
