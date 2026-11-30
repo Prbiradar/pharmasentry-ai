@@ -213,7 +213,7 @@ if st.session_state.recovery_mode:
                 st.error("Password update failed.")
                 st.code(str(e))
 
-    st.stop()
+   st.stop()
 
 # ==========================================
 # LOGIN SCREEN
@@ -221,28 +221,28 @@ if st.session_state.recovery_mode:
 
 if st.session_state.authenticated_user is None:
 
- # ======================================
-# PHARMASENTRY AI LOGIN HEADER
-# ======================================
+    # ======================================
+    # PHARMASENTRY AI LOGIN HEADER
+    # ======================================
 
-st.markdown(
-    """
-    <div style="text-align:center;padding:10px 5px;">
-        <h1 style="
-            background:linear-gradient(90deg,#00E5FF,#FFFFFF,#FFD166);
-            -webkit-background-clip:text;
-            -webkit-text-fill-color:transparent;
-            font-size:38px;
-            font-weight:900;
-            letter-spacing:1.5px;">
-            🛡️ PharmaSentry AI
-        </h1>
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+    st.markdown(
+        """
+        <div style="text-align:center;padding:10px 5px;">
+            <h1 style="
+                background:linear-gradient(90deg,#00E5FF,#FFFFFF,#FFD166);
+                -webkit-background-clip:text;
+                -webkit-text-fill-color:transparent;
+                font-size:38px;
+                font-weight:900;
+                letter-spacing:1.5px;">
+                🛡️ PharmaSentry AI
+            </h1>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
-st.markdown("---")
+    st.markdown("---")
 
 auth_option = st.radio(
     "Choose an option",
