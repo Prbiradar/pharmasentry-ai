@@ -221,8 +221,7 @@ if st.session_state.authenticated_user is None:
 
     # PHARMASENTRY AI LOGIN HEADER
  
-       st.markdown(
-        """
+          st.markdown(
         <div style="text-align:center;padding:24px 10px 20px;">
             <div style="
                 display:flex;
