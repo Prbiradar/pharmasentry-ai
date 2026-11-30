@@ -255,9 +255,8 @@ auth_option = st.radio(
     "Choose an option",
     ["Sign In", "Create Account", "Forgot Password"],
     horizontal=True,
-    key="authentication_option"
+    key="login_auth_option"
 )
-
 
 # ======================================
 # SIGN IN
