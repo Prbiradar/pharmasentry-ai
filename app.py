@@ -1998,3 +1998,447 @@ Official reference:
                     )
                 else:
                     st.markdown(
+                        '<div style="background-color:#FCE4EC;color:#880E4F;'
+                        'padding:14px;border-radius:10px;font-weight:800;'
+                        'font-size:18px;">🎯 Practice Badge - Keep Improving!</div>',
+                        unsafe_allow_html=True
+                    )
+
+                if percentage >= 90:
+                    achievement = "Gold"
+                elif percentage >= 75:
+                    achievement = "Silver"
+                elif percentage >= 60:
+                    achievement = "Bronze"
+                else:
+                    achievement = "Practice"
+
+                try:
+                    supabase.table("daily_quiz_scores").insert({
+                        "student_name": student_name.strip(),
+                        "topic": topic,
+                        "score": score,
+                        "percentage": round(percentage, 2),
+                        "achievement": achievement
+                    }).execute()
+
+                    st.success("Your quiz score has been saved successfully!")
+
+                except Exception:
+                    st.error("Unable to save your score. Please try again.")
+
+                st.write(
+                    f"**Correct answers:** {score} / {len(questions)}"
+                )
+
+                st.write(
+                    f"**Incorrect answers:** {len(questions) - score}"
+                )
+
+                if percentage == 100:
+                    message = "🏆 Perfect Score! You have mastered this topic."
+                    bg = "#FFF3CD"
+                    fg = "#7A4B00"
+                elif percentage >= 80:
+                    message = "🌟 Excellent! Outstanding knowledge. Keep up the great work!"
+                    bg = "#E3F2FD"
+                    fg = "#0D47A1"
+                elif percentage >= 60:
+                    message = "👍 Good effort! Revise the incorrect answers to improve."
+                    bg = "#E8F5E9"
+                    fg = "#1B5E20"
+                else:
+                    message = "📚 More practice is needed. Review the explanations and try again."
+                    bg = "#FCE4EC"
+                    fg = "#880E4F"
+
+                st.markdown(
+                    f'<div style="background-color:{bg};color:{fg};padding:14px;'
+                    'border-radius:10px;font-weight:700;font-size:16px;">'
+                    f'{message}</div>',
+                    unsafe_allow_html=True
+                )
+
+                st.subheader("Answer Review")
+
+                st.markdown(
+                    f'<div style="background-color:#E3F2FD;color:#0D47A1;'
+                    'padding:12px;border-radius:8px;font-size:15px;font-weight:700;">'
+                    f'📖 Keep practising and revise this topic: {topic}.'
+                    '</div>',
+                    unsafe_allow_html=True
+                )
+
+                for i, q in enumerate(questions):
+
+                    st.markdown(
+                        f'<div style="background:linear-gradient(90deg,#0D47A1,#1976D2);'
+                        f'color:#FFFFFF;padding:12px 15px;border-radius:9px;'
+                        f'font-size:15px;font-weight:700;'
+                        f'border-left:5px solid #FFD166;margin:8px 0;">'
+                        f'📝 Question {i + 1}: {q[0]}'
+                        f'</div>',
+                        unsafe_allow_html=True
+                    )
+
+                    with st.expander("View Answer and Explanation"):
+
+                        correct_answer = q[1][q[2]]
+
+                        st.markdown(
+                            f'<p style="color:#FFFFFF;font-size:15px;">'
+                            f'Your answer: {answers[i]}</p>',
+                            unsafe_allow_html=True
+                        )
+
+                        st.markdown(
+                            f'<p style="color:#86EFAC;font-size:15px;font-weight:700;">'
+                            f'Correct answer: {correct_answer}</p>',
+                            unsafe_allow_html=True
+                        )
+
+                        st.markdown(
+                            f'<div style="background-color:#E3F2FD;color:#0D47A1;'
+                            f'padding:10px;border-radius:8px;font-size:14px;">'
+                            f'<b>Explanation:</b> {q[3]}</div>',
+                            unsafe_allow_html=True
+                        )
+
+                        if answers[i] == correct_answer:
+                            st.markdown(
+                                '<div style="background-color:#D1FAE5;color:#065F46;'
+                                'padding:9px 12px;border-radius:8px;font-weight:800;'
+                                'border-left:5px solid #059669;">'
+                                '✓ Correct answer</div>',
+                                unsafe_allow_html=True
+                            )
+                        else:
+                            st.markdown(
+                                '<div style="background-color:#FCE4EC;color:#880E4F;'
+                                'padding:9px 12px;border-radius:8px;font-weight:800;'
+                                'border-left:5px solid #C2185B;">'
+                                '✗ Incorrect answer</div>',
+                                unsafe_allow_html=True
+                            )
+
+                if st.button("Retake Quiz"):
+                    for i in range(len(questions)):
+                        key = f"pv_{topic}_{i}"
+                        if key in st.session_state:
+                            del st.session_state[key]
+
+                    st.rerun()
+
+    st.markdown(
+        '<div style="background-color:#E3F2FD;color:#0D47A1;'
+        'padding:12px 16px;border-radius:8px;font-size:14px;'
+        'font-weight:600;border-left:4px solid #1565C0;">'
+        'Educational content for pharmacy students and healthcare professionals. '
+        'Refer to current official guidelines and regulatory documents for professional practice.'
+        '</div>',
+        unsafe_allow_html=True
+    )
+
+    st.divider()
+    st.subheader("🏆 Daily Student Leaderboard")
+
+    today = pd.Timestamp.now(
+        tz="Asia/Kolkata"
+    ).date().isoformat()
+
+    try:
+        response = (
+            supabase.table("daily_quiz_scores")
+            .select("student_name, score, percentage, achievement, created_at")
+            .eq("quiz_date", today)
+            .order("score", desc=True)
+            .order("created_at")
+            .execute()
+        )
+
+        leaderboard_data = response.data or []
+
+        top_students = []
+        seen_students = set()
+
+        for student in leaderboard_data:
+            name_key = student["student_name"].strip().casefold()
+
+            if name_key not in seen_students:
+                seen_students.add(name_key)
+                top_students.append(student)
+
+            if len(top_students) == 10:
+                break
+
+        if top_students:
+            leaderboard_df = pd.DataFrame(top_students)
+
+            leaderboard_df.insert(
+                0,
+                "Rank",
+                range(1, len(leaderboard_df) + 1)
+            )
+
+            leaderboard_df = leaderboard_df.rename(
+                columns={
+                    "student_name": "Student Name",
+                    "score": "Score",
+                    "percentage": "Percentage",
+                    "achievement": "Achievement"
+                }
+            )
+
+            st.dataframe(
+                leaderboard_df[
+                    ["Rank", "Student Name", "Score",
+                     "Percentage", "Achievement"]
+                ],
+                use_container_width=True,
+                hide_index=True
+            )
+
+        else:
+            st.info("No quiz scores submitted today. Be the first to participate!")
+
+    except Exception as e:
+        st.warning("Leaderboard is temporarily unavailable.")
+
+elif page == "Research Dashboard":
+
+    st.header("📊 Research Dashboard")
+
+    if not drugs.empty:
+        st.metric("Total Medicines in Database", len(drugs))
+
+        if "Drug_Class" in drugs.columns:
+            st.metric(
+                "Different Drug Classes",
+                drugs["Drug_Class"].nunique()
+            )
+
+        st.subheader("Drug Master Database")
+        st.dataframe(drugs, use_container_width=True)
+
+        st.download_button(
+            "Download Drug Database",
+            data=drugs.to_csv(index=False).encode("utf-8"),
+            file_name="PharmaSentry_Drug_Master.csv",
+            mime="text/csv"
+        )
+    else:
+        st.warning("Drug database is not available.")
+
+elif page == "About":
+
+    st.title("🛡️ About PharmaSentry AI")
+
+    st.subheader("Application Overview")
+
+    st.write(
+        "PharmaSentry AI is an academic, research-oriented and "
+        "educational digital initiative designed to integrate "
+        "pharmaceutical sciences with artificial intelligence "
+        "concepts and digital technology."
+    )
+
+    st.write(
+        "The application focuses on pharmacovigilance, adverse "
+        "drug reaction (ADR) awareness, medicine safety information, "
+        "ADR documentation and rational medicine use."
+    )
+
+    st.write(
+        "Its primary objective is to provide an educational platform "
+        "for pharmacy students, academicians, researchers and "
+        "healthcare professionals to explore fundamental concepts "
+        "related to medication safety and pharmacovigilance."
+    )
+
+    st.divider()
+
+    st.subheader("💊 Application Features and Uses")
+
+    st.markdown("""
+    **1. Drug Safety Assistant**
+
+    Provides access to available drug information, including drug
+    classification, indications, common adverse reactions, serious
+    adverse reactions, warnings, contraindications and monitoring.
+
+    **2. Drug–ADR Safety Screening**
+
+    Compares user-entered adverse reactions with the available
+    medicine database using preliminary keyword-matching logic.
+
+    **3. ADR Completeness Checker**
+
+    Supports educational understanding of essential information
+    required for documenting an Individual Case Safety Report (ICSR).
+
+    **4. Pharmacovigilance Learning Centre**
+
+    Provides learning material covering:
+    - Introduction to Pharmacovigilance
+    - Adverse Drug Reactions and their classification
+    - Individual Case Safety Reports (ICSR)
+    - Signal Detection
+    - Pharmacovigilance Programme of India (PvPI)
+    - Central Drugs Standard Control Organisation (CDSCO)
+
+    **5. Research Dashboard**
+
+    Provides an overview of the application's research,
+    development and evaluation activities.
+
+    **6. Educational and Awareness Platform**
+
+    Encourages awareness of medication safety, adverse drug
+    reaction reporting and rational medicine use.
+    """)
+
+    st.divider()
+
+    st.subheader("⚙️ How the Application Works")
+
+    st.write(
+        "PharmaSentry AI currently uses a structured drug database "
+        "and rule-based keyword-matching techniques to demonstrate "
+        "basic drug–ADR screening concepts."
+    )
+
+    st.write(
+        "The screening output depends on the information available "
+        "in the database. The present prototype does not use an "
+        "integrated AI language model or independently establish "
+        "clinical causality."
+    )
+
+    st.divider()
+
+    st.subheader("👨‍⚕️ About the Author")
+
+    author_col1, author_col2 = st.columns([1, 2])
+
+    with author_col1:
+        st.image(
+            "author_photo.jpg",
+            width=220
+        )
+
+    with author_col2:
+        st.markdown("### Dr. Praveen R Biradar")
+
+        st.markdown(
+            "**Pharm.D | Assistant Professor | Pharmacy Educator**"
+        )
+
+        st.write(
+            "Pharmacovigilance and Medication Safety Researcher"
+        )
+
+        st.write(
+            "Advancing pharmacy education through intelligent "
+            "drug information, safety screening and digital healthcare."
+        )
+
+    st.write("Institutional Affiliation")
+
+    st.write(
+        "Shantha College of Pharmacy, Peresandra, "
+        "Chikkaballapura, Karnataka – 562104"
+    )
+
+    st.write(
+        "The application is conceptualised and developed by "
+        "Dr. Praveen R Biradar as an academic and research-oriented "
+        "initiative to explore the integration of pharmaceutical "
+        "knowledge, pharmacovigilance and digital innovation."
+    )
+
+    st.write(
+        "The project reflects an interest in promoting "
+        "pharmacovigilance education, ADR awareness, medication "
+        "safety research and technology-supported pharmacy practice."
+    )
+
+    st.divider()
+
+    st.subheader("🔬 Vision and Future Scope")
+
+    st.write(
+        "The vision of PharmaSentry AI is to encourage the integration "
+        "of pharmaceutical sciences, pharmacovigilance and emerging "
+        "digital technologies to promote awareness of safer medicine use."
+    )
+
+    st.write("Future development objectives include:")
+
+    st.markdown("""
+    - Expansion of the verified drug safety database.
+    - Incorporation of authoritative Indian medicine safety information.
+    - Improvement of ADR terminology recognition and matching.
+    - Development of structured ADR documentation and evaluation tools.
+    - Integration of evidence-based information retrieval.
+    - Expert validation and systematic performance evaluation.
+    - Advancement towards more comprehensive digital pharmacovigilance tools.
+    """)
+
+    st.divider()
+
+    st.subheader("⚠️ Disclaimer")
+
+    st.markdown(
+        '<p style="color:#7DD3FC !important; font-size:15px; font-weight:600;">'
+        'PharmaSentry AI is an academic and educational prototype developed for learning, research and pharmacovigilance awareness.'
+        '</p>',
+        unsafe_allow_html=True
+    )
+
+    st.write(
+        "The medicine information displayed in this application is "
+        "based on the currently available project database. Source "
+        "verification status may vary, and Indian product-label "
+        "verification is pending for some entries."
+    )
+
+    st.write(
+        "The Drug–ADR Safety Screening module uses preliminary "
+        "keyword matching. A database match does not establish "
+        "a causal relationship between a medicine and an adverse "
+        "reaction. Classification into common or serious database "
+        "entries does not determine the actual clinical severity "
+        "of an individual patient's reaction."
+    )
+
+    st.write(
+        "A negative screening result does not exclude the possibility "
+        "of an adverse drug reaction. The application must not be used "
+        "as a substitute for professional medical judgement, clinical "
+        "diagnosis, treatment decisions or prescribing decisions."
+    )
+
+    st.write(
+        "The ADR Completeness Checker is intended for educational "
+        "demonstration and does not replace official ICSR submission "
+        "requirements or pharmacovigilance expert review."
+    )
+
+    st.write(
+        "Users should consult current official guidance from WHO, "
+        "CDSCO, PvPI, ICH and other relevant regulatory authorities "
+        "before using information for professional purposes."
+    )
+
+    st.write(
+        "Do not enter identifiable patient information or confidential "
+        "medical records into this prototype."
+    )
+
+    st.divider()
+
+    st.caption(
+        "PharmaSentry AI | Conceptualised and Developed by "
+        "Dr. Praveen R Biradar | Shantha College of Pharmacy, "
+        "Peresandra, Chikkaballapura, Karnataka – 562104"
+    )
