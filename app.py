@@ -2634,3 +2634,82 @@ if st.session_state.ps_floating_feature:
     if st.button("✖ Close Feature", key="ps_close_floating"):
         st.session_state.ps_floating_feature = None
         st.rerun()
+
+# ==========================================
+# PHARMASENTRY AI - PHARMACY ASSISTANT
+# ==========================================
+
+import streamlit as st
+
+if "ps_assistant_open" not in st.session_state:
+    st.session_state.ps_assistant_open = False
+
+# Open assistant from selected toolbar feature
+if st.session_state.get("ps_floating_feature") == "AI Pharmacy Assistant":
+    st.session_state.ps_assistant_open = True
+
+if st.session_state.ps_assistant_open:
+
+    st.markdown("---")
+    st.markdown("## 🤖 PharmaSentry AI Assistant")
+
+    st.caption(
+        "Intelligent Pharmacy Information and Drug Safety Support"
+    )
+
+    user_question = st.text_input(
+        "Ask your pharmacy question:",
+        placeholder="Example: What are the common ADRs of paracetamol?",
+        key="ps_assistant_question"
+    )
+
+    if st.button("🔍 Search Pharmacy Information",
+                 key="ps_assistant_search"):
+
+        if user_question.strip():
+
+            st.markdown("### 📋 Search Results")
+
+            # Search existing drug database if available
+            if "drugs" in globals():
+
+                matched = False
+
+                for drug in drugs:
+
+                    searchable_text = str(drug).lower()
+
+                    if any(
+                        word in searchable_text
+                        for word in user_question.lower().split()
+                        if len(word) > 3
+                    ):
+                        st.write(drug)
+                        matched = True
+
+                if not matched:
+                    st.warning(
+                        "No direct match found in the current drug database."
+                    )
+
+            else:
+                st.warning(
+                    "Drug database is not currently available "
+                    "to this assistant."
+                )
+
+            st.info(
+                "This is a database search prototype, not an AI-generated "
+                "clinical answer. Verify drug information using "
+                "authoritative references."
+            )
+
+        else:
+            st.warning("Please enter a pharmacy question.")
+
+    if st.button("✖ Close Assistant",
+                 key="ps_assistant_close"):
+
+        st.session_state.ps_assistant_open = False
+        st.session_state.ps_floating_feature = None
+        st.rerun()
