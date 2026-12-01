@@ -3038,13 +3038,31 @@ healthcare professional before submission.
                 height=450,
                 key="ps_case_report_output"
             )
+  
+            st.markdown(
+                """
+                <style>
+                div.stDownloadButton > button {
+                    background: linear-gradient(135deg, #123B5D, #075B78) !important;
+                    color: #FFFFFF !important;
+                    border: 1px solid #00D5FF !important;
+                    border-radius: 10px !important;
+                    font-weight: 700 !important;
+                    font-size: 15px !important;
+                }
 
-            st.download_button(
-                "⬇️ Download Case Report",
-                data=st.session_state["ps_generated_case_report"],
-                file_name="PharmaSentry_Clinical_Case_Report.txt",
-                mime="text/plain",
-                key="ps_download_case_report"
+                div.stDownloadButton > button p {
+                    color: #FFFFFF !important;
+                }
+
+                div.stDownloadButton > button:hover {
+                    background: #087A9B !important;
+                    color: #FFFFFF !important;
+                    border: 1px solid #00E5FF !important;
+                }
+                </style>
+                """,
+                unsafe_allow_html=True
             )
 
     else:
