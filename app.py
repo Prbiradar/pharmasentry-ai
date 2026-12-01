@@ -2829,10 +2829,27 @@ if st.session_state.ps_assistant_open:
 
             st.warning("Please enter a drug name or pharmacy question.")
 
-    st.info(
-        "Database-backed information only. "
-        "This version does not yet generate AI clinical answers. "
-        "Verify clinical decisions against authoritative references."
+    st.markdown(
+        """
+        <div style="
+            background-color: #163B59;
+            color: #FFFFFF;
+            padding: 15px 18px;
+            border-left: 5px solid #00D5FF;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.7;
+            margin-top: 15px;
+        ">
+            <span style="color:#00E5FF;">ℹ️ IMPORTANT INFORMATION</span>
+            <br>
+            Database-backed information only.
+            This version does not yet generate AI clinical answers.
+            Verify clinical decisions against authoritative references.
+        </div>
+        """,
+        unsafe_allow_html=True
     )
 
     if st.button("✖ Close Assistant", key="ps_assistant_close"):
