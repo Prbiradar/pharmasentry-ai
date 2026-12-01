@@ -2623,31 +2623,128 @@ with st.container(key="ps_floating_toolbar"):
 if st.session_state.ps_floating_feature:
     st.markdown("---")
 
-    st.subheader(
-        "✨ " + st.session_state.ps_floating_feature
-    )
+    selected_feature = st.session_state.ps_floating_feature
 
-    st.markdown(
-        """
-        <div style="
-            background: linear-gradient(135deg, #123B5D, #075B78);
-            color: #FFFFFF;
-            padding: 16px;
-            border-radius: 12px;
-            border: 1px solid #00D5FF;
-            font-size: 15px;
-            font-weight: 600;
-            line-height: 1.7;
-        ">
-            <span style="color:#00E5FF; font-size:17px;">
-                ✓ QUICK ACCESS FEATURE SELECTED
-            </span>
-            <br>
-            Its dedicated functionality will be integrated next.
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+    st.subheader("✨ " + selected_feature)
+
+    # PRESCRIPTION AUDIT ASSISTANT
+    if selected_feature == "Prescription Audit Assistant":
+
+        st.markdown("### 📋 Prescription Completeness Audit")
+
+        st.info(
+            "Enter prescription details below. This tool checks "
+            "documentation completeness, not clinical appropriateness."
+        )
+
+        prescription_text = st.text_area(
+            "Paste or enter prescription details:",
+            placeholder=(
+                "Patient Name:\n"
+                "Age:\n"
+                "Diagnosis:\n"
+                "Allergies:\n"
+                "Drug Name:\n"
+                "Strength:\n"
+                "Dose:\n"
+                "Route:\n"
+                "Frequency:\n"
+                "Duration:\n"
+                "Quantity:\n"
+                "Prescriber:"
+            ),
+            height=250,
+            key="ps_prescription_audit_input"
+        )
+
+        if st.button(
+            "🔍 Audit Prescription",
+            key="ps_run_prescription_audit"
+        ):
+
+            if not prescription_text.strip():
+
+                st.warning("Please enter prescription details first.")
+
+            else:
+
+                prescription_lower = prescription_text.lower()
+
+                required_fields = {
+                    "Patient Name": ["patient name", "name:"],
+                    "Age": ["age:", "years old"],
+                    "Diagnosis": ["diagnosis:", "indication:"],
+                    "Allergies": ["allergies:", "drug allergy:"],
+                    "Drug Name": ["drug name:", "medicine:"],
+                    "Strength": ["strength:", "mg", "mcg"],
+                    "Dose": ["dose:", "dosage:"],
+                    "Route": ["route:", "oral", "iv", "im"],
+                    "Frequency": ["frequency:", "once daily", "twice daily", "bd", "tds"],
+                    "Duration": ["duration:", "days"],
+                    "Quantity": ["quantity:", "total quantity:"],
+                    "Prescriber": ["prescriber:", "doctor:"]
+                }
+
+                missing_fields = []
+
+                for field, keywords in required_fields.items():
+
+                    if not any(
+                        keyword in prescription_lower
+                        for keyword in keywords
+                    ):
+                        missing_fields.append(field)
+
+                st.markdown("### 📊 Prescription Audit Results")
+
+                if missing_fields:
+
+                    st.warning(
+                        "Documentation gaps identified: "
+                        + str(len(missing_fields))
+                    )
+
+                    st.markdown("**Fields requiring verification:**")
+
+                    for field in missing_fields:
+                        st.markdown("- ⚠️ " + field)
+
+                else:
+
+                    st.success(
+                        "All selected documentation fields appear to be present."
+                    )
+
+                st.caption(
+                    "This is a preliminary text-based completeness check. "
+                    "It does not verify dose appropriateness, interactions, "
+                    "contraindications, or prescribing safety. A qualified "
+                    "healthcare professional must review the prescription."
+                )
+
+    else:
+
+        st.markdown(
+            """
+            <div style="
+                background: linear-gradient(135deg, #123B5D, #075B78);
+                color: #FFFFFF;
+                padding: 16px;
+                border-radius: 12px;
+                border: 1px solid #00D5FF;
+                font-size: 15px;
+                font-weight: 600;
+                line-height: 1.7;
+            ">
+                <span style="color:#00E5FF; font-size:17px;">
+                    ✓ QUICK ACCESS FEATURE SELECTED
+                </span>
+                <br>
+                Dedicated functionality will be integrated next.
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
     if st.button("✖ Close Feature", key="ps_close_floating"):
         st.session_state.ps_floating_feature = None
