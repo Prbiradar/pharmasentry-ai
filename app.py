@@ -2765,6 +2765,288 @@ if st.session_state.ps_floating_feature:
                     "healthcare professional must review the prescription."
                 )
 
+    elif selected_feature == "Clinical Case Report Generator":
+
+        st.markdown("### 📝 Pharmacovigilance Case Report Generator")
+
+        st.markdown(
+            """
+            <div style="
+                background: linear-gradient(135deg, #123B5D, #075B78);
+                color: #FFFFFF;
+                padding: 15px;
+                border-radius: 10px;
+                border: 1px solid #00D5FF;
+                font-size: 15px;
+                line-height: 1.7;
+            ">
+                <b style="color:#00E5FF;">
+                    CLINICAL CASE DOCUMENTATION
+                </b>
+                <br>
+                Enter the available clinical information to generate
+                a structured draft pharmacovigilance case report.
+                Use de-identified patient information.
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+        st.markdown("#### 1. Patient Information")
+
+        case_id = st.text_input(
+            "Case Reference ID",
+            key="ps_case_id"
+        )
+
+        patient_age = st.text_input(
+            "Patient Age",
+            key="ps_case_age"
+        )
+
+        patient_sex = st.selectbox(
+            "Patient Sex",
+            ["Not specified", "Male", "Female", "Other"]
+        )
+
+        st.markdown("#### 2. Suspected Drug Information")
+
+        suspected_drug = st.text_input(
+            "Suspected Drug Name",
+            key="ps_case_drug"
+        )
+
+        drug_dose = st.text_input(
+            "Dose and Route",
+            key="ps_case_dose"
+        )
+
+        drug_indication = st.text_input(
+            "Indication for Drug Use",
+            key="ps_case_indication"
+        )
+
+        treatment_dates = st.text_input(
+            "Treatment Start and Stop Dates",
+            key="ps_case_dates"
+        )
+
+        concomitant_drugs = st.text_area(
+            "Concomitant Medications",
+            key="ps_case_concomitant"
+        )
+
+        st.markdown("#### 3. Adverse Drug Reaction Details")
+
+        reaction_description = st.text_area(
+            "Description of Adverse Reaction",
+            key="ps_case_reaction"
+        )
+
+        reaction_onset = st.text_input(
+            "Reaction Onset Date / Time",
+            key="ps_case_onset"
+        )
+
+        seriousness = st.multiselect(
+            "Seriousness Criteria (if applicable)",
+            [
+                "Death",
+                "Life-threatening",
+                "Hospitalization",
+                "Prolonged hospitalization",
+                "Disability",
+                "Congenital anomaly",
+                "Other medically important event",
+                "Not reported"
+            ],
+            key="ps_case_seriousness"
+        )
+
+        st.markdown("#### 4. Clinical Findings and Management")
+
+        medical_history = st.text_area(
+            "Relevant Medical History",
+            key="ps_case_history"
+        )
+
+        laboratory_findings = st.text_area(
+            "Laboratory and Diagnostic Findings",
+            key="ps_case_labs"
+        )
+
+        management = st.text_area(
+            "Management of Adverse Reaction",
+            key="ps_case_management"
+        )
+
+        dechallenge = st.selectbox(
+            "Dechallenge Information",
+            [
+                "Not reported",
+                "Positive",
+                "Negative",
+                "Not applicable"
+            ],
+            key="ps_case_dechallenge"
+        )
+
+        rechallenge = st.selectbox(
+            "Rechallenge Information",
+            [
+                "Not reported",
+                "Positive",
+                "Negative",
+                "Not applicable"
+            ],
+            key="ps_case_rechallenge"
+        )
+
+        outcome = st.selectbox(
+            "Patient Outcome",
+            [
+                "Not reported",
+                "Recovered",
+                "Recovering",
+                "Not recovered",
+                "Recovered with sequelae",
+                "Fatal",
+                "Unknown"
+            ],
+            key="ps_case_outcome"
+        )
+
+        reporter_details = st.text_input(
+            "Reporter / Department (optional)",
+            key="ps_case_reporter"
+        )
+
+        if st.button(
+            "📄 Generate Clinical Case Report",
+            key="ps_generate_case_report"
+        ):
+
+            if not suspected_drug.strip() or not reaction_description.strip():
+
+                st.warning(
+                    "Please enter at least the suspected drug name "
+                    "and adverse reaction description."
+                )
+
+            else:
+
+                case_report = f"""
+PHARMACOSENTINEL AI
+CLINICAL PHARMACOVIGILANCE CASE REPORT
+==================================================
+
+1. CASE IDENTIFICATION
+
+Case Reference ID: {case_id or "Not reported"}
+
+2. PATIENT DEMOGRAPHIC INFORMATION
+
+Age: {patient_age or "Not reported"}
+Sex: {patient_sex}
+
+3. SUSPECTED DRUG INFORMATION
+
+Suspected Drug: {suspected_drug}
+Dose and Route: {drug_dose or "Not reported"}
+Indication: {drug_indication or "Not reported"}
+Treatment Start / Stop Dates: {treatment_dates or "Not reported"}
+
+Concomitant Medications:
+{concomitant_drugs or "Not reported"}
+
+4. ADVERSE DRUG REACTION DESCRIPTION
+
+Reaction Description:
+{reaction_description}
+
+Reaction Onset:
+{reaction_onset or "Not reported"}
+
+Seriousness Criteria:
+{", ".join(seriousness) if seriousness else "Not reported"}
+
+5. RELEVANT CLINICAL INFORMATION
+
+Medical History:
+{medical_history or "Not reported"}
+
+Laboratory and Diagnostic Findings:
+{laboratory_findings or "Not reported"}
+
+6. MANAGEMENT AND OUTCOME
+
+Management:
+{management or "Not reported"}
+
+Dechallenge: {dechallenge}
+Rechallenge: {rechallenge}
+Patient Outcome: {outcome}
+
+7. REPORTER INFORMATION
+
+Reporter / Department:
+{reporter_details or "Not reported"}
+
+8. CASE SUMMARY
+
+The reported case concerns a patient of age
+{patient_age or "not reported"} and sex {patient_sex},
+who received {suspected_drug} for
+{drug_indication or "an unreported indication"}.
+
+Following drug exposure, the patient experienced
+the following reported adverse reaction:
+
+{reaction_description}
+
+The reaction was reported with an onset of
+{reaction_onset or "an unreported date"}.
+
+The documented management was:
+{management or "Not reported"}
+
+The reported patient outcome was:
+{outcome}.
+
+==================================================
+
+IMPORTANT:
+This is an automatically structured draft based only on
+the information entered by the user.
+
+It does not establish drug-event causality, determine
+ADR preventability, or replace clinical assessment.
+
+The report must be reviewed and verified by a qualified
+healthcare professional before submission.
+"""
+
+                st.session_state["ps_generated_case_report"] = case_report
+
+        if st.session_state.get("ps_generated_case_report"):
+
+            st.markdown("### 📑 Generated Case Report")
+
+            st.text_area(
+                "Review your generated report:",
+                value=st.session_state["ps_generated_case_report"],
+                height=450,
+                key="ps_case_report_output"
+            )
+
+            st.download_button(
+                "⬇️ Download Case Report",
+                data=st.session_state["ps_generated_case_report"],
+                file_name="PharmaSentry_Clinical_Case_Report.txt",
+                mime="text/plain",
+                key="ps_download_case_report"
+            )
+
     else:
 
         st.markdown(
