@@ -2646,5 +2646,3 @@ if st.session_state.ps_floating_feature:
         st.session_state.ps_floating_feature = None
         st.rerun()
 
-
-
