@@ -2696,12 +2696,24 @@ if st.session_state.ps_floating_feature:
                         missing_fields.append(field)
 
                 st.markdown("### 📊 Prescription Audit Results")
-
+ 
                 if missing_fields:
 
-                    st.warning(
-                        "Documentation gaps identified: "
-                        + str(len(missing_fields))
+                    st.markdown(
+                        f"""
+                        <div style="
+                            background-color: #4A2B12;
+                            color: #FFFFFF;
+                            border: 1px solid #FFB347;
+                            border-radius: 10px;
+                            padding: 14px;
+                            font-size: 16px;
+                            font-weight: 700;
+                        ">
+                            ⚠️ DOCUMENTATION GAPS IDENTIFIED: {len(missing_fields)}
+                        </div>
+                        """,
+                        unsafe_allow_html=True
                     )
 
                     st.markdown("**Fields requiring verification:**")
@@ -2710,23 +2722,23 @@ if st.session_state.ps_floating_feature:
                         st.markdown("- ⚠️ " + field)
 
                 else:
-                   
-st.markdown(
-    """
-    <div style="
-        background-color: #123B35;
-        color: #FFFFFF;
-        border: 1px solid #00E5A8;
-        border-radius: 10px;
-        padding: 14px;
-        font-size: 16px;
-        font-weight: 700;
-    ">
-        ✓ ALL SELECTED DOCUMENTATION FIELDS APPEAR TO BE PRESENT
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+
+                    st.markdown(
+                        """
+                        <div style="
+                            background-color: #123B35;
+                            color: #FFFFFF;
+                            border: 1px solid #00E5A8;
+                            border-radius: 10px;
+                            padding: 14px;
+                            font-size: 16px;
+                            font-weight: 700;
+                        ">
+                            ✓ ALL SELECTED DOCUMENTATION FIELDS APPEAR TO BE PRESENT
+                        </div>
+                        """,
+                        unsafe_allow_html=True
+                    )
 
                 st.caption(
                     "This is a preliminary text-based completeness check. "
