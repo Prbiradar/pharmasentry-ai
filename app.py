@@ -3065,6 +3065,15 @@ healthcare professional before submission.
                 unsafe_allow_html=True
             )
 
+            st.download_button(
+                label="⬇️ DOWNLOAD CLINICAL CASE REPORT",
+                data=st.session_state["ps_generated_case_report"],
+                file_name="PharmaSentry_Clinical_Case_Report.txt",
+                mime="text/plain",
+                key="ps_download_case_report",
+                use_container_width=True
+            )
+
     else:
 
         st.markdown(
