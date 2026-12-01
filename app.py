@@ -2636,12 +2636,9 @@ if st.session_state.ps_floating_feature:
         st.rerun()
 
 # ==========================================
-# PHARMASENTRY AI - DATABASE CONNECTED ASSISTANT
+# PHARMASENTRY AI - SMART DRUG SEARCH
+# Uses existing drugs_df database
 # ==========================================
-
-import streamlit as st
-import pandas as pd
-import os
 
 if "ps_assistant_open" not in st.session_state:
     st.session_state.ps_assistant_open = False
@@ -2653,78 +2650,93 @@ if st.session_state.ps_assistant_open:
 
     st.markdown("---")
     st.markdown("## 🤖 PharmaSentry AI Pharmacy Assistant")
-    st.caption("Drug Information & Safety Database Search")
+    st.caption("Connected to the existing PharmaSentry drug database")
 
-    user_question = st.text_input(
+    question = st.text_input(
         "Ask your pharmacy question:",
-        placeholder="Example: Paracetamol ADR",
+        placeholder="Example: What are the ADRs of Paracetamol?",
         key="ps_assistant_question"
     )
 
-    if st.button("🔍 Search Drug Database", key="ps_assistant_search"):
+    if st.button("🔍 Search Drug Information", key="ps_assistant_search"):
 
-        if user_question.strip():
+        if question.strip():
 
-            database_path = "Drug_Master.csv"
+            # Access existing database
+            if "drugs_df" in globals() and not drugs_df.empty:
 
-            if os.path.exists(database_path):
+                if "Drug_Name" in drugs_df.columns:
 
-                try:
-                    df = pd.read_csv(database_path)
-                    search_term = user_question.strip().lower()
+                    names = drugs_df["Drug_Name"].fillna("").astype(str)
 
-                    searchable_columns = [
-                        col for col in df.columns
-                        if df[col].dtype == "object"
+                    # Match drug names appearing anywhere in the question
+                    search_text = question.strip().lower()
+
+                    matched = names[
+                        names.apply(
+                            lambda name: bool(name.strip()) and (
+                                name.strip().lower() in search_text
+                                or search_text in name.strip().lower()
+                            )
+                        )
                     ]
 
-                    mask = pd.Series(False, index=df.index)
+                    # Also allow individual drug-name tokens
+                    if matched.empty:
+                        tokens = [
+                            word for word in search_text.split()
+                            if len(word) >= 5
+                        ]
 
-                    for col in searchable_columns:
-                        mask |= (
-                            df[col].fillna("")
-                            .astype(str)
-                            .str.lower()
-                            .str.contains(search_term, regex=False)
-                        )
+                        matched = names[
+                            names.apply(
+                                lambda name: any(
+                                    token in name.lower()
+                                    for token in tokens
+                                )
+                            )
+                        ]
 
-                    results = df[mask]
-
-                    if not results.empty:
+                    if not matched.empty:
 
                         st.success(
-                            f"Found {len(results)} matching drug record(s)."
+                            f"Found {len(matched)} matching medicine(s)."
                         )
 
-                        for _, drug in results.iterrows():
+                        for index in matched.index:
+
+                            drug = drugs_df.loc[index]
 
                             with st.expander(
-                                str(drug.get("Drug_Name", "Drug Record"))
+                                "💊 " + str(drug["Drug_Name"]),
+                                expanded=True
                             ):
-                                for col, value in drug.items():
-                                    st.write(f"**{col}:** {value}")
+
+                                for column, value in drug.items():
+                                    if str(value).strip():
+                                        st.write(
+                                            f"**{column}:** {value}"
+                                        )
 
                     else:
                         st.warning(
-                            "No exact database match found. "
-                            "Try entering only the drug name, "
-                            "such as Paracetamol."
+                            "No matching medicine found in Drug_Master.csv."
                         )
 
-                except Exception as e:
-                    st.error(f"Database search error: {e}")
+                else:
+                    st.error("Drug_Name column is missing.")
 
             else:
                 st.error(
-                    "Drug_Master.csv not found. "
-                    "Check the existing database file path."
+                    "Existing drugs_df database is unavailable."
                 )
 
         else:
-            st.warning("Please enter a drug name or search term.")
+            st.warning("Enter a drug name or pharmacy question.")
 
     if st.button("✖ Close Assistant", key="ps_assistant_close"):
         st.session_state.ps_assistant_open = False
         st.session_state.ps_floating_feature = None
         st.rerun()
+
 
