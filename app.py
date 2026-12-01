@@ -2558,15 +2558,28 @@ elif page == "About":
 # ==========================================
 
 # ==========================================
-# PHARMASENTRY AI - FLOATING ICON TOOLBAR
+# PHARMASENTRY AI - INTERACTIVE FLOATING HUB
 # ==========================================
 
 import streamlit as st
 
+if "ps_floating_feature" not in st.session_state:
+    st.session_state.ps_floating_feature = None
+
+ps_features = {
+    "🤖": "AI Pharmacy Assistant",
+    "💊": "Drug Information Hub",
+    "⚖️": "Drug Interaction Checker",
+    "🧮": "Dose Calculator",
+    "🔬": "ADR Intelligence",
+    "🫀": "Clinical Decision Support",
+    "📚": "Pharmacy Knowledge Hub",
+    "🔔": "Safety Alert Centre",
+    "📈": "Pharmacy Analytics"
+}
+
 st.markdown("""
 <style>
-
-/* Right side floating toolbar */
 .ps-floating-toolbar {
     position: fixed;
     right: 12px;
@@ -2574,61 +2587,64 @@ st.markdown("""
     z-index: 999999;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 12px;
+    gap: 9px;
+    padding: 10px;
     background: #102c4a;
     border: 1px solid #00c8e8;
     border-radius: 18px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.35);
+    box-shadow: 0 5px 25px rgba(0,0,0,.35);
 }
-
-/* Individual icons */
 .ps-floating-toolbar .ps-icon {
     width: 43px;
     height: 43px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #194c78;
     border-radius: 12px;
+    background: #194c78;
+    color: white;
     font-size: 22px;
     cursor: pointer;
-    transition: 0.25s;
-    text-decoration: none;
 }
-
 .ps-floating-toolbar .ps-icon:hover {
     background: #00a9c7;
-    transform: scale(1.12);
+    transform: scale(1.1);
 }
-
-/* Mobile adjustment */
-@media(max-width: 700px) {
-    .ps-floating-toolbar {
-        right: 4px;
-        gap: 6px;
-        padding: 6px;
-    }
-    .ps-floating-toolbar .ps-icon {
-        width: 35px;
-        height: 35px;
-        font-size: 18px;
-    }
-}
-
 </style>
-
-<div class="ps-floating-toolbar">
-    <div class="ps-icon" title="AI Pharmacy Assistant">🤖</div>
-    <div class="ps-icon" title="Drug Information">💊</div>
-    <div class="ps-icon" title="Drug Interaction Checker">⚖️</div>
-    <div class="ps-icon" title="Dose Calculator">🧮</div>
-    <div class="ps-icon" title="ADR Intelligence">🔬</div>
-    <div class="ps-icon" title="Clinical Decision Support">🫀</div>
-    <div class="ps-icon" title="Pharmacy Knowledge Hub">📚</div>
-    <div class="ps-icon" title="Safety Alerts">🔔</div>
-    <div class="ps-icon" title="Analytics">📈</div>
-</div>
 """, unsafe_allow_html=True)
+
+st.markdown(
+    '<div class="ps-floating-toolbar">' +
+    ''.join(
+        f'<div class="ps-icon" title="{name}">{icon}</div>'
+        for icon, name in ps_features.items()
+    ) +
+    '</div>',
+    unsafe_allow_html=True
+)
+
+st.markdown("### PharmaSentry AI – Quick Access")
+
+ps_selected = st.selectbox(
+    "Select a floating feature to open:",
+    ["Choose a feature"] + list(ps_features.values()),
+    key="ps_feature_selector"
+)
+
+if ps_selected != "Choose a feature":
+    st.session_state.ps_floating_feature = ps_selected
+
+if st.session_state.ps_floating_feature:
+    st.markdown("---")
+    st.subheader(st.session_state.ps_floating_feature)
+    st.info(
+        "This feature is selected. Its dedicated functionality "
+        "will be integrated in the next development step."
+    )
+
+    if st.button("Close Feature", key="ps_close_feature"):
+        st.session_state.ps_floating_feature = None
+        st.rerun()
+
 
 
