@@ -2726,43 +2726,44 @@ if st.session_state.ps_assistant_open:
                             for word in search_words
                         )
                     ]
-
+         
                 if matched_indices:
 
-st.markdown(
-    f"""
-    <div style="
-        background-color: #123D32;
-        color: #FFFFFF;
-        padding: 12px 16px;
-        border-radius: 10px;
-        font-size: 16px;
-        font-weight: 700;
-        margin: 10px 0;
-    ">
-        ✓ Found {len(matched_indices)} matching drug record(s).
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+                    st.markdown(
+                        f"""
+                        <div style="
+                            background-color: #123D32;
+                            color: #FFFFFF;
+                            padding: 12px 16px;
+                            border-radius: 10px;
+                            font-size: 16px;
+                            font-weight: 700;
+                            margin: 10px 0;
+                        ">
+                            ✓ Found {len(matched_indices)} matching drug record(s).
+                        </div>
+                        """,
+                        unsafe_allow_html=True
+                    )
 
                     for index in matched_indices:
 
                         drug = drugs.loc[index]
 
-with st.expander(
-    "💊 " + str(drug["Drug_Name"]),
-    expanded=True
-):
+                        with st.expander(
+                            "💊 " + str(drug["Drug_Name"]),
+                            expanded=True
+                        ):
 
-    st.markdown(
-    f"""
-    <h3 style="color:#00CFE8; font-weight:800;">
-        💊 {drug["Drug_Name"]}
-    </h3>
-    """,
-    unsafe_allow_html=True
-)
+                            st.markdown(
+                                f"""
+                                <h3 style="color:#00CFE8;">
+                                    💊 {drug["Drug_Name"]}
+                                </h3>
+                                """,
+                                unsafe_allow_html=True
+                            )
+
                             st.write(
                                 "**Drug ID:**",
                                 drug.get("Drug_ID", "Not available")
