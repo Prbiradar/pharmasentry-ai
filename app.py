@@ -2568,14 +2568,15 @@ if "ps_floating_feature" not in st.session_state:
 
 ps_features = {
     "🤖": "AI Pharmacy Assistant",
-    "💊": "Drug Information Hub",
-    "⚖️": "Drug Interaction Checker",
-    "🧮": "Dose Calculator",
-    "🔬": "ADR Intelligence",
-    "🫀": "Clinical Decision Support",
-    "📚": "Pharmacy Knowledge Hub",
-    "🔔": "Safety Alert Centre",
-    "📈": "Pharmacy Analytics"
+    "📋": "Prescription Audit Assistant",
+    "📝": "Clinical Case Report Generator",
+    "👨‍⚕️": "Patient Counselling Generator",
+    "🛡️": "Drug Recall & Safety Tracker",
+    "💊": "Medication Reconciliation",
+    "🦠": "Antimicrobial Stewardship Assistant",
+    "🧪": "Laboratory Monitoring Assistant",
+    "📅": "Medication Adherence Planner",
+    "📑": "Research Manuscript Assistant"
 }
 
 st.markdown("""
