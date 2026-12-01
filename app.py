@@ -2647,6 +2647,32 @@ if "ps_assistant_open" not in st.session_state:
 if st.session_state.get("ps_floating_feature") == "AI Pharmacy Assistant":
     st.session_state.ps_assistant_open = True
 
+st.markdown("""
+<style>
+/* Pharmacy Assistant text visibility */
+
+div[data-testid="stExpander"] details summary,
+div[data-testid="stExpander"] details summary p {
+    color: #ffffff !important;
+}
+
+div[data-testid="stExpander"] details div[data-testid="stMarkdownContainer"],
+div[data-testid="stExpander"] details div[data-testid="stMarkdownContainer"] p {
+    color: #ffffff !important;
+}
+
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] div {
+    color: #ffffff !important;
+}
+
+.ps-assistant-text {
+    color: #ffffff !important;
+    font-size: 15px !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
 if st.session_state.ps_assistant_open:
 
     st.markdown("---")
