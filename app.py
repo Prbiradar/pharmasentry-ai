@@ -2636,80 +2636,95 @@ if st.session_state.ps_floating_feature:
         st.rerun()
 
 # ==========================================
-# PHARMASENTRY AI - PHARMACY ASSISTANT
+# PHARMASENTRY AI - DATABASE CONNECTED ASSISTANT
 # ==========================================
 
 import streamlit as st
+import pandas as pd
+import os
 
 if "ps_assistant_open" not in st.session_state:
     st.session_state.ps_assistant_open = False
 
-# Open assistant from selected toolbar feature
 if st.session_state.get("ps_floating_feature") == "AI Pharmacy Assistant":
     st.session_state.ps_assistant_open = True
 
 if st.session_state.ps_assistant_open:
 
     st.markdown("---")
-    st.markdown("## 🤖 PharmaSentry AI Assistant")
-
-    st.caption(
-        "Intelligent Pharmacy Information and Drug Safety Support"
-    )
+    st.markdown("## 🤖 PharmaSentry AI Pharmacy Assistant")
+    st.caption("Drug Information & Safety Database Search")
 
     user_question = st.text_input(
         "Ask your pharmacy question:",
-        placeholder="Example: What are the common ADRs of paracetamol?",
+        placeholder="Example: Paracetamol ADR",
         key="ps_assistant_question"
     )
 
-    if st.button("🔍 Search Pharmacy Information",
-                 key="ps_assistant_search"):
+    if st.button("🔍 Search Drug Database", key="ps_assistant_search"):
 
         if user_question.strip():
 
-            st.markdown("### 📋 Search Results")
+            database_path = "Drug_Master.csv"
 
-            # Search existing drug database if available
-            if "drugs" in globals():
+            if os.path.exists(database_path):
 
-                matched = False
+                try:
+                    df = pd.read_csv(database_path)
+                    search_term = user_question.strip().lower()
 
-                for drug in drugs:
+                    searchable_columns = [
+                        col for col in df.columns
+                        if df[col].dtype == "object"
+                    ]
 
-                    searchable_text = str(drug).lower()
+                    mask = pd.Series(False, index=df.index)
 
-                    if any(
-                        word in searchable_text
-                        for word in user_question.lower().split()
-                        if len(word) > 3
-                    ):
-                        st.write(drug)
-                        matched = True
+                    for col in searchable_columns:
+                        mask |= (
+                            df[col].fillna("")
+                            .astype(str)
+                            .str.lower()
+                            .str.contains(search_term, regex=False)
+                        )
 
-                if not matched:
-                    st.warning(
-                        "No direct match found in the current drug database."
-                    )
+                    results = df[mask]
+
+                    if not results.empty:
+
+                        st.success(
+                            f"Found {len(results)} matching drug record(s)."
+                        )
+
+                        for _, drug in results.iterrows():
+
+                            with st.expander(
+                                str(drug.get("Drug_Name", "Drug Record"))
+                            ):
+                                for col, value in drug.items():
+                                    st.write(f"**{col}:** {value}")
+
+                    else:
+                        st.warning(
+                            "No exact database match found. "
+                            "Try entering only the drug name, "
+                            "such as Paracetamol."
+                        )
+
+                except Exception as e:
+                    st.error(f"Database search error: {e}")
 
             else:
-                st.warning(
-                    "Drug database is not currently available "
-                    "to this assistant."
+                st.error(
+                    "Drug_Master.csv not found. "
+                    "Check the existing database file path."
                 )
 
-            st.info(
-                "This is a database search prototype, not an AI-generated "
-                "clinical answer. Verify drug information using "
-                "authoritative references."
-            )
-
         else:
-            st.warning("Please enter a pharmacy question.")
+            st.warning("Please enter a drug name or search term.")
 
-    if st.button("✖ Close Assistant",
-                 key="ps_assistant_close"):
-
+    if st.button("✖ Close Assistant", key="ps_assistant_close"):
         st.session_state.ps_assistant_open = False
         st.session_state.ps_floating_feature = None
         st.rerun()
+
