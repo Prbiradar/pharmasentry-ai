@@ -2626,9 +2626,26 @@ if st.session_state.ps_floating_feature:
         "✨ " + st.session_state.ps_floating_feature
     )
 
-    st.info(
-        "Quick Access feature selected successfully. "
-        "Its dedicated functionality will be integrated next."
+    st.markdown(
+        """
+        <div style="
+            background: linear-gradient(135deg, #123B5D, #075B78);
+            color: #FFFFFF;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid #00D5FF;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.7;
+        ">
+            <span style="color:#00E5FF; font-size:17px;">
+                ✓ QUICK ACCESS FEATURE SELECTED
+            </span>
+            <br>
+            Its dedicated functionality will be integrated next.
+        </div>
+        """,
+        unsafe_allow_html=True
     )
 
     if st.button("✖ Close Feature", key="ps_close_floating"):
