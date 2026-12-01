@@ -2632,9 +2632,27 @@ if st.session_state.ps_floating_feature:
 
         st.markdown("### 📋 Prescription Completeness Audit")
 
-        st.info(
-            "Enter prescription details below. This tool checks "
-            "documentation completeness, not clinical appropriateness."
+        st.markdown(
+            """
+            <div style="
+                background: linear-gradient(135deg, #123B5D, #075B78);
+                color: #FFFFFF;
+                padding: 15px;
+                border-radius: 10px;
+                border: 1px solid #00D5FF;
+                font-size: 15px;
+                font-weight: 600;
+                line-height: 1.7;
+            ">
+                <span style="color: #00E5FF;">
+                    ℹ️ PRESCRIPTION AUDIT INFORMATION
+                </span>
+                <br>
+                Enter prescription details below. This tool checks
+                documentation completeness, not clinical appropriateness.
+            </div>
+            """,
+            unsafe_allow_html=True
         )
 
         prescription_text = st.text_area(
