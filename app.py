@@ -2557,3 +2557,116 @@ elif page == "About":
 # PHARMASENTRY AI - ADR SIGNAL EXPLORER
 # ==========================================
 
+# ==========================================
+# PHARMASENTRY AI - FLOATING QUICK ACCESS
+# Isolated UI addition - preserves core logic
+# ==========================================
+
+import streamlit as st
+import streamlit.components.v1 as components
+
+components.html(
+    """
+    <style>
+    .ps-floating-toolbar {
+        position: fixed;
+        right: 12px;
+        top: 38%;
+        z-index: 999999;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        padding: 10px;
+        background: rgba(12, 31, 57, 0.94);
+        border: 1px solid rgba(0, 220, 255, 0.35);
+        border-radius: 18px;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+    }
+
+    .ps-float-item {
+        position: relative;
+        width: 43px;
+        height: 43px;
+        border-radius: 12px;
+        background: #163e67;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 21px;
+        cursor: pointer;
+        transition: 0.25s ease;
+        text-decoration: none;
+    }
+
+    .ps-float-item:hover {
+        background: #00a9c7;
+        transform: scale(1.12);
+    }
+
+    .ps-float-item span {
+        position: absolute;
+        right: 53px;
+        background: #102c4a;
+        color: white;
+        padding: 7px 11px;
+        border-radius: 7px;
+        font-size: 12px;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.2s;
+    }
+
+    .ps-float-item:hover span {
+        opacity: 1;
+    }
+
+    @media(max-width: 700px) {
+        .ps-floating-toolbar {
+            right: 5px;
+            top: 40%;
+            gap: 6px;
+            padding: 6px;
+        }
+        .ps-float-item {
+            width: 36px;
+            height: 36px;
+            font-size: 17px;
+        }
+    }
+    </style>
+
+    <div class="ps-floating-toolbar">
+        <a class="ps-float-item" title="AI Pharmacy Assistant">🤖
+            <span>AI Pharmacy Assistant</span>
+        </a>
+        <a class="ps-float-item" title="Drug Information">💊
+            <span>Drug Information Hub</span>
+        </a>
+        <a class="ps-float-item" title="Drug Interactions">⚖️
+            <span>Drug Interaction Checker</span>
+        </a>
+        <a class="ps-float-item" title="Dose Calculator">🧮
+            <span>Dose Calculator</span>
+        </a>
+        <a class="ps-float-item" title="ADR Intelligence">🔬
+            <span>ADR Intelligence</span>
+        </a>
+        <a class="ps-float-item" title="Clinical Support">🫀
+            <span>Clinical Decision Support</span>
+        </a>
+        <a class="ps-float-item" title="Knowledge Hub">📚
+            <span>Pharmacy Knowledge Hub</span>
+        </a>
+        <a class="ps-float-item" title="Safety Alerts">🔔
+            <span>Safety Alert Centre</span>
+        </a>
+        <a class="ps-float-item" title="Analytics">📈
+            <span>Pharmacy Analytics</span>
+        </a>
+    </div>
+    """,
+    height=0,
+    scrolling=False
+)
