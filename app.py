@@ -2710,10 +2710,23 @@ if st.session_state.ps_floating_feature:
                         st.markdown("- ⚠️ " + field)
 
                 else:
-
-                    st.success(
-                        "All selected documentation fields appear to be present."
-                    )
+                   
+st.markdown(
+    """
+    <div style="
+        background-color: #123B35;
+        color: #FFFFFF;
+        border: 1px solid #00E5A8;
+        border-radius: 10px;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: 700;
+    ">
+        ✓ ALL SELECTED DOCUMENTATION FIELDS APPEAR TO BE PRESENT
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
                 st.caption(
                     "This is a preliminary text-based completeness check. "
