@@ -2643,7 +2643,7 @@ st.markdown("### Database Connection Diagnostic")
 
 available_tables = []
 
-for variable_name, variable_value in globals().items():
+for variable_name, variable_value in list(globals().items()):
     if isinstance(variable_value, pd.DataFrame):
         available_tables.append({
             "Variable": variable_name,
