@@ -2635,108 +2635,30 @@ if st.session_state.ps_floating_feature:
         st.session_state.ps_floating_feature = None
         st.rerun()
 
-# ==========================================
-# PHARMASENTRY AI - SMART DRUG SEARCH
-# Uses existing drugs_df database
-# ==========================================
+# PHARMASENTRY AI - DATABASE DIAGNOSTIC
 
-if "ps_assistant_open" not in st.session_state:
-    st.session_state.ps_assistant_open = False
+import pandas as pd
 
-if st.session_state.get("ps_floating_feature") == "AI Pharmacy Assistant":
-    st.session_state.ps_assistant_open = True
+st.markdown("### Database Connection Diagnostic")
 
-if st.session_state.ps_assistant_open:
+available_tables = []
 
-    st.markdown("---")
-    st.markdown("## 🤖 PharmaSentry AI Pharmacy Assistant")
-    st.caption("Connected to the existing PharmaSentry drug database")
+for variable_name, variable_value in globals().items():
+    if isinstance(variable_value, pd.DataFrame):
+        available_tables.append({
+            "Variable": variable_name,
+            "Rows": len(variable_value),
+            "Columns": list(variable_value.columns)
+        })
 
-    question = st.text_input(
-        "Ask your pharmacy question:",
-        placeholder="Example: What are the ADRs of Paracetamol?",
-        key="ps_assistant_question"
+if available_tables:
+    st.success("DataFrame detected in application.")
+
+    for table in available_tables:
+        st.write("Variable:", table["Variable"])
+        st.write("Records:", table["Rows"])
+        st.write("Columns:", table["Columns"])
+else:
+    st.warning(
+        "No globally accessible DataFrame detected."
     )
-
-    if st.button("🔍 Search Drug Information", key="ps_assistant_search"):
-
-        if question.strip():
-
-            # Access existing database
-            if "drugs_df" in globals() and not drugs_df.empty:
-
-                if "Drug_Name" in drugs_df.columns:
-
-                    names = drugs_df["Drug_Name"].fillna("").astype(str)
-
-                    # Match drug names appearing anywhere in the question
-                    search_text = question.strip().lower()
-
-                    matched = names[
-                        names.apply(
-                            lambda name: bool(name.strip()) and (
-                                name.strip().lower() in search_text
-                                or search_text in name.strip().lower()
-                            )
-                        )
-                    ]
-
-                    # Also allow individual drug-name tokens
-                    if matched.empty:
-                        tokens = [
-                            word for word in search_text.split()
-                            if len(word) >= 5
-                        ]
-
-                        matched = names[
-                            names.apply(
-                                lambda name: any(
-                                    token in name.lower()
-                                    for token in tokens
-                                )
-                            )
-                        ]
-
-                    if not matched.empty:
-
-                        st.success(
-                            f"Found {len(matched)} matching medicine(s)."
-                        )
-
-                        for index in matched.index:
-
-                            drug = drugs_df.loc[index]
-
-                            with st.expander(
-                                "💊 " + str(drug["Drug_Name"]),
-                                expanded=True
-                            ):
-
-                                for column, value in drug.items():
-                                    if str(value).strip():
-                                        st.write(
-                                            f"**{column}:** {value}"
-                                        )
-
-                    else:
-                        st.warning(
-                            "No matching medicine found in Drug_Master.csv."
-                        )
-
-                else:
-                    st.error("Drug_Name column is missing.")
-
-            else:
-                st.error(
-                    "Existing drugs_df database is unavailable."
-                )
-
-        else:
-            st.warning("Enter a drug name or pharmacy question.")
-
-    if st.button("✖ Close Assistant", key="ps_assistant_close"):
-        st.session_state.ps_assistant_open = False
-        st.session_state.ps_floating_feature = None
-        st.rerun()
-
-
