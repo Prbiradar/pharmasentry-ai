@@ -2635,30 +2635,161 @@ if st.session_state.ps_floating_feature:
         st.session_state.ps_floating_feature = None
         st.rerun()
 
-# PHARMASENTRY AI - DATABASE DIAGNOSTIC
 
-import pandas as pd
+# ==========================================
+# PHARMASENTRY AI - CONNECTED PHARMACY ASSISTANT
+# Uses existing drugs DataFrame (140 records)
+# ==========================================
 
-st.markdown("### Database Connection Diagnostic")
+if "ps_assistant_open" not in st.session_state:
+    st.session_state.ps_assistant_open = False
 
-available_tables = []
+if st.session_state.get("ps_floating_feature") == "AI Pharmacy Assistant":
+    st.session_state.ps_assistant_open = True
 
-for variable_name, variable_value in list(globals().items()):
-    if isinstance(variable_value, pd.DataFrame):
-        available_tables.append({
-            "Variable": variable_name,
-            "Rows": len(variable_value),
-            "Columns": list(variable_value.columns)
-        })
+if st.session_state.ps_assistant_open:
 
-if available_tables:
-    st.success("DataFrame detected in application.")
+    st.markdown("---")
+    st.markdown("## 🤖 PharmaSentry AI Pharmacy Assistant")
+    st.caption("Connected to the existing 140-drug database")
 
-    for table in available_tables:
-        st.write("Variable:", table["Variable"])
-        st.write("Records:", table["Rows"])
-        st.write("Columns:", table["Columns"])
-else:
-    st.warning(
-        "No globally accessible DataFrame detected."
+    question = st.text_input(
+        "Ask your pharmacy question:",
+        placeholder="Example: What are the ADRs of Paracetamol?",
+        key="ps_assistant_question"
     )
+
+    if st.button(
+        "🔍 Search Pharmacy Database",
+        key="ps_assistant_search"
+    ):
+
+        if question.strip():
+
+            # Use the existing DataFrame
+            if "drugs" in globals() and not drugs.empty:
+
+                drug_names = (
+                    drugs["Drug_Name"]
+                    .fillna("")
+                    .astype(str)
+                    .str.strip()
+                )
+
+                search_text = question.strip().lower()
+
+                # Identify drug names mentioned in the question
+                matched_indices = [
+                    index
+                    for index, name in drug_names.items()
+                    if name and name.lower() in search_text
+                ]
+
+                # Fallback for partial drug-name searches
+                if not matched_indices:
+
+                    search_words = [
+                        word for word in search_text.split()
+                        if len(word) >= 5
+                    ]
+
+                    matched_indices = [
+                        index
+                        for index, name in drug_names.items()
+                        if name and any(
+                            word in name.lower()
+                            for word in search_words
+                        )
+                    ]
+
+                if matched_indices:
+
+                    st.success(
+                        f"Found {len(matched_indices)} matching drug record(s)."
+                    )
+
+                    for index in matched_indices:
+
+                        drug = drugs.loc[index]
+
+                        with st.expander(
+                            "💊 " + str(drug["Drug_Name"]),
+                            expanded=True
+                        ):
+
+                            st.write(
+                                "**Drug ID:**",
+                                drug.get("Drug_ID", "Not available")
+                            )
+
+                            st.write(
+                                "**Drug Class:**",
+                                drug.get("Drug_Class", "Not available")
+                            )
+
+                            st.write(
+                                "**Indication:**",
+                                drug.get("Indication", "Not available")
+                            )
+
+                            st.write(
+                                "**Common ADRs:**",
+                                drug.get("Common_ADR", "Not available")
+                            )
+
+                            st.write(
+                                "**Serious ADRs:**",
+                                drug.get("Serious_ADR", "Not available")
+                            )
+
+                            st.write(
+                                "**Warnings:**",
+                                drug.get("Warnings", "Not available")
+                            )
+
+                            st.write(
+                                "**Contraindications:**",
+                                drug.get("Contraindications", "Not available")
+                            )
+
+                            st.write(
+                                "**Monitoring:**",
+                                drug.get("Monitoring", "Not available")
+                            )
+
+                            st.write(
+                                "**Verification Status:**",
+                                drug.get("Verification_Status", "Not available")
+                            )
+
+                            st.write(
+                                "**Source:**",
+                                drug.get("Source", "Not available")
+                            )
+
+                else:
+
+                    st.warning(
+                        "No matching medicine found. "
+                        "Try entering the exact drug name."
+                    )
+
+            else:
+
+                st.error("Existing drugs database is unavailable.")
+
+        else:
+
+            st.warning("Please enter a drug name or pharmacy question.")
+
+    st.info(
+        "Database-backed information only. "
+        "This version does not yet generate AI clinical answers. "
+        "Verify clinical decisions against authoritative references."
+    )
+
+    if st.button("✖ Close Assistant", key="ps_assistant_close"):
+
+        st.session_state.ps_assistant_open = False
+        st.session_state.ps_floating_feature = None
+        st.rerun()
