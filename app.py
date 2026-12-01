@@ -2558,7 +2558,7 @@ elif page == "About":
 # ==========================================
 
 # ==========================================
-# PHARMASENTRY AI - INTERACTIVE FLOATING HUB
+# PHARMASENTRY AI - CLICKABLE QUICK ACCESS
 # ==========================================
 
 import streamlit as st
@@ -2580,69 +2580,57 @@ ps_features = {
 
 st.markdown("""
 <style>
-.ps-floating-toolbar {
+div.st-key-ps_floating_toolbar {
     position: fixed;
     right: 12px;
     top: 35%;
     z-index: 999999;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    padding: 10px;
+    width: 66px;
     background: #102c4a;
     border: 1px solid #00c8e8;
-    border-radius: 18px;
-    box-shadow: 0 5px 25px rgba(0,0,0,.35);
+    border-radius: 16px;
+    padding: 8px;
 }
-.ps-floating-toolbar .ps-icon {
-    width: 43px;
-    height: 43px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 12px;
+div.st-key-ps_floating_toolbar button {
+    width: 100%;
+    min-height: 42px;
     background: #194c78;
     color: white;
-    font-size: 22px;
-    cursor: pointer;
+    border: 1px solid #2874a6;
+    border-radius: 10px;
+    font-size: 21px;
 }
-.ps-floating-toolbar .ps-icon:hover {
+div.st-key-ps_floating_toolbar button:hover {
     background: #00a9c7;
-    transform: scale(1.1);
+    color: white;
+    border-color: #00e5ff;
 }
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown(
-    '<div class="ps-floating-toolbar">' +
-    ''.join(
-        f'<div class="ps-icon" title="{name}">{icon}</div>'
-        for icon, name in ps_features.items()
-    ) +
-    '</div>',
-    unsafe_allow_html=True
-)
+with st.container(key="ps_floating_toolbar"):
+    for icon, feature in ps_features.items():
+        if st.button(
+            icon,
+            key="ps_btn_" + str(list(ps_features).index(icon)),
+            help=feature,
+            use_container_width=True
+        ):
+            st.session_state.ps_floating_feature = feature
 
-st.markdown("### PharmaSentry AI – Quick Access")
-
-ps_selected = st.selectbox(
-    "Select a floating feature to open:",
-    ["Choose a feature"] + list(ps_features.values()),
-    key="ps_feature_selector"
-)
-
-if ps_selected != "Choose a feature":
-    st.session_state.ps_floating_feature = ps_selected
-
+# Feature display
 if st.session_state.ps_floating_feature:
     st.markdown("---")
-    st.subheader(st.session_state.ps_floating_feature)
-    st.info(
-        "This feature is selected. Its dedicated functionality "
-        "will be integrated in the next development step."
+
+    st.subheader(
+        "✨ " + st.session_state.ps_floating_feature
     )
 
-    if st.button("Close Feature", key="ps_close_feature"):
+    st.info(
+        "Quick Access feature selected successfully. "
+        "Its dedicated functionality will be integrated next."
+    )
+
+    if st.button("✖ Close Feature", key="ps_close_floating"):
         st.session_state.ps_floating_feature = None
         st.rerun()
-
