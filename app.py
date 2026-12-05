@@ -329,50 +329,167 @@ if st.session_state.recovery_mode:
 # ==========================================
 
 if st.session_state.authenticated_user is None:
-
-    
-    # ==========================================
-    # PHARMASENTRY AI LOGIN HEADER
-    # ==========================================
+   
+# ==========================================
+# PHARMASENTRY AI - REDESIGNED LOGIN HEADER
+# ==========================================
 
     st.markdown(
-"""<div style="
-display:flex;
-align-items:center;
-justify-content:center;
-gap:14px;
-flex-wrap:wrap;
-margin-top:10px;
-">
-<span style="
-display:inline-flex;
-align-items:center;
-justify-content:center;
-width:65px;
-height:65px;
-border-radius:18px;
-background:linear-gradient(145deg,#073B5C,#087E8B);
-border:2px solid #FFD166;
-box-shadow:0 0 16px rgba(0,229,255,0.45);
-font-size:37px;
-">🛡️</span>
-<span style="
-font-size:clamp(27px,5vw,43px);
-font-weight:900;
-letter-spacing:1.2px;
-background:linear-gradient(100deg,#00E5FF,#FFFFFF,#FFD166);
--webkit-background-clip:text;
-background-clip:text;
--webkit-text-fill-color:transparent;
-">PharmaSentry AI</span>
-</div>
-<div style="
-width:180px;
-height:3px;
-margin:17px auto 0;
-border-radius:5px;
-background:linear-gradient(90deg,transparent,#00E5FF,#FFD166,transparent);
-"></div>""",
+        """
+        <div style="
+            text-align:center;
+            margin-top:12px;
+            margin-bottom:8px;
+        ">
+
+            <div style="
+                display:inline-flex;
+                align-items:center;
+                justify-content:center;
+                width:65px;
+                height:65px;
+                border-radius:19px;
+                background:linear-gradient(145deg,#073B5C,#087E8B);
+                border:2px solid #FFD166;
+                box-shadow:0 0 20px rgba(0,229,255,0.4);
+                font-size:37px;
+            ">🛡️</div>
+
+            <h1 class="ps-login-title">PharmaSentry AI</h1>
+
+            <p class="ps-login-subtitle">
+                INTELLIGENT PHARMACY & DRUG SAFETY PLATFORM
+            </p>
+
+        </div>
+
+        <div class="ps-login-science">
+
+            <svg viewBox="0 0 700 210"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img"
+                 aria-label="Pharmaceutical capsules and benzene molecular structure">
+
+                <defs>
+                    <linearGradient id="psCapsuleCyan"
+                        x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FFFFFF"/>
+                        <stop offset="48%" stop-color="#8DECF0"/>
+                        <stop offset="100%" stop-color="#00A6A6"/>
+                    </linearGradient>
+
+                    <linearGradient id="psCapsuleGold"
+                        x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FFF4C2"/>
+                        <stop offset="100%" stop-color="#FFD166"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Left capsule -->
+                <g transform="translate(105 75) rotate(-32)">
+                    <rect x="-48" y="-16" width="96" height="32"
+                        rx="16"
+                        fill="url(#psCapsuleCyan)"
+                        stroke="#FFFFFF" stroke-width="2"/>
+                    <path d="M0 -16 V16"
+                        stroke="#075B78" stroke-width="2.5"/>
+                    <path d="M-36 -7 Q-20 -15 -5 -13"
+                        stroke="#FFFFFF" stroke-width="2"
+                        fill="none" opacity="0.8"/>
+                </g>
+
+                <!-- Lower capsule -->
+                <g transform="translate(195 145) rotate(22)">
+                    <rect x="-39" y="-14" width="78" height="28"
+                        rx="14"
+                        fill="url(#psCapsuleGold)"
+                        stroke="#FFFFFF" stroke-width="2"/>
+                    <path d="M0 -14 V14"
+                        stroke="#087E8B" stroke-width="2"/>
+                </g>
+
+                <!-- Benzene ring -->
+                <g transform="translate(350 91)"
+                    fill="none"
+                    stroke="#8DECF0"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+
+                    <path d="
+                        M0 -49
+                        L42 -25
+                        L42 25
+                        L0 49
+                        L-42 25
+                        L-42 -25
+                        Z
+                    "/>
+
+                    <!-- Alternating double bonds -->
+                    <path d="M-27 -24 L-5 -37"/>
+                    <path d="M29 -13 L29 13"/>
+                    <path d="M-27 24 L-5 37"/>
+
+                    <!-- Molecular centre -->
+                    <circle cx="0" cy="0" r="3"
+                        fill="#FFD166" stroke="none"/>
+
+                </g>
+
+                <!-- Molecular connections -->
+                <g stroke="#48C6CF" stroke-width="2.5" fill="none">
+                    <path d="M392 91 L445 91 L470 55"/>
+                    <path d="M308 91 L265 91 L245 55"/>
+                    <path d="M350 140 L350 165 L390 185"/>
+                </g>
+
+                <!-- Molecular atoms -->
+                <g fill="#FFD166">
+                    <circle cx="445" cy="91" r="5"/>
+                    <circle cx="470" cy="55" r="5"/>
+                    <circle cx="265" cy="91" r="5"/>
+                    <circle cx="245" cy="55" r="5"/>
+                    <circle cx="390" cy="185" r="4"/>
+                </g>
+
+                <!-- Right capsule -->
+                <g transform="translate(570 75) rotate(32)">
+                    <rect x="-48" y="-16" width="96" height="32"
+                        rx="16"
+                        fill="url(#psCapsuleCyan)"
+                        stroke="#FFFFFF" stroke-width="2"/>
+                    <path d="M0 -16 V16"
+                        stroke="#075B78" stroke-width="2.5"/>
+                    <path d="M-36 -7 Q-20 -15 -5 -13"
+                        stroke="#FFFFFF" stroke-width="2"
+                        fill="none" opacity="0.8"/>
+                </g>
+
+                <!-- Decorative molecular atoms -->
+                <g fill="#8DECF0">
+                    <circle cx="35" cy="35" r="3"/>
+                    <circle cx="50" cy="155" r="3"/>
+                    <circle cx="650" cy="35" r="3"/>
+                    <circle cx="665" cy="155" r="3"/>
+                    <circle cx="150" cy="25" r="2.5"/>
+                    <circle cx="535" cy="170" r="2.5"/>
+                </g>
+
+            </svg>
+
+            <p class="ps-login-caption">
+                PHARMACEUTICAL SCIENCE • MOLECULAR INNOVATION
+            </p>
+
+            <p class="ps-login-tagline">
+                💊 Medicines &nbsp; • &nbsp;
+                🧬 Molecules &nbsp; • &nbsp;
+                🛡️ Patient Safety
+            </p>
+
+        </div>
+        """,
         unsafe_allow_html=True
     )
 
