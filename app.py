@@ -3785,7 +3785,7 @@ information and the prescriber's directions before use.
                     unsafe_allow_html=True
                 )
 
-             st.markdown(
+                            st.markdown(
                     """
                     <style>
                     div.stDownloadButton > button {
@@ -3795,7 +3795,6 @@ information and the prescriber's directions before use.
                         border-radius: 10px !important;
                         font-weight: 800 !important;
                     }
-
                     div.stDownloadButton > button p {
                         color: #FFFFFF !important;
                         font-weight: 800 !important;
@@ -3804,6 +3803,7 @@ information and the prescriber's directions before use.
                     """,
                     unsafe_allow_html=True
                 )
+
                 st.download_button(
                     label="⬇️ DOWNLOAD RECONCILIATION REPORT",
                     data=result["report"],
@@ -3812,7 +3812,6 @@ information and the prescriber's directions before use.
                     key="ps_download_medrec",
                     use_container_width=True
                 )
-
     else:
 
         st.markdown(
