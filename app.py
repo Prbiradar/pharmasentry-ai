@@ -3175,9 +3175,24 @@ healthcare professional before submission.
         ):
 
             if not counsel_drug.strip() or not counsel_dose.strip():
-                st.warning(
-                    "Please enter at least the medicine name "
-                    "and prescribed dose."
+                
+                st.markdown(
+                    """
+                    <div style="
+                        background: linear-gradient(135deg, #7A2020, #A83232);
+                        color: #FFFFFF;
+                        padding: 14px;
+                        border-radius: 10px;
+                        border: 1px solid #FF7777;
+                        font-size: 15px;
+                        font-weight: 700;
+                        line-height: 1.6;
+                    ">
+                        ⚠️ Please enter at least the medicine name
+                        and prescribed dose.
+                    </div>
+                    """,
+                    unsafe_allow_html=True
                 )
 
             else:
