@@ -3858,6 +3858,323 @@ information and the prescriber's directions before use.
             "clinical medication errors."
         )
 
+    elif selected_feature == "Antimicrobial Stewardship Assistant":
+
+        st.markdown("### 🦠 Antimicrobial Stewardship Assistant")
+
+        st.markdown(
+            """
+            <div style="
+                background: linear-gradient(135deg, #123B5D, #075B78);
+                color: #FFFFFF;
+                padding: 14px;
+                border-radius: 10px;
+                border: 1px solid #00D5FF;
+                font-size: 15px;
+                font-weight: 600;
+                line-height: 1.6;
+            ">
+                Document antimicrobial use, microbiology findings,
+                antibiotic review and stewardship activities.
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+        st.warning(
+            "Documentation support only. Antibiotic selection, "
+            "dose, duration and treatment changes must be decided "
+            "by the responsible treating clinician."
+        )
+
+        with st.form("ps_antimicrobial_stewardship_form"):
+
+            st.markdown("#### 1. Patient and Infection Details")
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+                patient_id = st.text_input(
+                    "Patient ID / Reference",
+                    key="ps_ast_patient_id"
+                )
+
+                patient_age = st.text_input(
+                    "Patient Age",
+                    key="ps_ast_patient_age"
+                )
+
+                ward_department = st.text_input(
+                    "Ward / Department",
+                    key="ps_ast_ward"
+                )
+
+            with col2:
+                infection_site = st.text_input(
+                    "Suspected / Confirmed Infection Site",
+                    key="ps_ast_infection_site"
+                )
+
+                indication = st.text_input(
+                    "Clinical Indication / Diagnosis",
+                    key="ps_ast_indication"
+                )
+
+                review_date = st.date_input(
+                    "Stewardship Review Date",
+                    key="ps_ast_review_date"
+                )
+
+            st.markdown("#### 2. Antimicrobial Prescription Details")
+
+            col3, col4 = st.columns(2)
+
+            with col3:
+                antimicrobial_name = st.text_input(
+                    "Antimicrobial Name",
+                    key="ps_ast_drug"
+                )
+
+                antimicrobial_strength = st.text_input(
+                    "Strength / Dose",
+                    key="ps_ast_strength"
+                )
+
+                antimicrobial_route = st.selectbox(
+                    "Route",
+                    [
+                        "Select",
+                        "Oral",
+                        "Intravenous",
+                        "Intramuscular",
+                        "Other"
+                    ],
+                    key="ps_ast_route"
+                )
+
+            with col4:
+                antimicrobial_frequency = st.text_input(
+                    "Frequency",
+                    key="ps_ast_frequency"
+                )
+
+                start_date = st.text_input(
+                    "Treatment Start Date",
+                    key="ps_ast_start_date"
+                )
+
+                planned_duration = st.text_input(
+                    "Planned Duration",
+                    key="ps_ast_duration"
+                )
+
+            st.markdown("#### 3. Microbiology and Investigation Details")
+
+            culture_status = st.selectbox(
+                "Culture / Sensitivity Status",
+                [
+                    "Not performed",
+                    "Sample sent - results awaited",
+                    "No growth reported",
+                    "Organism identified",
+                    "Other / Not documented"
+                ],
+                key="ps_ast_culture_status"
+            )
+
+            organism = st.text_input(
+                "Identified Organism (if available)",
+                key="ps_ast_organism"
+            )
+
+            sensitivity_result = st.text_area(
+                "Culture and Sensitivity Findings",
+                key="ps_ast_sensitivity"
+            )
+
+            relevant_tests = st.text_area(
+                "Relevant Laboratory / Diagnostic Findings",
+                key="ps_ast_tests"
+            )
+
+            st.markdown("#### 4. Antimicrobial Review")
+
+            review_status = st.selectbox(
+                "Documented Review Outcome",
+                [
+                    "Pending review",
+                    "Continue as documented",
+                    "Narrowing / de-escalation reviewed",
+                    "Route change reviewed",
+                    "Duration reviewed",
+                    "Treatment modification documented",
+                    "Other"
+                ],
+                key="ps_ast_review_outcome"
+            )
+
+            review_notes = st.text_area(
+                "Stewardship Review Notes",
+                key="ps_ast_review_notes"
+            )
+
+            modification_details = st.text_area(
+                "Documented Treatment Changes (if any)",
+                key="ps_ast_modifications"
+            )
+
+            reviewer = st.text_input(
+                "Reviewed By / Designation",
+                key="ps_ast_reviewer"
+            )
+
+            submitted = st.form_submit_button(
+                "📄 GENERATE STEWARDSHIP REPORT",
+                use_container_width=True
+            )
+
+        if submitted:
+
+            if not antimicrobial_name.strip() or not indication.strip():
+
+                st.markdown(
+                    """
+                    <div style="
+                        background: linear-gradient(135deg, #7A2020, #A83232);
+                        color: #FFFFFF;
+                        padding: 14px;
+                        border-radius: 10px;
+                        border: 1px solid #FF7777;
+                        font-weight: 700;
+                    ">
+                        ⚠️ Please enter the antimicrobial name
+                        and clinical indication.
+                    </div>
+                    """,
+                    unsafe_allow_html=True
+                )
+
+            else:
+
+                stewardship_report = f"""
+PHARMASENTRY AI
+ANTIMICROBIAL STEWARDSHIP REVIEW REPORT
+
+1. PATIENT AND INFECTION DETAILS
+
+Patient ID / Reference: {patient_id or "Not reported"}
+Patient Age: {patient_age or "Not reported"}
+Ward / Department: {ward_department or "Not reported"}
+Infection Site: {infection_site or "Not reported"}
+Clinical Indication: {indication}
+Review Date: {review_date}
+
+2. ANTIMICROBIAL PRESCRIPTION DETAILS
+
+Antimicrobial Name: {antimicrobial_name}
+Strength / Dose: {antimicrobial_strength or "Not reported"}
+Route: {antimicrobial_route}
+Frequency: {antimicrobial_frequency or "Not reported"}
+Treatment Start Date: {start_date or "Not reported"}
+Planned Duration: {planned_duration or "Not reported"}
+
+3. MICROBIOLOGY AND INVESTIGATION DETAILS
+
+Culture Status: {culture_status}
+Identified Organism: {organism or "Not reported"}
+Culture and Sensitivity Findings:
+{sensitivity_result or "Not reported"}
+
+Relevant Laboratory / Diagnostic Findings:
+{relevant_tests or "Not reported"}
+
+4. ANTIMICROBIAL REVIEW
+
+Documented Review Outcome: {review_status}
+
+Stewardship Review Notes:
+{review_notes or "Not reported"}
+
+Documented Treatment Changes:
+{modification_details or "Not reported"}
+
+Reviewed By: {reviewer or "Not reported"}
+
+5. IMPORTANT NOTES
+
+This report records information entered by the user.
+It does not independently assess antibiotic appropriateness,
+establish infection diagnosis, interpret susceptibility,
+or recommend treatment changes.
+
+All antimicrobial decisions must be reviewed by the
+responsible treating clinician.
+
+END OF REPORT
+"""
+
+                st.session_state["ps_ast_report"] = stewardship_report
+
+                st.success("Stewardship report generated successfully.")
+
+        ast_report = st.session_state.get("ps_ast_report")
+
+        if ast_report:
+
+            st.markdown("#### Generated Stewardship Report")
+
+            st.text_area(
+                "Review the report before downloading",
+                value=ast_report,
+                height=420,
+                key="ps_ast_report_output"
+            )
+
+            st.markdown(
+                """
+                <style>
+                .st-key-ps_download_ast button {
+                    background: linear-gradient(
+                        135deg, #123B5D, #075B78
+                    ) !important;
+                    color: #FFFFFF !important;
+                    border: 2px solid #00D5FF !important;
+                    border-radius: 10px !important;
+                    min-height: 48px !important;
+                }
+
+                .st-key-ps_download_ast button,
+                .st-key-ps_download_ast button p,
+                .st-key-ps_download_ast button span,
+                .st-key-ps_download_ast button div {
+                    color: #FFFFFF !important;
+                    -webkit-text-fill-color: #FFFFFF !important;
+                    opacity: 1 !important;
+                    font-weight: 800 !important;
+                }
+
+                .st-key-ps_download_ast button:hover {
+                    border: 2px solid #FFD166 !important;
+                }
+                </style>
+                """,
+                unsafe_allow_html=True
+            )
+
+            st.download_button(
+                label="⬇️ DOWNLOAD STEWARDSHIP REPORT",
+                data=ast_report,
+                file_name="PharmaSentry_Antimicrobial_Stewardship_Report.txt",
+                mime="text/plain",
+                key="ps_download_ast",
+                use_container_width=True
+            )
+
+            st.caption(
+                "Verify all entered clinical information before using "
+                "this report for documentation."
+            )
+
     else:
 
         st.markdown(
