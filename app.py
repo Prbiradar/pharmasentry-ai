@@ -576,133 +576,434 @@ def adr_signal_explorer(drugs):
 
 if page == "Home":
 
+    # HOME PAGE MEDICAL THEME
     st.markdown(
         """
-        <div style="
-            background:linear-gradient(120deg,#071A35,#125477,#087E8B);
-            padding:35px 28px;
-            border-radius:18px;
-            border:1px solid #48c6cf;
-            margin-bottom:25px;
-            text-align:center;
-        ">
-            <div style="font-size:48px;">🛡️ 💊</div>
-            <h1 style="color:white;font-size:36px;font-weight:800;">
-                PharmaSentry AI
-            </h1>
-            <p style="color:#BCECF0;font-size:17px;font-weight:600;">
+        <style>
+        .ps-home-hero {
+            background: linear-gradient(125deg, #06172F 0%, #103F65 55%, #087E8B 100%);
+            padding: 38px 24px;
+            border-radius: 20px;
+            border: 1px solid #21C5D5;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .ps-home-logo {
+            font-size: 55px;
+            margin-bottom: 8px;
+        }
+
+        .ps-home-title {
+            color: #FFFFFF !important;
+            font-size: 38px !important;
+            font-weight: 900 !important;
+            margin: 5px 0 !important;
+            letter-spacing: 1px;
+        }
+
+        .ps-home-subtitle {
+            color: #8DECF0 !important;
+            font-size: 16px !important;
+            font-weight: 800 !important;
+            letter-spacing: 1.5px;
+        }
+
+        .ps-home-tagline {
+            color: #FFFFFF !important;
+            font-size: 16px !important;
+            font-weight: 600 !important;
+            margin-top: 15px;
+        }
+
+        .ps-home-card {
+            background: linear-gradient(145deg, #102D49, #164B68);
+            border: 1px solid #168DA5;
+            border-radius: 15px;
+            padding: 20px 17px;
+            min-height: 175px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 14px rgba(0,0,0,0.16);
+        }
+
+        .ps-home-card-icon {
+            font-size: 34px;
+            margin-bottom: 9px;
+        }
+
+        .ps-home-card-title {
+            color: #FFFFFF !important;
+            font-size: 17px !important;
+            font-weight: 800 !important;
+            margin-bottom: 8px !important;
+        }
+
+        .ps-home-card-desc {
+            color: #D5EAF4 !important;
+            font-size: 13px !important;
+            line-height: 1.6 !important;
+        }
+
+        .ps-home-section {
+            color: #22C6D5 !important;
+            font-size: 23px !important;
+            font-weight: 800 !important;
+            margin-top: 22px !important;
+            margin-bottom: 15px !important;
+        }
+
+        .ps-home-mini-card {
+            background: linear-gradient(135deg, #102D49, #075B78);
+            border: 1px solid #1CA9BD;
+            border-radius: 12px;
+            padding: 16px;
+            min-height: 115px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .ps-home-mini-icon {
+            font-size: 29px;
+        }
+
+        .ps-home-mini-title {
+            color: #FFFFFF !important;
+            font-weight: 800 !important;
+            font-size: 14px !important;
+            margin-top: 8px;
+        }
+
+        .ps-home-spotlight {
+            background: linear-gradient(120deg, #173B5C, #075B78);
+            padding: 22px;
+            border-radius: 15px;
+            border-left: 5px solid #FFD166;
+            margin-top: 12px;
+            margin-bottom: 20px;
+        }
+
+        .ps-home-spotlight-title {
+            color: #FFD166 !important;
+            font-size: 18px !important;
+            font-weight: 800 !important;
+        }
+
+        .ps-home-spotlight-text {
+            color: #FFFFFF !important;
+            font-size: 15px !important;
+            line-height: 1.7 !important;
+        }
+
+        .ps-home-footer {
+            background: linear-gradient(135deg, #071A35, #123E5C);
+            padding: 24px 16px;
+            border-radius: 15px;
+            border: 1px solid #21C5D5;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .ps-home-footer p {
+            color: #D7F0F5 !important;
+            font-size: 13px !important;
+            line-height: 1.7 !important;
+        }
+
+        .ps-home-footer h3 {
+            color: #FFFFFF !important;
+            font-size: 22px !important;
+        }
+
+        .ps-home-footer .ps-author {
+            color: #FFD166 !important;
+            font-size: 15px !important;
+            font-weight: 800 !important;
+        }
+        </style>
+
+        <div class="ps-home-hero">
+            <div class="ps-home-logo">🛡️ 💊 🧬</div>
+            <h1 class="ps-home-title">PharmaSentry AI</h1>
+            <p class="ps-home-subtitle">
                 INTELLIGENT PHARMACY & DRUG SAFETY PLATFORM
             </p>
-            <p style="color:white;font-size:15px;">
+            <p class="ps-home-tagline">
                 Smarter Screening | Safer Medicines | Better Learning
             </p>
-            <p style="color:#BCECF0;font-size:13px;">
+            <p style="color:#BCECF0;font-size:14px;font-weight:600;">
                 Advancing Pharmacy Through Technology
+            </p>
+            <div style="font-size:25px;margin-top:12px;">
+                🩺 🧪 💉 🏥
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    # PHARMACY INTELLIGENCE HUB
+    st.markdown(
+        '<p class="ps-home-section">🧬 Pharmacy Intelligence Hub</p>',
+        unsafe_allow_html=True
+    )
+
+    def render_home_card(icon, title, description):
+        st.markdown(
+            f"""
+            <div class="ps-home-card">
+                <div class="ps-home-card-icon">{icon}</div>
+                <div class="ps-home-card-title">{title}</div>
+                <div class="ps-home-card-desc">{description}</div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        render_home_card(
+            "💊",
+            "Drug Safety Assistant",
+            "Explore medicine information, drug classes, indications, "
+            "adverse reactions and documented safety information."
+        )
+
+    with col2:
+        render_home_card(
+            "🛡️",
+            "Drug-ADR Safety Screening",
+            "Screen documented adverse drug reaction information "
+            "and identify potential safety concerns."
+        )
+
+    with col3:
+        render_home_card(
+            "⚠️",
+            "Drug Interaction Checker",
+            "Explore documented drug-drug and drug-food interactions "
+            "and their potential clinical significance."
+        )
+
+    col4, col5, col6 = st.columns(3)
+
+    with col4:
+        render_home_card(
+            "📋",
+            "ADR Completeness Checker",
+            "Review essential information required for "
+            "structured adverse drug reaction documentation."
+        )
+
+    with col5:
+        render_home_card(
+            "🎓",
+            "Pharmacovigilance Learning Centre",
+            "Strengthen knowledge of pharmacovigilance, "
+            "ADR reporting and medicine safety."
+        )
+
+    with col6:
+        render_home_card(
+            "📊",
+            "Research Dashboard",
+            "Explore pharmacy research, drug safety information "
+            "and academic innovation."
+        )
+
+    st.markdown("---")
+
+    # ADDITIONAL PHARMACY TOOLS
+    st.markdown(
+        '<p class="ps-home-section">🏥 Advanced Pharmacy Tools</p>',
+        unsafe_allow_html=True
+    )
+
+    tool1, tool2, tool3, tool4 = st.columns(4)
+
+    with tool1:
+        st.markdown(
+            """
+            <div class="ps-home-mini-card">
+                <div class="ps-home-mini-icon">📝</div>
+                <div class="ps-home-mini-title">
+                    Clinical Case Reports
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    with tool2:
+        st.markdown(
+            """
+            <div class="ps-home-mini-card">
+                <div class="ps-home-mini-icon">👨‍⚕️</div>
+                <div class="ps-home-mini-title">
+                    Patient Counselling
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    with tool3:
+        st.markdown(
+            """
+            <div class="ps-home-mini-card">
+                <div class="ps-home-mini-icon">🦠</div>
+                <div class="ps-home-mini-title">
+                    Antimicrobial Stewardship
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    with tool4:
+        st.markdown(
+            """
+            <div class="ps-home-mini-card">
+                <div class="ps-home-mini-icon">🔬</div>
+                <div class="ps-home-mini-title">
+                    Medication Safety
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    st.markdown("---")
+
+    # EMERGING TRENDS
+    st.markdown(
+        '<p class="ps-home-section">🚀 Emerging Trends in Pharmacy</p>',
+        unsafe_allow_html=True
+    )
+
+    with st.expander("🤖 Artificial Intelligence in Drug Discovery"):
+        st.write(
+            "Artificial intelligence can support molecular screening, "
+            "drug design, prediction of drug properties and pharmaceutical "
+            "research."
+        )
+
+    with st.expander("📱 Digital Pharmacovigilance"):
+        st.write(
+            "Digital reporting platforms, electronic safety databases "
+            "and automated monitoring can support the identification "
+            "and assessment of adverse drug reactions."
+        )
+
+    with st.expander("🧬 Precision Medicine"):
+        st.write(
+            "Genetic, biological and patient-specific factors can "
+            "influence medicine response and treatment outcomes."
+        )
+
+    with st.expander("💉 Advanced Drug Delivery Systems"):
+        st.write(
+            "Nanotechnology, targeted delivery systems and innovative "
+            "formulations are advancing pharmaceutical sciences."
+        )
+
+    with st.expander("🩺 Digital Therapeutics"):
+        st.write(
+            "Evidence-based software interventions can support "
+            "healthcare management and patient care."
+        )
+
+    with st.expander("🧪 Clinical Pharmacy and Medication Safety"):
+        st.write(
+            "Clinical pharmacists contribute to medication review, "
+            "patient counselling, medication reconciliation and "
+            "the prevention of medication-related problems."
+        )
+
+    st.markdown("---")
+
+    # PHARMACY LEARNING SPOTLIGHT
+    st.markdown(
+        '<p class="ps-home-section">🧠 Pharmacy Learning Spotlight</p>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        """
+        <div class="ps-home-spotlight">
+            <p class="ps-home-spotlight-title">
+                📘 Today's Learning Question
+            </p>
+            <p class="ps-home-spotlight-text">
+                Why is pharmacovigilance important even after a
+                medicine receives regulatory approval?
+            </p>
+            <hr style="border-color:#4B829B;">
+            <p class="ps-home-spotlight-title">
+                💡 Remember
+            </p>
+            <p class="ps-home-spotlight-text">
+                Continuous monitoring helps identify previously
+                unrecognized adverse drug reactions, evaluate
+                medicine safety and improve patient protection.
             </p>
         </div>
         """,
         unsafe_allow_html=True
     )
 
-    st.write("")
-    st.header("🧬 Explore Your Pharmacy Intelligence Hub")
-
-    st.write("### 💊 Drug Safety Assistant")
-    st.write("Explore medicine information and drug safety data.")
-
-    st.write("### 🛡️ Drug-ADR Safety Screening")
-    st.write("Explore adverse drug reaction safety information.")
-
-    st.write("### ⚠️ Drug Interaction Checker")
-    st.write("Screen documented drug-drug and drug-food interactions.")
-
-    st.write("### 📋 ADR Completeness Checker")
-    st.write("Learn essential elements of ADR case documentation.")
-
-    st.write("### 🎓 Pharmacovigilance Learning Centre")
-    st.write("Strengthen pharmacovigilance and pharmacy knowledge.")
-
-    st.write("### 📊 Research Dashboard")
-    st.write("Explore pharmacy research and innovation.")
-
-    st.markdown("---")
-
-    st.header("🚀 Emerging Trends in Pharmacy")
-
-    with st.expander("🤖 Artificial Intelligence in Drug Discovery"):
-        st.write(
-            "AI can support molecular screening, drug design "
-            "and pharmaceutical research."
-        )
-
-    with st.expander("📱 Digital Pharmacovigilance"):
-        st.write(
-            "Electronic ADR reporting, safety databases and "
-            "digital adverse-event monitoring."
-        )
-
-    with st.expander("🧬 Precision Medicine"):
-        st.write(
-            "Genetic and patient-specific factors can influence "
-            "medicine selection and response."
-        )
-
-    with st.expander("💉 Advanced Drug Delivery Systems"):
-        st.write(
-            "Explore nanotechnology, targeted delivery and "
-            "innovative pharmaceutical formulations."
-        )
-
-    with st.expander("🩺 Digital Therapeutics"):
-        st.write(
-            "Software-based interventions designed to support "
-            "healthcare and treatment."
-        )
-
-    st.markdown("---")
-
-    st.header("🧠 Pharmacy Learning Spotlight")
-
-    st.subheader("📘 Today's Learning Question")
-
-    st.markdown(
-        '<p style="color:#FFD166 !important; font-size:17px; font-weight:700;">'
-        'Why is pharmacovigilance important even after a medicine receives regulatory approval?'
-        '</p>',
-        unsafe_allow_html=True
-    )
-
-    st.subheader("💡 Remember")
-
-    st.markdown(
-        '<p style="color:#7DD3FC !important; font-size:16px; font-weight:600;">'
-        'Continuous monitoring helps identify previously unrecognized adverse drug reactions, evaluate medicine safety and improve patient protection.'
-        '</p>',
-        unsafe_allow_html=True
-    )
-
-    st.markdown("---")
-
+    # MEDICAL SAFETY MESSAGE
     st.markdown(
         """
         <div style="
-            background:#17324d;
-            padding:18px;
-            border-radius:12px;
-            border:1px solid #48c6cf;
+            background:linear-gradient(120deg,#123B5D,#075B78);
+            border:1px solid #21C5D5;
+            border-radius:13px;
+            padding:17px;
             text-align:center;
+            margin-top:15px;
         ">
-            <h3 style="color:white;">PharmaSentry AI</h3>
-            <p style="color:#7DD3FC;font-weight:600;">
+            <div style="font-size:30px;">❤️ 🛡️ 💊</div>
+            <p style="
+                color:#FFFFFF;
+                font-size:16px;
+                font-weight:800;
+                margin-top:8px;
+            ">
+                PATIENT SAFETY IS OUR PRIORITY
+            </p>
+            <p style="
+                color:#D5EAF4;
+                font-size:13px;
+                line-height:1.6;
+            ">
+                Promoting medicine safety, responsible pharmacy practice
+                and evidence-informed healthcare education.
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    # FOOTER
+    st.markdown(
+        """
+        <div class="ps-home-footer">
+            <div style="font-size:35px;">🛡️ 💊</div>
+            <h3>PharmaSentry AI</h3>
+            <p class="ps-author">
                 Developed by Dr. Praveen R Biradar
             </p>
-            <p style="color:#7DD3FC !important; font-size:14px; font-weight:600;">
-    Empowering pharmacy education through intelligent drug information, safety screening and pharmacovigilance innovation.
-</p>
-            <p style="color:white;font-size:13px;">
+            <p>
+                Empowering pharmacy education through intelligent
+                drug information, safety screening and
+                pharmacovigilance innovation.
+            </p>
+            <p>
                 Pharmacy Innovation | Drug Safety | Digital Healthcare
             </p>
-            <p style="color:#BCECF0;font-size:12px;">
+            <p>
                 Educational and research prototype.
             </p>
         </div>
