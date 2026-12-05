@@ -479,10 +479,6 @@ if st.session_state.authenticated_user is None:
 
             </svg>
 
-            <div class="caption">
-                PHARMACEUTICAL SCIENCE • MOLECULAR INNOVATION
-            </div>
-
             <div class="tagline">
                 💊 Medicines &nbsp; • &nbsp;
                 🧬 Molecules &nbsp; • &nbsp;
