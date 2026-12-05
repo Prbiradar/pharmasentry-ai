@@ -63,6 +63,19 @@ if "authenticated_user" not in st.session_state:
 # LOGIN PAGE DESIGN
 
 st.markdown("""
+/* Global Download Button Text Visibility */
+div.stDownloadButton button {
+    background: linear-gradient(135deg, #123B5D, #075B78) !important;
+    color: #FFFFFF !important;
+    border: 1px solid #00D5FF !important;
+    border-radius: 10px !important;
+    font-weight: 800 !important;
+}
+
+div.stDownloadButton button p {
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+}
 <style>
 
 /* Main background */
