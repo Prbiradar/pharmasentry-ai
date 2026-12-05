@@ -3492,6 +3492,25 @@ information and the prescriber's directions before use.
 
                 recall_report += "\n"
 
+            st.markdown(
+    """
+    <style>
+    div.stDownloadButton > button {
+        background: linear-gradient(135deg, #123B5D, #075B78) !important;
+        color: #FFFFFF !important;
+        border: 1px solid #00D5FF !important;
+        border-radius: 10px !important;
+        font-weight: 800 !important;
+    }
+
+    div.stDownloadButton > button p {
+        color: #FFFFFF !important;
+        font-weight: 800 !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
             st.download_button(
                 label="⬇️ DOWNLOAD SAFETY ALERT REGISTER",
                 data=recall_report,
