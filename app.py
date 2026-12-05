@@ -334,75 +334,104 @@ if st.session_state.authenticated_user is None:
 # PHARMASENTRY AI - REDESIGNED LOGIN HEADER
 # ==========================================
 
-    st.markdown(
+    st.components.v1.html(
         """
-        <div style="
-            text-align:center;
-            margin-top:12px;
-            margin-bottom:8px;
-        ">
+        <!DOCTYPE html>
+        <html>
+        <head>
+        <style>
+            body {
+                margin: 0;
+                padding: 10px;
+                background: transparent;
+                font-family: Arial, sans-serif;
+                text-align: center;
+            }
 
-            <div style="
-                display:inline-flex;
-                align-items:center;
-                justify-content:center;
-                width:65px;
-                height:65px;
-                border-radius:19px;
-                background:linear-gradient(145deg,#073B5C,#087E8B);
-                border:2px solid #FFD166;
-                box-shadow:0 0 20px rgba(0,229,255,0.4);
-                font-size:37px;
-            ">🛡️</div>
+            .brand {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 65px;
+                height: 65px;
+                border-radius: 19px;
+                background: linear-gradient(145deg, #073B5C, #087E8B);
+                border: 2px solid #FFD166;
+                box-shadow: 0 0 20px rgba(0,229,255,0.4);
+                font-size: 37px;
+            }
 
-            <h1 class="ps-login-title">PharmaSentry AI</h1>
+            h1 {
+                color: #FFFFFF;
+                font-size: 32px;
+                margin: 12px 0 5px;
+                font-weight: 800;
+            }
 
-            <p class="ps-login-subtitle">
+            .subtitle {
+                color: #8DECF0;
+                font-size: 12px;
+                font-weight: bold;
+                letter-spacing: 2px;
+            }
+
+            svg {
+                width: 100%;
+                max-width: 650px;
+                height: 170px;
+                margin-top: 12px;
+            }
+
+            .caption {
+                color: #FFD166;
+                font-size: 12px;
+                font-weight: bold;
+                letter-spacing: 1px;
+            }
+
+            .tagline {
+                color: #FFFFFF;
+                font-size: 13px;
+                margin-top: 8px;
+            }
+        </style>
+        </head>
+
+        <body>
+
+            <div class="brand">🛡️</div>
+
+            <h1>PharmaSentry AI</h1>
+
+            <div class="subtitle">
                 INTELLIGENT PHARMACY & DRUG SAFETY PLATFORM
-            </p>
-
-        </div>
-
-        <div class="ps-login-science">
+            </div>
 
             <svg viewBox="0 0 700 210"
-                 xmlns="http://www.w3.org/2000/svg"
-                 role="img"
-                 aria-label="Pharmaceutical capsules and benzene molecular structure">
+                 xmlns="http://www.w3.org/2000/svg">
 
                 <defs>
-                    <linearGradient id="psCapsuleCyan"
+                    <linearGradient id="capsule"
                         x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="#FFFFFF"/>
-                        <stop offset="48%" stop-color="#8DECF0"/>
+                        <stop offset="50%" stop-color="#8DECF0"/>
                         <stop offset="100%" stop-color="#00A6A6"/>
-                    </linearGradient>
-
-                    <linearGradient id="psCapsuleGold"
-                        x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#FFF4C2"/>
-                        <stop offset="100%" stop-color="#FFD166"/>
                     </linearGradient>
                 </defs>
 
                 <!-- Left capsule -->
                 <g transform="translate(105 75) rotate(-32)">
                     <rect x="-48" y="-16" width="96" height="32"
-                        rx="16"
-                        fill="url(#psCapsuleCyan)"
+                        rx="16" fill="url(#capsule)"
                         stroke="#FFFFFF" stroke-width="2"/>
                     <path d="M0 -16 V16"
-                        stroke="#075B78" stroke-width="2.5"/>
-                    <path d="M-36 -7 Q-20 -15 -5 -13"
-                        stroke="#FFFFFF" stroke-width="2"
-                        fill="none" opacity="0.8"/>
+                        stroke="#075B78" stroke-width="2"/>
                 </g>
 
                 <!-- Lower capsule -->
                 <g transform="translate(195 145) rotate(22)">
                     <rect x="-39" y="-14" width="78" height="28"
-                        rx="14"
-                        fill="url(#psCapsuleGold)"
+                        rx="14" fill="#FFD166"
                         stroke="#FFFFFF" stroke-width="2"/>
                     <path d="M0 -14 V14"
                         stroke="#087E8B" stroke-width="2"/>
@@ -410,31 +439,18 @@ if st.session_state.authenticated_user is None:
 
                 <!-- Benzene ring -->
                 <g transform="translate(350 91)"
-                    fill="none"
-                    stroke="#8DECF0"
-                    stroke-width="3.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round">
+                    fill="none" stroke="#8DECF0"
+                    stroke-width="3" stroke-linecap="round">
 
-                    <path d="
-                        M0 -49
-                        L42 -25
-                        L42 25
-                        L0 49
-                        L-42 25
-                        L-42 -25
-                        Z
-                    "/>
+                    <path d="M0 -49 L42 -25 L42 25
+                             L0 49 L-42 25 L-42 -25 Z"/>
 
-                    <!-- Alternating double bonds -->
                     <path d="M-27 -24 L-5 -37"/>
                     <path d="M29 -13 L29 13"/>
                     <path d="M-27 24 L-5 37"/>
 
-                    <!-- Molecular centre -->
                     <circle cx="0" cy="0" r="3"
                         fill="#FFD166" stroke="none"/>
-
                 </g>
 
                 <!-- Molecular connections -->
@@ -444,7 +460,6 @@ if st.session_state.authenticated_user is None:
                     <path d="M350 140 L350 165 L390 185"/>
                 </g>
 
-                <!-- Molecular atoms -->
                 <g fill="#FFD166">
                     <circle cx="445" cy="91" r="5"/>
                     <circle cx="470" cy="55" r="5"/>
@@ -456,41 +471,29 @@ if st.session_state.authenticated_user is None:
                 <!-- Right capsule -->
                 <g transform="translate(570 75) rotate(32)">
                     <rect x="-48" y="-16" width="96" height="32"
-                        rx="16"
-                        fill="url(#psCapsuleCyan)"
+                        rx="16" fill="url(#capsule)"
                         stroke="#FFFFFF" stroke-width="2"/>
                     <path d="M0 -16 V16"
-                        stroke="#075B78" stroke-width="2.5"/>
-                    <path d="M-36 -7 Q-20 -15 -5 -13"
-                        stroke="#FFFFFF" stroke-width="2"
-                        fill="none" opacity="0.8"/>
-                </g>
-
-                <!-- Decorative molecular atoms -->
-                <g fill="#8DECF0">
-                    <circle cx="35" cy="35" r="3"/>
-                    <circle cx="50" cy="155" r="3"/>
-                    <circle cx="650" cy="35" r="3"/>
-                    <circle cx="665" cy="155" r="3"/>
-                    <circle cx="150" cy="25" r="2.5"/>
-                    <circle cx="535" cy="170" r="2.5"/>
+                        stroke="#075B78" stroke-width="2"/>
                 </g>
 
             </svg>
 
-            <p class="ps-login-caption">
+            <div class="caption">
                 PHARMACEUTICAL SCIENCE • MOLECULAR INNOVATION
-            </p>
+            </div>
 
-            <p class="ps-login-tagline">
+            <div class="tagline">
                 💊 Medicines &nbsp; • &nbsp;
                 🧬 Molecules &nbsp; • &nbsp;
                 🛡️ Patient Safety
-            </p>
+            </div>
 
-        </div>
+        </body>
+        </html>
         """,
-        unsafe_allow_html=True
+        height=340,
+        scrolling=False
     )
 
     st.markdown("---")
