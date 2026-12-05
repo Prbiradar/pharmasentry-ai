@@ -3784,8 +3784,8 @@ information and the prescriber's directions before use.
                     unsafe_allow_html=True
                 ) 
                 
-st.markdown(
-    """
+               st.markdown(
+                  """
     <style>
     .st-key-ps_download_medrec button {
         color: #FFFFFF !important;
