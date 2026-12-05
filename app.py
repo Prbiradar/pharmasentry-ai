@@ -3252,14 +3252,35 @@ information and the prescriber's directions before use.
                 height=450,
                 key="ps_counselling_output"
             )
+     
+            st.markdown(
+                """
+                <style>
+                div.stDownloadButton > button {
+                    background: linear-gradient(135deg, #123B5D, #075B78) !important;
+                    color: #FFFFFF !important;
+                    border: 1px solid #00D5FF !important;
+                    border-radius: 10px !important;
+                    font-weight: 700 !important;
+                    font-size: 15px !important;
+                }
 
-            st.download_button(
-                label="⬇️ DOWNLOAD COUNSELLING SHEET",
-                data=st.session_state["ps_counselling_report"],
-                file_name="PharmaSentry_Patient_Counselling.txt",
-                mime="text/plain",
-                key="ps_download_counselling",
-                use_container_width=True
+                div.stDownloadButton > button p {
+                    color: #FFFFFF !important;
+                }
+
+                div.stDownloadButton > button:hover {
+                    background: #087A9B !important;
+                    color: #FFFFFF !important;
+                    border: 1px solid #00E5FF !important;
+                }
+
+                div.stDownloadButton > button:hover p {
+                    color: #FFFFFF !important;
+                }
+                </style>
+                """,
+                unsafe_allow_html=True
             )
     else:
 
