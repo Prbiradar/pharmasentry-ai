@@ -3782,8 +3782,26 @@ information and the prescriber's directions before use.
                     </div>
                     """,
                     unsafe_allow_html=True
-                )
+                ) 
+                
+st.markdown(
+    """
+    <style>
+    .st-key-ps_download_medrec button {
+        color: #FFFFFF !important;
+        background: linear-gradient(135deg, #123B5D, #075B78) !important;
+        border: 1px solid #00D5FF !important;
+        font-weight: 800 !important;
+    }
 
+    .st-key-ps_download_medrec button p,
+    .st-key-ps_download_medrec button span {
+        color: #FFFFFF !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
                 st.download_button(
                     label="⬇️ DOWNLOAD RECONCILIATION REPORT",
                     data=result["report"],
