@@ -3566,7 +3566,6 @@ information and the prescriber's directions before use.
             "session and are not yet saved permanently to a database."
         ) 
 
-    
         elif selected_feature == "Medication Reconciliation":
 
             st.markdown("### 💊 Medication Reconciliation Assistant")
