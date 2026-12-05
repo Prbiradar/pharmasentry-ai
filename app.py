@@ -3297,6 +3297,220 @@ information and the prescriber's directions before use.
                 """,
                 unsafe_allow_html=True
             )
+           
+    elif selected_feature == "Drug Recall & Safety Tracker":
+
+        st.markdown("### 🛡️ Drug Recall & Safety Tracker")
+
+        st.markdown(
+            """
+            <div style="
+                background: linear-gradient(135deg, #123B5D, #075B78);
+                color: #FFFFFF;
+                padding: 15px;
+                border-radius: 10px;
+                border: 1px solid #00D5FF;
+                line-height: 1.7;
+            ">
+                <b style="color:#00E5FF;">
+                    MEDICINE RECALL AND SAFETY REGISTER
+                </b>
+                <br>
+                Record, review and organize medicine recall notices
+                and safety alerts using verified source information.
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+        st.warning(
+            "This is a manually maintained register. It does not "
+            "provide live recall alerts or independently verify notices."
+        )
+
+        if "ps_recall_records" not in st.session_state:
+            st.session_state["ps_recall_records"] = []
+
+        st.markdown("#### 1. Medicine Information")
+
+        recall_drug = st.text_input(
+            "Medicine Name",
+            key="ps_recall_drug"
+        )
+
+        recall_manufacturer = st.text_input(
+            "Manufacturer",
+            key="ps_recall_manufacturer"
+        )
+
+        recall_batch = st.text_input(
+            "Batch / Lot Number",
+            key="ps_recall_batch"
+        )
+
+        recall_type = st.selectbox(
+            "Alert Type",
+            [
+                "Product Recall",
+                "Batch Recall",
+                "Quality Defect",
+                "Safety Warning",
+                "Market Withdrawal",
+                "Other"
+            ],
+            key="ps_recall_type"
+        )
+
+        st.markdown("#### 2. Recall and Safety Alert Details")
+
+        recall_date = st.text_input(
+            "Alert Date",
+            placeholder="DD-MM-YYYY",
+            key="ps_recall_date"
+        )
+
+        recall_authority = st.selectbox(
+            "Issuing Authority",
+            [
+                "CDSCO",
+                "State Drug Control Department",
+                "US FDA",
+                "UK MHRA",
+                "WHO",
+                "Other"
+            ],
+            key="ps_recall_authority"
+        )
+
+        recall_reason = st.text_area(
+            "Reason for Recall / Safety Concern",
+            key="ps_recall_reason"
+        )
+
+        recall_action = st.text_area(
+            "Recommended Action",
+            key="ps_recall_action"
+        )
+
+        recall_source = st.text_input(
+            "Official Source URL",
+            key="ps_recall_source"
+        )
+
+        recall_verification = st.selectbox(
+            "Source Verification Status",
+            [
+                "Not verified",
+                "Official source reviewed",
+                "Verification pending"
+            ],
+            key="ps_recall_verification"
+        )
+
+        if st.button(
+            "➕ SAVE SAFETY ALERT",
+            key="ps_save_recall"
+        ):
+
+            if not recall_drug.strip() or not recall_reason.strip():
+
+                st.markdown(
+                    """
+                    <div style="
+                        background: linear-gradient(135deg, #7A2020, #A83232);
+                        color: #FFFFFF;
+                        padding: 14px;
+                        border-radius: 10px;
+                        border: 1px solid #FF7777;
+                        font-weight: 700;
+                    ">
+                        ⚠️ Please enter the medicine name and recall reason.
+                    </div>
+                    """,
+                    unsafe_allow_html=True
+                )
+
+            else:
+
+                recall_record = {
+                    "Medicine": recall_drug,
+                    "Manufacturer": recall_manufacturer or "Not reported",
+                    "Batch": recall_batch or "Not reported",
+                    "Alert Type": recall_type,
+                    "Alert Date": recall_date or "Not reported",
+                    "Authority": recall_authority,
+                    "Reason": recall_reason,
+                    "Recommended Action": recall_action or "Not reported",
+                    "Source URL": recall_source or "Not provided",
+                    "Verification": recall_verification
+                }
+
+                st.session_state["ps_recall_records"].append(
+                    recall_record
+                )
+
+                st.success("Safety alert added to the current session register.")
+
+        st.markdown("#### 3. Saved Safety Alerts")
+
+        if st.session_state["ps_recall_records"]:
+
+            for index, record in enumerate(
+                st.session_state["ps_recall_records"], start=1
+            ):
+
+                st.markdown(
+                    f"""
+                    **Alert {index}: {record["Medicine"]}**
+
+                    - Manufacturer: {record["Manufacturer"]}
+                    - Batch: {record["Batch"]}
+                    - Alert type: {record["Alert Type"]}
+                    - Alert date: {record["Alert Date"]}
+                    - Authority: {record["Authority"]}
+                    - Reason: {record["Reason"]}
+                    - Recommended action: {record["Recommended Action"]}
+                    - Verification: {record["Verification"]}
+                    - Source: {record["Source URL"]}
+                    """
+                )
+
+                st.divider()
+
+            recall_report = "PHARMASENTRY AI - DRUG RECALL REGISTER\n"
+            recall_report += "=" * 55 + "\n\n"
+
+            for index, record in enumerate(
+                st.session_state["ps_recall_records"], start=1
+            ):
+
+                recall_report += f"ALERT {index}\n"
+                recall_report += "-" * 40 + "\n"
+
+                for field, value in record.items():
+                    recall_report += f"{field}: {value}\n"
+
+                recall_report += "\n"
+
+            st.download_button(
+                label="⬇️ DOWNLOAD SAFETY ALERT REGISTER",
+                data=recall_report,
+                file_name="PharmaSentry_Drug_Recall_Register.txt",
+                mime="text/plain",
+                key="ps_download_recall_register",
+                use_container_width=True
+            )
+
+        else:
+
+            st.info(
+                "No safety alerts have been added to this session register yet."
+            )
+
+        st.caption(
+            "Storage limitation: records are held in the current Streamlit "
+            "session and are not yet saved permanently to a database."
+        ) 
     else:
 
         st.markdown(
