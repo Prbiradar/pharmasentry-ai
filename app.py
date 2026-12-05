@@ -3074,6 +3074,193 @@ healthcare professional before submission.
                 use_container_width=True
             )
 
+    elif selected_feature == "Patient Counselling Generator":
+
+        st.markdown("### 👨‍⚕️ Patient Counselling Generator")
+
+        st.markdown(
+            """
+            <div style="
+                background: linear-gradient(135deg, #123B5D, #075B78);
+                color: #FFFFFF;
+                padding: 15px;
+                border-radius: 10px;
+                border: 1px solid #00D5FF;
+                line-height: 1.7;
+            ">
+                <b style="color:#00E5FF;">
+                    PATIENT MEDICATION EDUCATION
+                </b>
+                <br>
+                Generate a structured, patient-friendly counselling
+                sheet using verified medication instructions.
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+        st.markdown("#### 1. Medication Information")
+
+        counsel_patient = st.text_input(
+            "Patient Name (optional)",
+            key="ps_counsel_patient"
+        )
+
+        counsel_drug = st.text_input(
+            "Medicine Name",
+            key="ps_counsel_drug"
+        )
+
+        counsel_strength = st.text_input(
+            "Medicine Strength",
+            key="ps_counsel_strength"
+        )
+
+        counsel_dose = st.text_input(
+            "Prescribed Dose",
+            key="ps_counsel_dose"
+        )
+
+        counsel_route = st.selectbox(
+            "Route of Administration",
+            ["Oral", "Topical", "Inhalation", "Injection", "Other"]
+        )
+
+        counsel_frequency = st.text_input(
+            "Prescribed Frequency",
+            key="ps_counsel_frequency"
+        )
+
+        counsel_duration = st.text_input(
+            "Treatment Duration",
+            key="ps_counsel_duration"
+        )
+
+        counsel_food = st.text_input(
+            "Food Instructions (verified)",
+            key="ps_counsel_food",
+            placeholder="Example: Take after food"
+        )
+
+        st.markdown("#### 2. Counselling Points")
+
+        counsel_side_effects = st.text_area(
+            "Common Side Effects to Explain",
+            key="ps_counsel_side_effects"
+        )
+
+        counsel_precautions = st.text_area(
+            "Precautions and Important Warnings",
+            key="ps_counsel_precautions"
+        )
+
+        counsel_missed_dose = st.text_area(
+            "Missed Dose Instructions (verified)",
+            key="ps_counsel_missed"
+        )
+
+        counsel_storage = st.text_area(
+            "Storage Instructions (verified)",
+            key="ps_counsel_storage"
+        )
+
+        counsel_additional = st.text_area(
+            "Additional Counselling Advice",
+            key="ps_counsel_additional"
+        )
+
+        if st.button(
+            "📝 GENERATE PATIENT COUNSELLING SHEET",
+            key="ps_generate_counselling"
+        ):
+
+            if not counsel_drug.strip() or not counsel_dose.strip():
+                st.warning(
+                    "Please enter at least the medicine name "
+                    "and prescribed dose."
+                )
+
+            else:
+
+                counselling_report = f"""
+PHARMASENTRY AI
+PATIENT MEDICATION COUNSELLING SHEET
+==================================================
+
+PATIENT INFORMATION
+
+Patient Name: {counsel_patient or "Not provided"}
+
+MEDICATION DETAILS
+
+Medicine: {counsel_drug}
+Strength: {counsel_strength or "Not provided"}
+Prescribed Dose: {counsel_dose}
+Route: {counsel_route}
+Frequency: {counsel_frequency or "Not provided"}
+Duration: {counsel_duration or "Not provided"}
+
+FOOD AND ADMINISTRATION INSTRUCTIONS
+
+{counsel_food or "Confirm administration instructions with the prescriber or pharmacist."}
+
+POSSIBLE SIDE EFFECTS
+
+{counsel_side_effects or "Refer to the approved patient information leaflet."}
+
+PRECAUTIONS AND WARNINGS
+
+{counsel_precautions or "Follow the prescriber's instructions and approved product information."}
+
+MISSED DOSE GUIDANCE
+
+{counsel_missed_dose or "Refer to the approved product information or consult a pharmacist. Do not double a dose unless specifically instructed."}
+
+STORAGE INSTRUCTIONS
+
+{counsel_storage or "Follow the storage instructions on the medicine packaging."}
+
+ADDITIONAL COUNSELLING ADVICE
+
+{counsel_additional or "Take the medicine exactly as prescribed. Do not change or discontinue treatment without appropriate medical advice."}
+
+IMPORTANT SAFETY NOTE
+
+Seek urgent medical attention for signs of a severe allergic
+reaction, such as difficulty breathing or swelling of the face
+or throat.
+
+==================================================
+
+DISCLAIMER
+
+This counselling sheet is a structured educational draft
+based on the information entered. Medication-specific
+instructions must be verified against approved product
+information and the prescriber's directions before use.
+"""
+
+                st.session_state["ps_counselling_report"] = counselling_report
+
+        if st.session_state.get("ps_counselling_report"):
+
+            st.markdown("### 📑 Generated Patient Counselling Sheet")
+
+            st.text_area(
+                "Review Counselling Sheet:",
+                value=st.session_state["ps_counselling_report"],
+                height=450,
+                key="ps_counselling_output"
+            )
+
+            st.download_button(
+                label="⬇️ DOWNLOAD COUNSELLING SHEET",
+                data=st.session_state["ps_counselling_report"],
+                file_name="PharmaSentry_Patient_Counselling.txt",
+                mime="text/plain",
+                key="ps_download_counselling",
+                use_container_width=True
+            )
     else:
 
         st.markdown(
