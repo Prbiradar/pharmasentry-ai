@@ -3297,7 +3297,7 @@ information and the prescriber's directions before use.
                 unsafe_allow_html=True
             )
            
-    elif selected_feature == "Drug Recall & Safety Tracker":
+      elif selected_feature == "Drug Recall & Safety Tracker":
 
         st.markdown("### 🛡️ Drug Recall & Safety Tracker")
 
@@ -3565,8 +3565,7 @@ information and the prescriber's directions before use.
             "Storage limitation: records are held in the current Streamlit "
             "session and are not yet saved permanently to a database."
         ) 
-
-         elif selected_feature == "Medication Reconciliation":
+      elif selected_feature == "Medication Reconciliation":
 
             st.markdown("### 💊 Medication Reconciliation Assistant")
 
