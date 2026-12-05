@@ -3323,6 +3323,30 @@ information and the prescriber's directions before use.
             unsafe_allow_html=True
         )
 
+        st.markdown(
+    """
+    <div style="
+        background: linear-gradient(135deg, #123B5D, #075B78);
+        color: #FFFFFF !important;
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid #00D5FF;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.7;
+    ">
+        <span style="color: #FFD166; font-weight: 800;">
+            ⚠️ IMPORTANT NOTICE
+        </span>
+        <br>
+        <span style="color: #FFFFFF !important;">
+            This is a manually maintained register. It does not
+            provide live recall alerts or independently verify notices.
+        </span>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
         st.warning(
             "This is a manually maintained register. It does not "
             "provide live recall alerts or independently verify notices."
