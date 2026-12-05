@@ -3881,10 +3881,26 @@ information and the prescriber's directions before use.
             unsafe_allow_html=True
         )
 
-        st.warning(
-            "Documentation support only. Antibiotic selection, "
-            "dose, duration and treatment changes must be decided "
-            "by the responsible treating clinician."
+        st.markdown(
+            """
+            <div style="
+                background: linear-gradient(135deg, #123B5D, #075B78);
+                color: #FFFFFF !important;
+                padding: 16px;
+                border-radius: 10px;
+                border: 1px solid #00D5FF;
+                font-size: 15px;
+                font-weight: 700;
+                line-height: 1.7;
+            ">
+                ⚠️ DOCUMENTATION SUPPORT ONLY
+
+                Antibiotic selection, dose, duration and treatment
+                changes must be decided by the responsible
+                treating clinician.
+            </div>
+            """,
+            unsafe_allow_html=True
         )
 
         with st.form("ps_antimicrobial_stewardship_form"):
