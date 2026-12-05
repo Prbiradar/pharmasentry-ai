@@ -3297,7 +3297,8 @@ information and the prescriber's directions before use.
                 unsafe_allow_html=True
             )
            
-      elif selected_feature == "Drug Recall & Safety Tracker":
+      
+    elif selected_feature == "Drug Recall & Safety Tracker":
 
         st.markdown("### 🛡️ Drug Recall & Safety Tracker")
 
@@ -3323,30 +3324,28 @@ information and the prescriber's directions before use.
         )
 
         st.markdown(
-    """
-    <div style="
-        background: linear-gradient(135deg, #123B5D, #075B78);
-        color: #FFFFFF !important;
-        padding: 15px;
-        border-radius: 10px;
-        border: 1px solid #00D5FF;
-        font-size: 15px;
-        font-weight: 600;
-        line-height: 1.7;
-    ">
-        <span style="color: #FFD166; font-weight: 800;">
-            ⚠️ IMPORTANT NOTICE
-        </span>
-        <br>
-        <span style="color: #FFFFFF !important;">
-            This is a manually maintained register. It does not
-            provide live recall alerts or independently verify notices.
-        </span>
-    </div>
-    """,
-    unsafe_allow_html=True
-)
-        
+            """
+            <div style="
+                background: linear-gradient(135deg, #123B5D, #075B78);
+                color: #FFFFFF;
+                padding: 15px;
+                border-radius: 10px;
+                border: 1px solid #00D5FF;
+                font-size: 15px;
+                font-weight: 600;
+                line-height: 1.7;
+            ">
+                <span style="color:#FFD166;font-weight:800;">
+                    ⚠️ IMPORTANT NOTICE
+                </span>
+                <br>
+                This is a manually maintained register. It does not
+                provide live recall alerts or independently verify notices.
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
         if "ps_recall_records" not in st.session_state:
             st.session_state["ps_recall_records"] = []
 
@@ -3468,14 +3467,17 @@ information and the prescriber's directions before use.
                     recall_record
                 )
 
-                st.success("Safety alert added to the current session register.")
+                st.success(
+                    "Safety alert added to the current session register."
+                )
 
         st.markdown("#### 3. Saved Safety Alerts")
 
         if st.session_state["ps_recall_records"]:
 
             for index, record in enumerate(
-                st.session_state["ps_recall_records"], start=1
+                st.session_state["ps_recall_records"],
+                start=1
             ):
 
                 st.markdown(
@@ -3496,11 +3498,14 @@ information and the prescriber's directions before use.
 
                 st.divider()
 
-            recall_report = "PHARMASENTRY AI - DRUG RECALL REGISTER\n"
-            recall_report += "=" * 55 + "\n\n"
+            recall_report = (
+                "PHARMASENTRY AI - DRUG RECALL REGISTER\n"
+                + "=" * 55 + "\n\n"
+            )
 
             for index, record in enumerate(
-                st.session_state["ps_recall_records"], start=1
+                st.session_state["ps_recall_records"],
+                start=1
             ):
 
                 recall_report += f"ALERT {index}\n"
@@ -3512,24 +3517,28 @@ information and the prescriber's directions before use.
                 recall_report += "\n"
 
             st.markdown(
-    """
-    <style>
-    div.stDownloadButton > button {
-        background: linear-gradient(135deg, #123B5D, #075B78) !important;
-        color: #FFFFFF !important;
-        border: 1px solid #00D5FF !important;
-        border-radius: 10px !important;
-        font-weight: 800 !important;
-    }
+                """
+                <style>
+                .st-key-ps_download_recall_register button,
+                .st-key-ps_download_recall_register button * {
+                    color: #FFFFFF !important;
+                    -webkit-text-fill-color: #FFFFFF !important;
+                    opacity: 1 !important;
+                    font-weight: 800 !important;
+                }
 
-    div.stDownloadButton > button p {
-        color: #FFFFFF !important;
-        font-weight: 800 !important;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True
-)
+                .st-key-ps_download_recall_register button {
+                    background: linear-gradient(
+                        135deg, #123B5D, #075B78
+                    ) !important;
+                    border: 2px solid #00D5FF !important;
+                    border-radius: 10px !important;
+                }
+                </style>
+                """,
+                unsafe_allow_html=True
+            )
+
             st.download_button(
                 label="⬇️ DOWNLOAD SAFETY ALERT REGISTER",
                 data=recall_report,
@@ -3541,34 +3550,6 @@ information and the prescriber's directions before use.
 
         else:
 
-           st.markdown(
-    """
-    <div style="
-        background: linear-gradient(135deg, #123B5D, #075B78);
-        color: #FFFFFF !important;
-        padding: 15px;
-        border-radius: 10px;
-        border: 1px solid #00D5FF;
-        font-size: 15px;
-        font-weight: 700;
-        line-height: 1.7;
-    ">
-        <span style="color: #FFFFFF !important;">
-            ℹ️ No safety alerts have been added to this session
-            register yet.
-        </span>
-    </div>
-    """,
-    unsafe_allow_html=True
-)
-        st.caption(
-            "Storage limitation: records are held in the current Streamlit "
-            "session and are not yet saved permanently to a database."
-        ) 
-      elif selected_feature == "Medication Reconciliation":
-
-            st.markdown("### 💊 Medication Reconciliation Assistant")
-
             st.markdown(
                 """
                 <div style="
@@ -3578,241 +3559,304 @@ information and the prescriber's directions before use.
                     border-radius: 10px;
                     border: 1px solid #00D5FF;
                     font-size: 15px;
+                    font-weight: 700;
                     line-height: 1.7;
                 ">
-                    <b style="color:#00E5FF;">
-                        MEDICATION HISTORY COMPARISON
-                    </b>
-                    <br>
-                    Compare medication lists from different stages
-                    of patient care and identify differences.
+                    ℹ️ No safety alerts have been added to this session
+                    register yet.
                 </div>
                 """,
                 unsafe_allow_html=True
             )
 
-            st.markdown("#### 1. Patient Information")
+        st.caption(
+            "Storage limitation: records are held in the current Streamlit "
+            "session and are not yet saved permanently to a database."
+        )
 
-            med_patient = st.text_input(
-                "Patient Name / Reference ID",
-                key="ps_medrec_patient"
+    elif selected_feature == "Medication Reconciliation":
+
+        st.markdown("### 💊 Medication Reconciliation Assistant")
+
+        st.markdown(
+            """
+            <div style="
+                background: linear-gradient(135deg, #123B5D, #075B78);
+                color: #FFFFFF;
+                padding: 15px;
+                border-radius: 10px;
+                border: 1px solid #00D5FF;
+                font-size: 15px;
+                line-height: 1.7;
+            ">
+                <b style="color:#00E5FF;">
+                    MEDICATION HISTORY COMPARISON
+                </b>
+                <br>
+                Compare medication lists from different stages
+                of patient care and identify differences.
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+        st.markdown("#### 1. Patient Information")
+
+        med_patient = st.text_input(
+            "Patient Name / Reference ID",
+            key="ps_medrec_patient"
+        )
+
+        med_date = st.date_input(
+            "Reconciliation Date",
+            key="ps_medrec_date"
+        )
+
+        st.markdown("#### 2. Enter Medication Lists")
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+
+            st.markdown("**Previous / Home Medication List**")
+
+            previous_meds = st.text_area(
+                "Enter one medicine per line",
+                placeholder=(
+                    "Example:\nParacetamol 500 mg\n"
+                    "Metformin 500 mg\nAmlodipine 5 mg"
+                ),
+                height=200,
+                key="ps_medrec_previous"
             )
 
-            med_date = st.date_input(
-                "Reconciliation Date",
-                key="ps_medrec_date"
+        with col2:
+
+            st.markdown("**Current / Hospital Medication List**")
+
+            current_meds = st.text_area(
+                "Enter one medicine per line",
+                placeholder=(
+                    "Example:\nParacetamol 500 mg\n"
+                    "Metformin 500 mg\nAtorvastatin 10 mg"
+                ),
+                height=200,
+                key="ps_medrec_current"
             )
 
-            st.markdown("#### 2. Enter Medication Lists")
+        st.caption(
+            "Enter each medicine on a separate line, including "
+            "strength where available."
+        )
 
-            col1, col2 = st.columns(2)
+        if st.button(
+            "🔍 COMPARE MEDICATION LISTS",
+            key="ps_medrec_compare",
+            use_container_width=True
+        ):
 
-            with col1:
-                st.markdown("**Previous / Home Medication List**")
+            previous_list = [
+                item.strip()
+                for item in previous_meds.splitlines()
+                if item.strip()
+            ]
 
-                previous_meds = st.text_area(
-                    "Enter one medicine per line",
-                    placeholder="Example:\nParacetamol 500 mg\nMetformin 500 mg\nAmlodipine 5 mg",
-                    height=200,
-                    key="ps_medrec_previous"
-                )
+            current_list = [
+                item.strip()
+                for item in current_meds.splitlines()
+                if item.strip()
+            ]
 
-            with col2:
-                st.markdown("**Current / Hospital Medication List**")
+            if not previous_list or not current_list:
 
-                current_meds = st.text_area(
-                    "Enter one medicine per line",
-                    placeholder="Example:\nParacetamol 500 mg\nMetformin 500 mg\nAtorvastatin 10 mg",
-                    height=200,
-                    key="ps_medrec_current"
-                )
-
-            st.caption(
-                "Enter each medicine on a separate line, including "
-                "strength where available."
-            )
-
-            if st.button(
-                "🔍 COMPARE MEDICATION LISTS",
-                key="ps_medrec_compare",
-                use_container_width=True
-            ):
-
-                previous_list = [
-                    item.strip()
-                    for item in previous_meds.splitlines()
-                    if item.strip()
-                ]
-
-                current_list = [
-                    item.strip()
-                    for item in current_meds.splitlines()
-                    if item.strip()
-                ]
-
-                if not previous_list or not current_list:
-
-                    st.session_state["ps_medrec_result"] = None
-
-                    st.markdown(
-                        """
-                        <div style="
-                            background:#7A2020;
-                            color:#FFFFFF;
-                            padding:14px;
-                            border-radius:10px;
-                            font-weight:700;
-                        ">
-                            ⚠️ Please enter medicines in both lists
-                            before comparison.
-                        </div>
-                        """,
-                        unsafe_allow_html=True
-                    )
-
-                else:
-
-                    previous_map = {
-                        item.casefold(): item
-                        for item in previous_list
-                    }
-
-                    current_map = {
-                        item.casefold(): item
-                        for item in current_list
-                    }
-
-                    common_meds = [
-                        previous_map[key]
-                        for key in previous_map
-                        if key in current_map
-                    ]
-
-                    previous_only = [
-                        previous_map[key]
-                        for key in previous_map
-                        if key not in current_map
-                    ]
-
-                    current_only = [
-                        current_map[key]
-                        for key in current_map
-                        if key not in previous_map
-                    ]
-
-                    report = (
-                        "PHARMASENTRY AI - MEDICATION RECONCILIATION\n"
-                        + "=" * 55 + "\n\n"
-                    )
-
-                    report += f"Patient: {med_patient or 'Not provided'}\n"
-                    report += f"Date: {med_date}\n\n"
-
-                    report += "MEDICINES PRESENT IN BOTH LISTS:\n"
-                    report += "\n".join(common_meds) or "None"
-                    report += "\n\n"
-
-                    report += "ONLY IN PREVIOUS / HOME LIST:\n"
-                    report += "\n".join(previous_only) or "None"
-                    report += "\n\n"
-
-                    report += "ONLY IN CURRENT / HOSPITAL LIST:\n"
-                    report += "\n".join(current_only) or "None"
-                    report += "\n\n"
-
-                    report += (
-                        "NOTE: This is a text-based comparison only. "
-                        "Differences require verification by a qualified "
-                        "healthcare professional. Similar medicines with "
-                        "different names or strengths may not be matched."
-                    )
-
-                    st.session_state["ps_medrec_result"] = {
-                        "common": common_meds,
-                        "previous_only": previous_only,
-                        "current_only": current_only,
-                        "report": report
-                    }
-
-            result = st.session_state.get("ps_medrec_result")
-
-            if result:
-
-                st.markdown("#### 3. Reconciliation Results")
-
-                st.markdown("**Medicines present in both lists**")
-
-                if result["common"]:
-                    for medicine in result["common"]:
-                        st.write("✅", medicine)
-                else:
-                    st.write("None")
-
-                st.markdown("**Only in previous / home list**")
-
-                if result["previous_only"]:
-                    for medicine in result["previous_only"]:
-                        st.write("⚠️", medicine)
-                else:
-                    st.write("None")
-
-                st.markdown("**Only in current / hospital list**")
-
-                if result["current_only"]:
-                    for medicine in result["current_only"]:
-                        st.write("⚠️", medicine)
-                else:
-                    st.write("None")
+                st.session_state["ps_medrec_result"] = None
 
                 st.markdown(
                     """
                     <div style="
-                        background:linear-gradient(135deg,#123B5D,#075B78);
-                        color:#FFFFFF;
-                        padding:14px;
-                        border-radius:10px;
-                        border:1px solid #00D5FF;
-                        font-weight:600;
-                        line-height:1.7;
+                        background: #7A2020;
+                        color: #FFFFFF;
+                        padding: 14px;
+                        border-radius: 10px;
+                        font-weight: 700;
                     ">
-                        IMPORTANT: Differences are not automatically
-                        medication errors. Verify all medicines, doses,
-                        strengths, routes and clinical instructions
-                        with the responsible healthcare professional.
+                        ⚠️ Please enter medicines in both lists
+                        before comparison.
                     </div>
                     """,
                     unsafe_allow_html=True
                 )
 
-                st.markdown(
-                    """
-                    <style>
-                    .st-key-ps_download_medrec button {
-                        background: linear-gradient(
-                            135deg, #123B5D, #075B78
-                        ) !important;
-                        color: #FFFFFF !important;
-                        border: 1px solid #00D5FF !important;
-                        font-weight: 800 !important;
-                    }
+            else:
 
-                    .st-key-ps_download_medrec button p,
-                    .st-key-ps_download_medrec button span {
-                        color: #FFFFFF !important;
-                    }
-                    </style>
-                    """,
-                    unsafe_allow_html=True
+                previous_map = {
+                    item.casefold(): item
+                    for item in previous_list
+                }
+
+                current_map = {
+                    item.casefold(): item
+                    for item in current_list
+                }
+
+                common_meds = [
+                    previous_map[key]
+                    for key in previous_map
+                    if key in current_map
+                ]
+
+                previous_only = [
+                    previous_map[key]
+                    for key in previous_map
+                    if key not in current_map
+                ]
+
+                current_only = [
+                    current_map[key]
+                    for key in current_map
+                    if key not in previous_map
+                ]
+
+                report = (
+                    "PHARMASENTRY AI - MEDICATION RECONCILIATION\n"
+                    + "=" * 55 + "\n\n"
                 )
 
-                st.download_button(
-                    label="⬇️ DOWNLOAD RECONCILIATION REPORT",
-                    data=result["report"],
-                    file_name="PharmaSentry_Medication_Reconciliation.txt",
-                    mime="text/plain",
-                    key="ps_download_medrec",
-                    use_container_width=True
+                report += f"Patient: {med_patient or 'Not provided'}\n"
+                report += f"Date: {med_date}\n\n"
+
+                report += "MEDICINES PRESENT IN BOTH LISTS:\n"
+                report += "\n".join(common_meds) or "None"
+                report += "\n\n"
+
+                report += "ONLY IN PREVIOUS / HOME LIST:\n"
+                report += "\n".join(previous_only) or "None"
+                report += "\n\n"
+
+                report += "ONLY IN CURRENT / HOSPITAL LIST:\n"
+                report += "\n".join(current_only) or "None"
+                report += "\n\n"
+
+                report += (
+                    "NOTE: This is a text-based comparison only. "
+                    "Differences require verification by a qualified "
+                    "healthcare professional. Similar medicines with "
+                    "different names or strengths may not be matched."
                 )
+
+                st.session_state["ps_medrec_result"] = {
+                    "common": common_meds,
+                    "previous_only": previous_only,
+                    "current_only": current_only,
+                    "report": report
+                }
+
+        result = st.session_state.get("ps_medrec_result")
+
+        if result:
+
+            st.markdown("#### 3. Reconciliation Results")
+
+            st.markdown("**Medicines present in both lists**")
+
+            if result["common"]:
+
+                for medicine in result["common"]:
+                    st.write("✅", medicine)
+
+            else:
+                st.write("None")
+
+            st.markdown("**Only in previous / home list**")
+
+            if result["previous_only"]:
+
+                for medicine in result["previous_only"]:
+                    st.write("⚠️", medicine)
+
+            else:
+                st.write("None")
+
+            st.markdown("**Only in current / hospital list**")
+
+            if result["current_only"]:
+
+                for medicine in result["current_only"]:
+                    st.write("⚠️", medicine)
+
+            else:
+                st.write("None")
+
+            st.markdown(
+                """
+                <div style="
+                    background: linear-gradient(135deg, #123B5D, #075B78);
+                    color: #FFFFFF;
+                    padding: 14px;
+                    border-radius: 10px;
+                    border: 1px solid #00D5FF;
+                    font-weight: 600;
+                    line-height: 1.7;
+                ">
+                    IMPORTANT: Differences are not automatically
+                    medication errors. Verify all medicines, doses,
+                    strengths, routes and clinical instructions
+                    with the responsible healthcare professional.
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+
+            # DOWNLOAD BUTTON STYLE - MEDICATION RECONCILIATION
+
+            st.markdown(
+                """
+                <style>
+                .st-key-ps_download_medrec button {
+                    background: linear-gradient(
+                        135deg, #123B5D, #075B78
+                    ) !important;
+                    color: #FFFFFF !important;
+                    border: 2px solid #00D5FF !important;
+                    border-radius: 10px !important;
+                    min-height: 48px !important;
+                }
+
+                .st-key-ps_download_medrec button,
+                .st-key-ps_download_medrec button p,
+                .st-key-ps_download_medrec button span,
+                .st-key-ps_download_medrec button div {
+                    color: #FFFFFF !important;
+                    -webkit-text-fill-color: #FFFFFF !important;
+                    opacity: 1 !important;
+                    font-weight: 800 !important;
+                }
+
+                .st-key-ps_download_medrec button:hover {
+                    background: linear-gradient(
+                        135deg, #075B78, #123B5D
+                    ) !important;
+                    border: 2px solid #FFD166 !important;
+                }
+                </style>
+                """,
+                unsafe_allow_html=True
+            )
+
+            st.download_button(
+                label="⬇️ DOWNLOAD RECONCILIATION REPORT",
+                data=result["report"],
+                file_name="PharmaSentry_Medication_Reconciliation.txt",
+                mime="text/plain",
+                key="ps_download_medrec",
+                use_container_width=True
+            )
+
+        st.caption(
+            "This tool performs a text-based medication-list comparison. "
+            "It does not establish therapeutic equivalence or identify "
+            "clinical medication errors."
+        )
 
     else:
 
