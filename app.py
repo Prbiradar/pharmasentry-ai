@@ -3785,7 +3785,7 @@ information and the prescriber's directions before use.
                     unsafe_allow_html=True
                 )
 
-                      st.markdown(
+               st.markdown(
                     """
                     <style>
                     div.stDownloadButton > button {
