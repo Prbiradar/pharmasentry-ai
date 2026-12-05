@@ -61,7 +61,7 @@ if "authenticated_user" not in st.session_state:
     st.session_state.authenticated_user = None
 
 # LOGIN PAGE DESIGN
-
+st.markdown("""
 <style>
 
 /* Main background */
