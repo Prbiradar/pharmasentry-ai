@@ -3347,11 +3347,7 @@ information and the prescriber's directions before use.
     """,
     unsafe_allow_html=True
 )
-        st.warning(
-            "This is a manually maintained register. It does not "
-            "provide live recall alerts or independently verify notices."
-        )
-
+        
         if "ps_recall_records" not in st.session_state:
             st.session_state["ps_recall_records"] = []
 
