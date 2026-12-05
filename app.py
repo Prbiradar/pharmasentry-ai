@@ -3785,7 +3785,7 @@ information and the prescriber's directions before use.
                     unsafe_allow_html=True
                 )
 
-                            st.markdown(
+                      st.markdown(
                     """
                     <style>
                     div.stDownloadButton > button {
@@ -3803,15 +3803,14 @@ information and the prescriber's directions before use.
                     """,
                     unsafe_allow_html=True
                 )
-
-                st.download_button(
+                             st.download_button(
                     label="⬇️ DOWNLOAD RECONCILIATION REPORT",
                     data=result["report"],
                     file_name="PharmaSentry_Medication_Reconciliation.txt",
                     mime="text/plain",
                     key="ps_download_medrec",
                     use_container_width=True
-                )
+                )   
     else:
 
         st.markdown(
