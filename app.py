@@ -489,6 +489,50 @@ if st.session_state.authenticated_user is None:
                 🛡️ Patient Safety
             </div>
 
+            <div style="
+                margin-top:18px;
+                padding:12px 10px;
+                border-top:1px solid rgba(141,236,240,0.30);
+                text-align:center;
+                font-family:Arial,sans-serif;
+            ">
+                <div style="
+                    color:#8DECF0;
+                    font-size:11px;
+                    letter-spacing:2px;
+                    margin-bottom:7px;
+                ">
+                    DEVELOPED BY
+                </div>
+
+                <div style="
+                    color:#FFD166;
+                    font-size:17px;
+                    font-weight:800;
+                    letter-spacing:0.5px;
+                ">
+                    Dr. Praveen R Biradar
+                </div>
+
+                <div style="
+                    color:#FFFFFF;
+                    font-size:11px;
+                    letter-spacing:1px;
+                    margin-top:8px;
+                ">
+                    PharmaSentry AI
+                </div>
+
+                <div style="
+                    color:#8DECF0;
+                    font-size:10px;
+                    margin-top:4px;
+                    letter-spacing:0.7px;
+                ">
+                    EDUCATIONAL PHARMACOVIGILANCE PLATFORM
+                </div>
+            </div>
+
         </body>
         </html>
         """,
