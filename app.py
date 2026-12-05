@@ -4115,7 +4115,23 @@ END OF REPORT
 
                 st.session_state["ps_ast_report"] = stewardship_report
 
-                st.success("Stewardship report generated successfully.")
+                st.markdown(
+                    """
+                    <div style="
+                        background: linear-gradient(135deg, #075B3E, #087F5B);
+                        color: #FFFFFF;
+                        padding: 14px 18px;
+                        border-radius: 10px;
+                        border: 1px solid #35E6A0;
+                        font-size: 16px;
+                        font-weight: 800;
+                        line-height: 1.6;
+                    ">
+                        ✅ STEWARDSHIP REPORT GENERATED SUCCESSFULLY.
+                    </div>
+                    """,
+                    unsafe_allow_html=True
+                )
 
         ast_report = st.session_state.get("ps_ast_report")
 
