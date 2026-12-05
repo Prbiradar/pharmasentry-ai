@@ -3542,10 +3542,26 @@ information and the prescriber's directions before use.
 
         else:
 
-            st.info(
-                "No safety alerts have been added to this session register yet."
-            )
-
+           st.markdown(
+    """
+    <div style="
+        background: linear-gradient(135deg, #123B5D, #075B78);
+        color: #FFFFFF !important;
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid #00D5FF;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.7;
+    ">
+        <span style="color: #FFFFFF !important;">
+            ℹ️ No safety alerts have been added to this session
+            register yet.
+        </span>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
         st.caption(
             "Storage limitation: records are held in the current Streamlit "
             "session and are not yet saved permanently to a database."
