@@ -64,31 +64,88 @@ if "authenticated_user" not in st.session_state:
 st.markdown("""
 <style>
 
-/* Main background */
+/* Main pharmaceutical background */
 .stApp {
-    background: linear-gradient(135deg, #071A35, #123E68, #087E8B);
+    background:
+        radial-gradient(circle at 15% 15%, rgba(0,229,255,0.13), transparent 28%),
+        radial-gradient(circle at 85% 80%, rgba(0,166,166,0.16), transparent 30%),
+        linear-gradient(135deg, #071A35, #123E68, #087E8B);
 }
 
-/* Main headings */
-.stApp h1, .stApp h2, .stApp h3, .stApp p, .stApp label, .stApp .stMarkdown {
+/* General text */
+.stApp h1, .stApp h2, .stApp h3,
+.stApp p, .stApp label {
     color: #FFFFFF !important;
 }
 
 /* Login title */
-.login-title {
+.ps-login-title {
     text-align: center;
-    color: #FFFFFF !important;
-    font-size: 36px;
-    font-weight: 800;
-    margin-bottom: 5px;
+    font-size: clamp(30px, 5vw, 44px);
+    font-weight: 900;
+    letter-spacing: 1.3px;
+    background: linear-gradient(100deg, #00E5FF, #FFFFFF, #FFD166);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 5px 0;
 }
 
-/* Subtitle */
-.login-subtitle {
+/* Login subtitle */
+.ps-login-subtitle {
+    color: #BCECF0 !important;
     text-align: center;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+/* Pharmaceutical illustration panel */
+.ps-login-science {
+    width: 100%;
+    max-width: 700px;
+    margin: 18px auto 22px auto;
+    padding: 15px 12px;
+    border-radius: 20px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        rgba(7,26,53,0.78),
+        rgba(18,62,104,0.72),
+        rgba(8,126,139,0.55)
+    );
+    border: 1px solid rgba(72,198,207,0.65);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+}
+
+.ps-login-science svg {
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+    display: block;
+    margin: auto;
+}
+
+.ps-login-caption {
+    color: #8DECF0 !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px;
+    text-align: center;
+    margin: 4px 0 !important;
+}
+
+.ps-login-tagline {
     color: #FFFFFF !important;
-    font-size: 15px;
-    margin-bottom: 25px;
+    font-size: 13px !important;
+    text-align: center;
+    margin: 5px 0 !important;
+}
+
+/* Authentication headings */
+.stApp h2, .stApp h3 {
+    font-weight: 800 !important;
 }
 
 /* Input fields */
@@ -96,7 +153,13 @@ st.markdown("""
     background-color: #FFFFFF !important;
     color: #111827 !important;
     border: 2px solid #38BDF8 !important;
-    border-radius: 8px !important;
+    border-radius: 9px !important;
+    min-height: 43px;
+}
+
+.stTextInput input:focus {
+    border: 2px solid #FFD166 !important;
+    box-shadow: 0 0 0 2px rgba(0,229,255,0.18) !important;
 }
 
 /* Input labels */
@@ -105,29 +168,48 @@ st.markdown("""
     font-weight: 700 !important;
 }
 
-/* Radio buttons */
+/* Authentication option labels */
 .stRadio label {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+.stRadio [role="radiogroup"] {
+    background: rgba(7,26,53,0.38);
+    padding: 12px;
+    border: 1px solid rgba(72,198,207,0.4);
+    border-radius: 12px;
+}
+
+/* Main buttons */
+.stButton button,
+.stLinkButton a {
+    background: linear-gradient(135deg, #00A6A6, #087E8B) !important;
+    color: #FFFFFF !important;
+    border: 1px solid #48C6CF !important;
+    border-radius: 10px !important;
+    font-weight: 800 !important;
+    min-height: 46px !important;
+    text-decoration: none !important;
+}
+
+.stButton button:hover,
+.stLinkButton a:hover {
+    background: linear-gradient(135deg, #087E8B, #075B78) !important;
+    border: 1px solid #FFD166 !important;
     color: #FFFFFF !important;
 }
 
-/* Buttons */
-.stButton button {
-    background-color: #00A6A6 !important;
-    color: #FFFFFF !important;
-    border: none !important;
-    border-radius: 10px !important;
-    font-weight: 700 !important;
-    min-height: 45px;
-}
-/* Quiz Submit Button */
+/* Form submit buttons */
 .stFormSubmitButton button {
-    background-color: #1565C0 !important;
+    background: linear-gradient(135deg, #1565C0, #087E8B) !important;
     color: #FFFFFF !important;
     border: 2px solid #90CAF9 !important;
     border-radius: 10px !important;
     font-weight: 800 !important;
     min-height: 48px !important;
 }
+
 /* Sidebar */
 section[data-testid="stSidebar"] {
     background-color: #071A35;
@@ -135,6 +217,28 @@ section[data-testid="stSidebar"] {
 
 section[data-testid="stSidebar"] * {
     color: #FFFFFF !important;
+}
+
+/* Login separators */
+.stApp hr {
+    border-color: rgba(141,236,240,0.35) !important;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .ps-login-science {
+        padding: 10px 5px;
+        margin-top: 12px;
+    }
+
+    .ps-login-caption {
+        font-size: 10px !important;
+        letter-spacing: 1px;
+    }
+
+    .ps-login-tagline {
+        font-size: 11px !important;
+    }
 }
 
 </style>
