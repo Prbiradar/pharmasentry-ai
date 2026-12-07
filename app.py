@@ -3842,7 +3842,324 @@ if st.session_state.ps_floating_feature:
                 key="ps_download_adherence",
                 use_container_width=True
             )
- 
+
+    elif selected_feature == "Research Manuscript Assistant":
+
+        st.markdown("### 📑 Research Manuscript Assistant")
+
+        st.markdown("""
+        <div style="
+            background:linear-gradient(135deg,#123B5D,#075B78);
+            padding:16px;
+            border-radius:12px;
+            border:1px solid #00D5FF;
+            color:#FFFFFF;
+            margin-bottom:15px;
+        ">
+            Prepare a structured pharmaceutical research manuscript
+            using your study details, methodology and actual findings.
+        </div>
+        """, unsafe_allow_html=True)
+
+        with st.form("ps_research_manuscript_form"):
+
+            st.markdown("#### 📝 Research Information")
+
+            research_title = st.text_input("Research Title")
+
+            author_names = st.text_input(
+                "Author Name(s)"
+            )
+
+            affiliation = st.text_input(
+                "Institution / Department"
+            )
+
+            study_type = st.selectbox(
+                "Type of Research",
+                [
+                    "Original Research",
+                    "Review Article",
+                    "Systematic Review",
+                    "Case Report",
+                    "Experimental Study",
+                    "Observational Study",
+                    "Pharmaceutical Formulation Study",
+                    "Other"
+                ]
+            )
+
+            research_field = st.text_input(
+                "Research Area",
+                placeholder="e.g. Pharmacology, Pharmacovigilance, Pharmaceutics"
+            )
+
+            st.markdown("#### 🎯 Aim and Objectives")
+
+            research_aim = st.text_area(
+                "Aim of the Study"
+            )
+
+            research_objectives = st.text_area(
+                "Specific Objectives"
+            )
+
+            st.markdown("#### 📚 Abstract and Introduction")
+
+            background = st.text_area(
+                "Research Background / Introduction",
+                height=150
+            )
+
+            research_gap = st.text_area(
+                "Research Gap / Rationale",
+                height=120
+            )
+
+            abstract = st.text_area(
+                "Abstract / Study Summary",
+                height=150
+            )
+
+            keywords = st.text_input(
+                "Keywords",
+                placeholder="Enter keywords separated by commas"
+            )
+
+            st.markdown("#### 🔬 Materials and Methods")
+
+            study_design = st.text_area(
+                "Study Design"
+            )
+
+            materials_methods = st.text_area(
+                "Materials and Methods",
+                height=180
+            )
+
+            ethical_approval = st.text_area(
+                "Ethical Approval / Registration Details",
+                placeholder="Enter approval details or state not applicable."
+            )
+
+            st.markdown("#### 📊 Results and Discussion")
+
+            research_results = st.text_area(
+                "Actual Research Results / Findings",
+                height=180,
+                placeholder="Enter only your observed or collected results."
+            )
+
+            research_discussion = st.text_area(
+                "Discussion",
+                height=180
+            )
+
+            limitations = st.text_area(
+                "Study Limitations"
+            )
+
+            st.markdown("#### 📌 Conclusion and References")
+
+            research_conclusion = st.text_area(
+                "Conclusion",
+                height=120
+            )
+
+            future_scope = st.text_area(
+                "Future Scope"
+            )
+
+            references = st.text_area(
+                "References",
+                height=180,
+                placeholder="Enter verified references with DOI or source details."
+            )
+
+            submitted = st.form_submit_button(
+                "📑 Generate Research Manuscript",
+                use_container_width=True
+            )
+
+        if submitted:
+
+            st.session_state.pop(
+                "ps_research_manuscript",
+                None
+            )
+
+            required_fields = {
+                "Research Title": research_title,
+                "Author Name(s)": author_names,
+                "Research Aim": research_aim,
+                "Introduction": background,
+                "Materials and Methods": materials_methods,
+                "Research Results": research_results,
+                "Discussion": research_discussion,
+                "Conclusion": research_conclusion
+            }
+
+            missing_fields = [
+                name for name, value in required_fields.items()
+                if not value.strip()
+            ]
+
+            if missing_fields:
+
+                st.error(
+                    "Please complete the following required sections:"
+                )
+
+                for field in missing_fields:
+                    st.write(f"• {field}")
+
+            else:
+
+                manuscript_sections = [
+                    "PHARMASENTRY AI",
+                    "RESEARCH MANUSCRIPT DRAFT",
+                    "=" * 65,
+                    "",
+                    f"TITLE: {research_title}",
+                    "",
+                    f"AUTHORS: {author_names}",
+                    f"AFFILIATION: {affiliation}",
+                    f"STUDY TYPE: {study_type}",
+                    f"RESEARCH AREA: {research_field}",
+                    "",
+                    "ABSTRACT",
+                    "-" * 40,
+                    abstract if abstract.strip() else
+                    "Abstract not provided. Draft this section before submission.",
+                    "",
+                    f"KEYWORDS: {keywords}",
+                    "",
+                    "1. INTRODUCTION",
+                    "-" * 40,
+                    background,
+                    "",
+                    "2. RESEARCH GAP / RATIONALE",
+                    "-" * 40,
+                    research_gap,
+                    "",
+                    "3. AIM AND OBJECTIVES",
+                    "-" * 40,
+                    "Aim:",
+                    research_aim,
+                    "",
+                    "Objectives:",
+                    research_objectives,
+                    "",
+                    "4. MATERIALS AND METHODS",
+                    "-" * 40,
+                    "Study Design:",
+                    study_design,
+                    "",
+                    "Methods:",
+                    materials_methods,
+                    "",
+                    "Ethical Approval / Registration:",
+                    ethical_approval,
+                    "",
+                    "5. RESULTS",
+                    "-" * 40,
+                    research_results,
+                    "",
+                    "6. DISCUSSION",
+                    "-" * 40,
+                    research_discussion,
+                    "",
+                    "7. STUDY LIMITATIONS",
+                    "-" * 40,
+                    limitations,
+                    "",
+                    "8. CONCLUSION",
+                    "-" * 40,
+                    research_conclusion,
+                    "",
+                    "9. FUTURE SCOPE",
+                    "-" * 40,
+                    future_scope,
+                    "",
+                    "10. REFERENCES",
+                    "-" * 40,
+                    references,
+                    "",
+                    "=" * 65,
+                    "END OF MANUSCRIPT DRAFT",
+                    "",
+                    "Generated by PharmaSentry AI",
+                    "",
+                    "IMPORTANT AUTHOR VERIFICATION:",
+                    "1. Verify all scientific statements and references.",
+                    "2. Confirm that results match original research data.",
+                    "3. Do not submit fabricated or unverified information.",
+                    "4. Check journal formatting and reporting guidelines.",
+                    "5. Obtain appropriate ethical approval where required.",
+                    "6. Review plagiarism, authorship and publication requirements.",
+                    "",
+                    "This is a structured manuscript draft, not a validated",
+                    "scientific publication or independent literature review."
+                ]
+
+                manuscript = "\n".join(manuscript_sections)
+
+                st.session_state[
+                    "ps_research_manuscript"
+                ] = manuscript
+
+        manuscript = st.session_state.get(
+            "ps_research_manuscript"
+        )
+
+        if manuscript:
+
+            st.markdown("""
+                <style>
+                .ps-research-heading {
+                    color: #00D9FF !important;
+                    font-size: 21px;
+                    font-weight: 800;
+                    margin-top: 18px;
+                    margin-bottom: 12px;
+                }
+                div.stDownloadButton > button {
+                    background-color: #006B8F !important;
+                    color: #FFFFFF !important;
+                    border: 2px solid #00D9FF !important;
+                    border-radius: 9px !important;
+                    font-weight: 800 !important;
+                    min-height: 48px !important;
+                }
+                div.stDownloadButton > button p {
+                    color: #FFFFFF !important;
+                    font-weight: 800 !important;
+                }
+                </style>
+            """, unsafe_allow_html=True)
+
+            st.markdown(
+                '<div class="ps-research-heading">📄 Generated Research Manuscript</div>',
+                unsafe_allow_html=True
+            )
+
+            st.text_area(
+                "Research Manuscript Preview",
+                value=manuscript,
+                height=500,
+                disabled=True,
+                key="ps_research_manuscript_preview"
+            )
+
+            st.download_button(
+                label="⬇️ Download Research Manuscript",
+                data=manuscript,
+                file_name="PharmaSentry_Research_Manuscript.txt",
+                mime="text/plain",
+                key="ps_download_research_manuscript",
+                use_container_width=True
+            )
+
     # PRESCRIPTION AUDIT ASSISTANT
     elif selected_feature == "Prescription Audit Assistant":
 
