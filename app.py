@@ -1030,9 +1030,40 @@ def adr_signal_explorer(drugs):
             ])
 
             adr_report = "\n".join(report_lines)
+   
+            st.markdown("""
+                <style>
+                div.stDownloadButton > button {
+                    background-color: #006B8F !important;
+                    color: #FFFFFF !important;
+                    border: 2px solid #00D9FF !important;
+                    border-radius: 10px !important;
+                    font-size: 16px !important;
+                    font-weight: 800 !important;
+                    min-height: 50px !important;
+                    width: 100% !important;
+                }
+
+                div.stDownloadButton > button p {
+                    color: #FFFFFF !important;
+                    font-weight: 800 !important;
+                }
+
+                div.stDownloadButton > button:hover {
+                    background-color: #0086A8 !important;
+                    color: #FFFFFF !important;
+                    border-color: #FFD166 !important;
+                }
+
+                div.stDownloadButton > button:focus {
+                    color: #FFFFFF !important;
+                    border: 2px solid #FFD166 !important;
+                }
+                </style>
+            """, unsafe_allow_html=True)
 
             st.download_button(
-                label="⬇️ Download ADR Signal Report",
+                label="⬇️ DOWNLOAD ADR SIGNAL REPORT",
                 data=adr_report,
                 file_name="PharmaSentry_ADR_Signal_Report.txt",
                 mime="text/plain",
