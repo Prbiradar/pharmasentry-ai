@@ -3441,26 +3441,91 @@ if st.session_state.ps_floating_feature:
                 "ps_lab_monitoring_results", []
             )
 
-            st.markdown("#### 📊 Laboratory Assessment Summary")
+            st.markdown("""
+                <style>
+                .ps-lab-heading {
+                    color: #00D9FF !important;
+                    font-size: 21px;
+                    font-weight: 800;
+                    margin-top: 18px;
+                    margin-bottom: 14px;
+                }
+                .ps-lab-result {
+                    padding: 12px 16px;
+                    margin: 8px 0;
+                    border-radius: 9px;
+                    font-size: 16px;
+                    font-weight: 700;
+                    color: #FFFFFF !important;
+                    background-color: #17324D;
+                    border: 1px solid #42617D;
+                }
+                .ps-lab-high {
+                    color: #FFFFFF !important;
+                    background-color: #8B2020;
+                    border: 1px solid #FF7777;
+                }
+                .ps-lab-low {
+                    color: #FFFFFF !important;
+                    background-color: #805000;
+                    border: 1px solid #FFD166;
+                }
+                .ps-lab-normal {
+                    color: #FFFFFF !important;
+                    background-color: #145C3A;
+                    border: 1px solid #54D69A;
+                }
+                div.stDownloadButton > button {
+                    background-color: #006B8F !important;
+                    color: #FFFFFF !important;
+                    border: 2px solid #00D9FF !important;
+                    border-radius: 9px !important;
+                    font-weight: 800 !important;
+                    min-height: 48px !important;
+                }
+                div.stDownloadButton > button p {
+                    color: #FFFFFF !important;
+                    font-weight: 800 !important;
+                }
+                div.stDownloadButton > button:hover {
+                    background-color: #0086A8 !important;
+                    color: #FFFFFF !important;
+                }
+                </style>
+            """, unsafe_allow_html=True)
+
+            st.markdown(
+                '<div class="ps-lab-heading">📊 Laboratory Assessment Summary</div>',
+                unsafe_allow_html=True
+            )
 
             for item in lab_results:
 
                 if item["status"] == "HIGH":
-                    st.error(
-                        f"{item['test']}: {item['observed']} {item['unit']} — HIGH"
-                    )
+                    result_class = "ps-lab-high"
+                    status_text = "HIGH"
 
                 elif item["status"] == "LOW":
-                    st.warning(
-                        f"{item['test']}: {item['observed']} {item['unit']} — LOW"
-                    )
+                    result_class = "ps-lab-low"
+                    status_text = "LOW"
 
                 else:
-                    st.success(
-                        f"{item['test']}: {item['observed']} {item['unit']} — Within entered range"
-                    )
+                    result_class = "ps-lab-normal"
+                    status_text = "Within entered range"
 
-            st.markdown("#### 📄 Generated Laboratory Report")
+                st.markdown(
+                    f"""
+                    <div class="ps-lab-result {result_class}">
+                        {item['test']}: {item['observed']} {item['unit']} — {status_text}
+                    </div>
+                    """,
+                    unsafe_allow_html=True
+                )
+
+            st.markdown(
+                '<div class="ps-lab-heading">📄 Generated Laboratory Report</div>',
+                unsafe_allow_html=True
+            )
 
             st.text_area(
                 "Laboratory Monitoring Report",
