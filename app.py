@@ -3189,10 +3189,10 @@ if st.session_state.ps_floating_feature:
 
     selected_feature = st.session_state.ps_floating_feature
 
-     st.subheader("✨ " + selected_feature)
+    st.subheader("✨ " + selected_feature)
 
-# LABORATORY MONITORING ASSISTANT
-if selected_feature == "Laboratory Monitoring Assistant":
+    # LABORATORY MONITORING ASSISTANT
+    if selected_feature == "Laboratory Monitoring Assistant":
         st.markdown("### 🧪 Laboratory Monitoring & Assessment")
 
         st.markdown("""
@@ -3368,7 +3368,7 @@ must be performed by a qualified healthcare professional.
             )
 
     # PRESCRIPTION AUDIT ASSISTANT
-    if selected_feature == "Prescription Audit Assistant":
+     elif selected_feature == "Prescription Audit Assistant":
 
         st.markdown("### 📋 Prescription Completeness Audit")
 
