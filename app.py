@@ -3192,6 +3192,7 @@ if st.session_state.ps_floating_feature:
     st.subheader("✨ " + selected_feature)
 
     # LABORATORY MONITORING ASSISTANT
+   
     if selected_feature == "Laboratory Monitoring Assistant":
         st.markdown("### 🧪 Laboratory Monitoring & Assessment")
 
@@ -3204,8 +3205,8 @@ if st.session_state.ps_floating_feature:
             color:#FFFFFF;
             margin-bottom:15px;
         ">
-            Enter laboratory findings and compare results with
-            the reference limits supplied by your laboratory.
+            Enter multiple laboratory findings for one patient.
+            Each result will be compared with its supplied reference range.
         </div>
         """, unsafe_allow_html=True)
 
@@ -3218,41 +3219,85 @@ if st.session_state.ps_floating_feature:
             patient_id = st.text_input("Patient ID (Optional)")
             clinical_condition = st.text_input("Clinical Condition / Diagnosis")
 
-            st.markdown("#### 🔬 Laboratory Test Details")
+            st.markdown("#### 🔬 Laboratory Investigations")
 
-            lab_test = st.selectbox(
-                "Select Laboratory Test",
-                [
-                    "Hemoglobin",
-                    "Total WBC Count",
-                    "Platelet Count",
-                    "RBC Count",
-                    "Fasting Blood Glucose",
-                    "Postprandial Blood Glucose",
-                    "Serum Creatinine",
-                    "Blood Urea",
-                    "ALT (SGPT)",
-                    "AST (SGOT)",
-                    "Total Bilirubin",
-                    "Serum Sodium",
-                    "Serum Potassium",
-                    "Other"
-                ]
+            number_of_tests = st.number_input(
+                "Number of Laboratory Tests",
+                min_value=1,
+                max_value=20,
+                value=5,
+                step=1
             )
 
-            if lab_test == "Other":
-                lab_test = st.text_input("Enter Laboratory Test Name")
+            laboratory_options = [
+                "Hemoglobin",
+                "Total WBC Count",
+                "Platelet Count",
+                "RBC Count",
+                "Fasting Blood Glucose",
+                "Postprandial Blood Glucose",
+                "Serum Creatinine",
+                "Blood Urea",
+                "ALT (SGPT)",
+                "AST (SGOT)",
+                "Total Bilirubin",
+                "Serum Sodium",
+                "Serum Potassium",
+                "Other"
+            ]
 
-            result_value = st.text_input("Observed Result")
-            result_unit = st.text_input("Unit (e.g. mg/dL, g/dL)")
+            lab_entries = []
 
-            col1, col2 = st.columns(2)
+            for i in range(int(number_of_tests)):
 
-            with col1:
-                lower_limit = st.text_input("Lower Reference Limit")
+                st.markdown(f"**Investigation {i + 1}**")
 
-            with col2:
-                upper_limit = st.text_input("Upper Reference Limit")
+                col1, col2 = st.columns(2)
+
+                with col1:
+                    test_name = st.selectbox(
+                        f"Laboratory Test {i + 1}",
+                        laboratory_options,
+                        key=f"ps_lab_test_{i}"
+                    )
+
+                    if test_name == "Other":
+                        test_name = st.text_input(
+                            f"Enter Test Name {i + 1}",
+                            key=f"ps_lab_other_{i}"
+                        )
+
+                    result_value = st.text_input(
+                        f"Observed Result {i + 1}",
+                        key=f"ps_lab_result_{i}"
+                    )
+
+                    result_unit = st.text_input(
+                        f"Unit {i + 1}",
+                        key=f"ps_lab_unit_{i}",
+                        placeholder="e.g. mg/dL, g/dL"
+                    )
+
+                with col2:
+                    lower_limit = st.text_input(
+                        f"Lower Reference Limit {i + 1}",
+                        key=f"ps_lab_lower_{i}"
+                    )
+
+                    upper_limit = st.text_input(
+                        f"Upper Reference Limit {i + 1}",
+                        key=f"ps_lab_upper_{i}"
+                    )
+
+                lab_entries.append({
+                    "test": test_name,
+                    "result": result_value,
+                    "unit": result_unit,
+                    "lower": lower_limit,
+                    "upper": upper_limit
+                })
+
+                st.markdown("---")
 
             lab_date = st.date_input("Date of Investigation")
 
@@ -3261,99 +3306,166 @@ if st.session_state.ps_floating_feature:
             )
 
             submitted = st.form_submit_button(
-                "🔍 Analyse Laboratory Result",
+                "🔍 Analyse All Laboratory Results",
                 use_container_width=True
             )
 
         if submitted:
 
-            if not patient_name.strip() or not lab_test.strip():
-                st.error("Please enter the patient name and laboratory test.")
-
-            elif not result_value.strip():
-                st.error("Please enter the observed laboratory result.")
-
-            elif not lower_limit.strip() or not upper_limit.strip():
-                st.error("Please enter both reference limits.")
+            if not patient_name.strip():
+                st.error("Please enter the patient name.")
 
             else:
-                try:
-                    observed = float(result_value)
-                    lower = float(lower_limit)
-                    upper = float(upper_limit)
+                results = []
+                errors = []
 
-                    if lower > upper:
-                        st.error("Lower reference limit cannot exceed upper limit.")
+                for i, entry in enumerate(lab_entries):
 
-                    else:
-                        if observed < lower:
+                    test = entry["test"].strip()
+                    result = entry["result"].strip()
+                    unit = entry["unit"].strip()
+                    lower = entry["lower"].strip()
+                    upper = entry["upper"].strip()
+
+                    if not test:
+                        errors.append(
+                            f"Investigation {i + 1}: Enter the test name."
+                        )
+                        continue
+
+                    if not result or not lower or not upper:
+                        errors.append(
+                            f"Investigation {i + 1}: Enter result and both reference limits."
+                        )
+                        continue
+
+                    try:
+                        observed = float(result)
+                        low = float(lower)
+                        high = float(upper)
+
+                        if low > high:
+                            errors.append(
+                                f"Investigation {i + 1}: Lower limit exceeds upper limit."
+                            )
+                            continue
+
+                        if observed < low:
                             status = "LOW"
-                        elif observed > upper:
+                        elif observed > high:
                             status = "HIGH"
                         else:
                             status = "WITHIN ENTERED REFERENCE RANGE"
 
-                        report = f"""
-PHARMASENTRY AI
-LABORATORY MONITORING REPORT
-========================================
+                        results.append({
+                            "test": test,
+                            "observed": observed,
+                            "unit": unit,
+                            "lower": low,
+                            "upper": high,
+                            "status": status
+                        })
 
-PATIENT INFORMATION
-Patient Name: {patient_name}
-Age: {patient_age}
-Patient ID: {patient_id}
-Clinical Condition: {clinical_condition}
+                    except ValueError:
+                        errors.append(
+                            f"Investigation {i + 1}: Enter valid numerical values."
+                        )
 
-LABORATORY FINDINGS
-Test: {lab_test}
-Observed Result: {observed} {result_unit}
-Reference Range: {lower} - {upper} {result_unit}
-Investigation Date: {lab_date}
+                if errors:
+                    for error in errors:
+                        st.error(error)
 
-RESULT ASSESSMENT
-Status: {status}
+                elif not results:
+                    st.error("Please enter at least one valid laboratory result.")
 
-ADDITIONAL NOTES
-{additional_notes}
+                else:
+                    report_lines = [
+                        "PHARMASENTRY AI",
+                        "LABORATORY MONITORING REPORT",
+                        "=" * 55,
+                        "",
+                        "PATIENT INFORMATION",
+                        f"Patient Name: {patient_name}",
+                        f"Age: {patient_age}",
+                        f"Patient ID: {patient_id}",
+                        f"Clinical Condition: {clinical_condition}",
+                        f"Investigation Date: {lab_date}",
+                        "",
+                        "LABORATORY FINDINGS",
+                        "=" * 55
+                    ]
 
-========================================
-Generated by PharmaSentry AI
-Educational Laboratory Monitoring Assistant
+                    for i, item in enumerate(results, start=1):
+                        report_lines.extend([
+                            "",
+                            f"Investigation {i}: {item['test']}",
+                            f"Observed Result: {item['observed']} {item['unit']}",
+                            f"Reference Range: {item['lower']} - {item['upper']} {item['unit']}",
+                            f"Assessment: {item['status']}"
+                        ])
 
-DISCLAIMER:
-This report compares the entered result with the
-reference limits supplied by the user. Reference
-intervals may vary by laboratory, method, age and
-clinical context. This is not a diagnosis or
-treatment recommendation. Clinical interpretation
-must be performed by a qualified healthcare professional.
-"""
+                    report_lines.extend([
+                        "",
+                        "=" * 55,
+                        "ADDITIONAL NOTES",
+                        additional_notes,
+                        "",
+                        "SUMMARY",
+                        f"Total Tests: {len(results)}",
+                        f"High Results: {sum(x['status'] == 'HIGH' for x in results)}",
+                        f"Low Results: {sum(x['status'] == 'LOW' for x in results)}",
+                        f"Within Entered Range: {sum(x['status'] == 'WITHIN ENTERED REFERENCE RANGE' for x in results)}",
+                        "",
+                        "=" * 55,
+                        "Generated by PharmaSentry AI",
+                        "Educational Laboratory Monitoring Assistant",
+                        "",
+                        "DISCLAIMER:",
+                        "This report compares entered results with reference limits",
+                        "supplied by the user. Reference intervals vary by laboratory,",
+                        "method, age and clinical context. This is not a diagnosis or",
+                        "treatment recommendation. Clinical interpretation must be",
+                        "performed by a qualified healthcare professional."
+                    ])
 
-                        st.session_state["ps_lab_monitoring_report"] = report
-                        st.session_state["ps_lab_monitoring_status"] = status
+                    report = "\n".join(report_lines)
 
-                except ValueError:
-                    st.error("Please enter valid numerical values for the result and reference limits.")
+                    st.session_state["ps_lab_monitoring_report"] = report
+                    st.session_state["ps_lab_monitoring_results"] = results
 
         lab_report = st.session_state.get("ps_lab_monitoring_report")
 
         if lab_report:
 
-            status = st.session_state.get("ps_lab_monitoring_status", "")
+            lab_results = st.session_state.get(
+                "ps_lab_monitoring_results", []
+            )
 
-            if status == "LOW":
-                st.error("LOW: Result is below the entered reference range.")
-            elif status == "HIGH":
-                st.error("HIGH: Result is above the entered reference range.")
-            else:
-                st.success("Result is within the entered reference range.")
+            st.markdown("#### 📊 Laboratory Assessment Summary")
+
+            for item in lab_results:
+
+                if item["status"] == "HIGH":
+                    st.error(
+                        f"{item['test']}: {item['observed']} {item['unit']} — HIGH"
+                    )
+
+                elif item["status"] == "LOW":
+                    st.warning(
+                        f"{item['test']}: {item['observed']} {item['unit']} — LOW"
+                    )
+
+                else:
+                    st.success(
+                        f"{item['test']}: {item['observed']} {item['unit']} — Within entered range"
+                    )
 
             st.markdown("#### 📄 Generated Laboratory Report")
 
             st.text_area(
                 "Laboratory Monitoring Report",
                 value=lab_report,
-                height=300,
+                height=400,
                 disabled=True,
                 key="ps_lab_report_display"
             )
