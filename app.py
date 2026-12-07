@@ -767,60 +767,176 @@ page = st.sidebar.radio(
 def adr_signal_explorer(drugs):
 
     import streamlit as st
+    import pandas as pd
 
     st.markdown("## 🧬 ADR Signal Explorer")
-    st.caption(
-        "Explore adverse reaction patterns across the drug database."
-    )
 
-    if drugs.empty:
-        st.warning("Drug database is not available.")
+    st.markdown("""
+    <div style="
+        background:linear-gradient(135deg,#123B5D,#075B78);
+        padding:15px;
+        border-radius:12px;
+        border:1px solid #00D5FF;
+        color:#FFFFFF;
+        margin-bottom:15px;
+    ">
+        Explore adverse drug reaction patterns, identify associated
+        medicines, classify ADR categories and examine drug classes
+        using the PharmaSentry AI drug database.
+    </div>
+    """, unsafe_allow_html=True)
+
+    if drugs is None or drugs.empty:
+        st.error("Drug database is not available.")
         return
 
-    reaction = st.text_input(
-        "Enter an adverse drug reaction",
-        placeholder="Example: Nephrotoxicity"
-    )
+    if "ps_adr_signal_results" not in st.session_state:
+        st.session_state["ps_adr_signal_results"] = None
 
-    if st.button("Explore ADR Signals"):
+    with st.form("ps_adr_signal_search_form"):
+
+        reaction = st.text_input(
+            "Enter Adverse Drug Reaction",
+            placeholder="Example: Nephrotoxicity, hepatotoxicity, nausea"
+        )
+
+        submitted = st.form_submit_button(
+            "🔍 Explore ADR Signals",
+            use_container_width=True
+        )
+
+    if submitted:
+
+        st.session_state["ps_adr_signal_results"] = None
 
         if not reaction.strip():
-            st.warning("Please enter an adverse reaction.")
-            return
 
-        search_term = reaction.strip().lower()
+            st.error("Please enter an adverse drug reaction.")
 
-        results = []
+        else:
 
-        for _, record in drugs.iterrows():
+            search_term = reaction.strip().lower()
 
-            common = str(record.get("Common_ADR", "")).lower()
-            serious = str(record.get("Serious_ADR", "")).lower()
+            results = []
 
-            common_match = search_term in common
-            serious_match = search_term in serious
+            for _, record in drugs.iterrows():
 
-            if common_match or serious_match:
+                common_raw = record.get("Common_ADR", "")
+                serious_raw = record.get("Serious_ADR", "")
 
-                results.append({
-                    "Drug Name": record.get("Drug_Name", ""),
-                    "Drug Class": record.get("Drug_Class", ""),
-                    "ADR Category": (
-                        "Serious ADR"
-                        if serious_match
-                        else "Common ADR"
-                    )
-                })
+                common = (
+                    ""
+                    if pd.isna(common_raw)
+                    else str(common_raw).lower()
+                )
 
-        if results:
+                serious = (
+                    ""
+                    if pd.isna(serious_raw)
+                    else str(serious_raw).lower()
+                )
 
-            import pandas as pd
+                common_match = search_term in common
+                serious_match = search_term in serious
 
-            result_df = pd.DataFrame(results)
+                if common_match or serious_match:
 
-            st.success(
-                f"{len(result_df)} matching drug record(s) found."
+                    if common_match and serious_match:
+                        category = "Common and Serious ADR"
+
+                    elif serious_match:
+                        category = "Serious ADR"
+
+                    else:
+                        category = "Common ADR"
+
+                    results.append({
+                        "Drug Name": record.get("Drug_Name", ""),
+                        "Drug Class": record.get("Drug_Class", ""),
+                        "ADR Category": category,
+                        "Common ADR Details": (
+                            record.get("Common_ADR", "")
+                            if common_match else ""
+                        ),
+                        "Serious ADR Details": (
+                            record.get("Serious_ADR", "")
+                            if serious_match else ""
+                        )
+                    })
+
+            if results:
+
+                result_df = pd.DataFrame(results)
+
+                st.session_state["ps_adr_signal_results"] = {
+                    "reaction": reaction.strip(),
+                    "data": result_df
+                }
+
+            else:
+
+                st.session_state["ps_adr_signal_results"] = {
+                    "reaction": reaction.strip(),
+                    "data": pd.DataFrame()
+                }
+
+    signal_data = st.session_state.get(
+        "ps_adr_signal_results"
+    )
+
+    if signal_data is not None:
+
+        result_df = signal_data["data"]
+        searched_reaction = signal_data["reaction"]
+
+        st.markdown("---")
+        st.markdown("### 📊 ADR Signal Summary")
+
+        if not result_df.empty:
+
+            total_matches = len(result_df)
+
+            serious_count = result_df[
+                result_df["ADR Category"].isin([
+                    "Serious ADR",
+                    "Common and Serious ADR"
+                ])
+            ].shape[0]
+
+            common_count = result_df[
+                result_df["ADR Category"].isin([
+                    "Common ADR",
+                    "Common and Serious ADR"
+                ])
+            ].shape[0]
+
+            drug_class_count = result_df[
+                "Drug Class"
+            ].replace("", pd.NA).dropna().nunique()
+
+            col1, col2, col3, col4 = st.columns(4)
+
+            col1.metric(
+                "Matching Medicines",
+                total_matches
             )
+
+            col2.metric(
+                "Common ADR Matches",
+                common_count
+            )
+
+            col3.metric(
+                "Serious ADR Matches",
+                serious_count
+            )
+
+            col4.metric(
+                "Drug Classes",
+                drug_class_count
+            )
+
+            st.markdown("### 💊 Drug Association Results")
 
             st.dataframe(
                 result_df,
@@ -828,14 +944,123 @@ def adr_signal_explorer(drugs):
                 hide_index=True
             )
 
-        else:
-            st.info(
-                "No direct keyword match found in the available database."
+            st.markdown("### 🚨 ADR Severity Classification")
+
+            category_counts = (
+                result_df["ADR Category"]
+                .value_counts()
+                .reset_index()
             )
 
+            category_counts.columns = [
+                "ADR Category",
+                "Number of Medicines"
+            ]
+
+            st.dataframe(
+                category_counts,
+                use_container_width=True,
+                hide_index=True
+            )
+
+            st.markdown("### 🧪 Drug Class Analysis")
+
+            class_data = (
+                result_df["Drug Class"]
+                .replace("", "Not Specified")
+                .fillna("Not Specified")
+                .value_counts()
+                .reset_index()
+            )
+
+            class_data.columns = [
+                "Drug Class",
+                "Matching Medicines"
+            ]
+
+            st.bar_chart(
+                class_data.set_index("Drug Class")
+            )
+
+            st.markdown("### 📄 Download ADR Signal Report")
+
+            report_lines = [
+                "PHARMASENTRY AI",
+                "ADR SIGNAL EXPLORER REPORT",
+                "=" * 55,
+                "",
+                f"Searched ADR: {searched_reaction}",
+                f"Total Matching Medicines: {total_matches}",
+                f"Common ADR Matches: {common_count}",
+                f"Serious ADR Matches: {serious_count}",
+                f"Drug Classes Identified: {drug_class_count}",
+                "",
+                "DRUG ASSOCIATION DETAILS",
+                "=" * 55
+            ]
+
+            for i, item in enumerate(
+                result_df.to_dict("records"),
+                start=1
+            ):
+
+                report_lines.extend([
+                    "",
+                    f"Record {i}",
+                    f"Drug Name: {item['Drug Name']}",
+                    f"Drug Class: {item['Drug Class']}",
+                    f"ADR Category: {item['ADR Category']}",
+                    f"Common ADR Details: {item['Common ADR Details']}",
+                    f"Serious ADR Details: {item['Serious ADR Details']}"
+                ])
+
+            report_lines.extend([
+                "",
+                "=" * 55,
+                "IMPORTANT INTERPRETATION",
+                "These results represent keyword matches in the available",
+                "PharmaSentry AI drug database.",
+                "They do not establish a causal relationship between a",
+                "medicine and an adverse drug reaction.",
+                "This analysis is not a validated pharmacovigilance",
+                "signal detection or disproportionality analysis.",
+                "Clinical and pharmacovigilance expert review is required.",
+                "",
+                "Generated by PharmaSentry AI"
+            ])
+
+            adr_report = "\n".join(report_lines)
+
+            st.download_button(
+                label="⬇️ Download ADR Signal Report",
+                data=adr_report,
+                file_name="PharmaSentry_ADR_Signal_Report.txt",
+                mime="text/plain",
+                key="ps_download_adr_signal_report",
+                use_container_width=True
+            )
+
+        else:
+
+            st.markdown("""
+            <div style="
+                background:#713B16;
+                color:#FFFFFF;
+                padding:15px;
+                border-radius:10px;
+                border:1px solid #FFD166;
+                font-weight:700;
+            ">
+                No direct keyword match found in the available drug database.
+                Try another ADR keyword or spelling.
+            </div>
+            """, unsafe_allow_html=True)
+
+    st.markdown("---")
+
     st.caption(
-        "Educational database search only. "
-        "A keyword match does not establish ADR causality."
+        "PharmaSentry AI | ADR keyword-based database exploration. "
+        "Database matches are not confirmed clinical safety signals."
     )
 
 if page == "Home":
