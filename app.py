@@ -3543,7 +3543,306 @@ if st.session_state.ps_floating_feature:
                 key="ps_download_lab_monitoring",
                 use_container_width=True
             )
+           
+    elif selected_feature == "Medication Adherence Planner":
 
+        st.markdown("### 📅 Medication Adherence Planner")
+
+        st.markdown("""
+        <div style="
+            background:linear-gradient(135deg,#123B5D,#075B78);
+            padding:15px;
+            border-radius:12px;
+            border:1px solid #00D5FF;
+            color:#FFFFFF;
+            margin-bottom:15px;
+        ">
+            Prepare a patient-friendly medication schedule using
+            the medication instructions supplied by the healthcare professional.
+        </div>
+        """, unsafe_allow_html=True)
+
+        with st.form("ps_medication_adherence_form"):
+
+            st.markdown("#### 👤 Patient Information")
+
+            patient_name = st.text_input("Patient Name")
+            patient_age = st.text_input("Patient Age")
+            patient_id = st.text_input("Patient ID (Optional)")
+            diagnosis = st.text_input("Clinical Condition / Diagnosis")
+
+            st.markdown("#### 💊 Medication Schedule")
+
+            number_of_medicines = st.number_input(
+                "Number of Medicines",
+                min_value=1,
+                max_value=10,
+                value=1,
+                step=1
+            )
+
+            medication_entries = []
+
+            for i in range(int(number_of_medicines)):
+
+                st.markdown(f"**Medicine {i + 1}**")
+
+                col1, col2 = st.columns(2)
+
+                with col1:
+                    medicine_name = st.text_input(
+                        f"Medicine Name {i + 1}",
+                        key=f"ps_adherence_name_{i}"
+                    )
+
+                    strength = st.text_input(
+                        f"Strength {i + 1}",
+                        key=f"ps_adherence_strength_{i}"
+                    )
+
+                    prescribed_dose = st.text_input(
+                        f"Prescribed Dose {i + 1}",
+                        key=f"ps_adherence_dose_{i}"
+                    )
+
+                    route = st.text_input(
+                        f"Route {i + 1}",
+                        key=f"ps_adherence_route_{i}",
+                        placeholder="e.g. Oral"
+                    )
+
+                with col2:
+                    frequency = st.text_input(
+                        f"Frequency {i + 1}",
+                        key=f"ps_adherence_frequency_{i}",
+                        placeholder="e.g. Twice daily"
+                    )
+
+                    administration_time = st.text_input(
+                        f"Administration Time {i + 1}",
+                        key=f"ps_adherence_time_{i}",
+                        placeholder="e.g. 8 AM and 8 PM"
+                    )
+
+                    duration = st.text_input(
+                        f"Duration {i + 1}",
+                        key=f"ps_adherence_duration_{i}",
+                        placeholder="e.g. 5 days"
+                    )
+
+                    food_instructions = st.text_input(
+                        f"Food Instructions {i + 1}",
+                        key=f"ps_adherence_food_{i}",
+                        placeholder="e.g. After food"
+                    )
+
+                missed_dose = st.text_area(
+                    f"Missed-Dose Instructions {i + 1}",
+                    key=f"ps_adherence_missed_{i}",
+                    placeholder="Enter instructions verified by the prescriber or pharmacist."
+                )
+
+                medication_entries.append({
+                    "name": medicine_name.strip(),
+                    "strength": strength.strip(),
+                    "dose": prescribed_dose.strip(),
+                    "route": route.strip(),
+                    "frequency": frequency.strip(),
+                    "time": administration_time.strip(),
+                    "duration": duration.strip(),
+                    "food": food_instructions.strip(),
+                    "missed": missed_dose.strip()
+                })
+
+                st.markdown("---")
+
+            schedule_start_date = st.date_input(
+                "Schedule Start Date",
+                key="ps_adherence_start_date"
+            )
+
+            additional_notes = st.text_area(
+                "Additional Adherence Instructions",
+                key="ps_adherence_notes"
+            )
+
+            submitted = st.form_submit_button(
+                "📅 Generate Medication Adherence Plan",
+                use_container_width=True
+            )
+
+        if submitted:
+
+            st.session_state.pop("ps_adherence_report", None)
+            st.session_state.pop("ps_adherence_entries", None)
+
+            errors = []
+
+            if not patient_name.strip():
+                errors.append("Please enter the patient name.")
+
+            for i, item in enumerate(medication_entries):
+
+                if not item["name"]:
+                    errors.append(f"Medicine {i + 1}: Enter medicine name.")
+
+                if not item["dose"]:
+                    errors.append(f"Medicine {i + 1}: Enter prescribed dose.")
+
+                if not item["frequency"]:
+                    errors.append(f"Medicine {i + 1}: Enter frequency.")
+
+                if not item["time"]:
+                    errors.append(f"Medicine {i + 1}: Enter administration time.")
+
+            if errors:
+
+                for error in errors:
+                    st.error(error)
+
+            else:
+
+                report_lines = [
+                    "PHARMASENTRY AI",
+                    "MEDICATION ADHERENCE PLAN",
+                    "=" * 55,
+                    "",
+                    "PATIENT INFORMATION",
+                    f"Patient Name: {patient_name}",
+                    f"Age: {patient_age}",
+                    f"Patient ID: {patient_id}",
+                    f"Diagnosis: {diagnosis}",
+                    f"Schedule Start Date: {schedule_start_date}",
+                    "",
+                    "MEDICATION SCHEDULE",
+                    "=" * 55
+                ]
+
+                for i, item in enumerate(medication_entries, start=1):
+
+                    report_lines.extend([
+                        "",
+                        f"MEDICINE {i}",
+                        f"Medicine Name: {item['name']}",
+                        f"Strength: {item['strength']}",
+                        f"Prescribed Dose: {item['dose']}",
+                        f"Route: {item['route']}",
+                        f"Frequency: {item['frequency']}",
+                        f"Administration Time: {item['time']}",
+                        f"Duration: {item['duration']}",
+                        f"Food Instructions: {item['food']}",
+                        f"Missed-Dose Instructions: {item['missed']}"
+                    ])
+
+                report_lines.extend([
+                    "",
+                    "=" * 55,
+                    "ADDITIONAL ADHERENCE INSTRUCTIONS",
+                    additional_notes,
+                    "",
+                    "PATIENT ADHERENCE REMINDERS",
+                    "1. Follow the prescribed medication schedule.",
+                    "2. Maintain a medication-taking record.",
+                    "3. Do not change doses independently.",
+                    "4. Contact a healthcare professional if clarification is needed.",
+                    "",
+                    "=" * 55,
+                    "Generated by PharmaSentry AI",
+                    "Medication Adherence Planner",
+                    "",
+                    "DISCLAIMER:",
+                    "This report organizes medication instructions entered by the user.",
+                    "It does not prescribe medicines or independently verify dosing.",
+                    "All medication instructions and missed-dose advice must be",
+                    "confirmed by a qualified healthcare professional."
+                ])
+
+                adherence_report = "\n".join(report_lines)
+
+                st.session_state["ps_adherence_report"] = adherence_report
+                st.session_state["ps_adherence_entries"] = medication_entries
+
+        adherence_report = st.session_state.get("ps_adherence_report")
+
+        if adherence_report:
+
+            st.markdown("""
+                <style>
+                .ps-adherence-heading {
+                    color: #00D9FF !important;
+                    font-size: 21px;
+                    font-weight: 800;
+                    margin-top: 18px;
+                    margin-bottom: 12px;
+                }
+                div.stDownloadButton > button {
+                    background-color: #006B8F !important;
+                    color: #FFFFFF !important;
+                    border: 2px solid #00D9FF !important;
+                    border-radius: 9px !important;
+                    font-weight: 800 !important;
+                    min-height: 48px !important;
+                }
+                div.stDownloadButton > button p {
+                    color: #FFFFFF !important;
+                    font-weight: 800 !important;
+                }
+                </style>
+            """, unsafe_allow_html=True)
+
+            st.markdown(
+                '<div class="ps-adherence-heading">📋 Generated Medication Schedule</div>',
+                unsafe_allow_html=True
+            )
+
+            for i, item in enumerate(
+                st.session_state["ps_adherence_entries"], start=1
+            ):
+
+                st.markdown(
+                    f"**Medicine {i}: {item['name']}**"
+                )
+
+                st.write(
+                    f"Strength: {item['strength']} | "
+                    f"Dose: {item['dose']} | "
+                    f"Route: {item['route']}"
+                )
+
+                st.write(
+                    f"Frequency: {item['frequency']} | "
+                    f"Time: {item['time']}"
+                )
+
+                st.write(
+                    f"Duration: {item['duration']} | "
+                    f"Food instructions: {item['food']}"
+                )
+
+                st.markdown("---")
+
+            st.markdown(
+                '<div class="ps-adherence-heading">📄 Downloadable Adherence Report</div>',
+                unsafe_allow_html=True
+            )
+
+            st.text_area(
+                "Medication Adherence Report",
+                value=adherence_report,
+                height=350,
+                disabled=True,
+                key="ps_adherence_report_display"
+            )
+
+            st.download_button(
+                label="⬇️ Download Medication Adherence Report",
+                data=adherence_report,
+                file_name="PharmaSentry_Medication_Adherence_Plan.txt",
+                mime="text/plain",
+                key="ps_download_adherence",
+                use_container_width=True
+            )
+ 
     # PRESCRIPTION AUDIT ASSISTANT
     elif selected_feature == "Prescription Audit Assistant":
 
