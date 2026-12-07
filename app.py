@@ -4006,12 +4006,42 @@ if st.session_state.ps_floating_feature:
 
             if missing_fields:
 
-                st.error(
-                    "Please complete the following required sections:"
+                st.markdown("""
+                    <style>
+                    .ps-research-error {
+                        background-color: #7A1F1F;
+                        color: #FFFFFF !important;
+                        border: 2px solid #FF7777;
+                        border-radius: 10px;
+                        padding: 16px;
+                        margin: 12px 0;
+                        font-size: 16px;
+                        font-weight: 700;
+                    }
+                    .ps-research-error p,
+                    .ps-research-error li {
+                        color: #FFFFFF !important;
+                        font-weight: 700;
+                    }
+                    </style>
+                """, unsafe_allow_html=True)
+
+                missing_list = "".join(
+                    f"<li>{field}</li>"
+                    for field in missing_fields
                 )
 
-                for field in missing_fields:
-                    st.write(f"• {field}")
+                st.markdown(
+                    f"""
+                    <div class="ps-research-error">
+                        ⚠️ Please complete the following required sections:
+                        <ul>
+                            {missing_list}
+                        </ul>
+                    </div>
+                    """,
+                    unsafe_allow_html=True
+                )
 
             else:
 
