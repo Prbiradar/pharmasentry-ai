@@ -3368,7 +3368,7 @@ must be performed by a qualified healthcare professional.
             )
 
     # PRESCRIPTION AUDIT ASSISTANT
-     elif selected_feature == "Prescription Audit Assistant":
+    elif selected_feature == "Prescription Audit Assistant":
 
         st.markdown("### 📋 Prescription Completeness Audit")
 
