@@ -3191,8 +3191,8 @@ if st.session_state.ps_floating_feature:
 
     st.subheader("✨ " + selected_feature)
   
-    # LABORATORY MONITORING ASSISTANT
-      elif selected_feature == "Prescription Audit Assistant":
+        # LABORATORY MONITORING ASSISTANT
+    elif selected_feature == "Laboratory Monitoring Assistant":
         st.markdown("### 🧪 Laboratory Monitoring & Assessment")
 
         st.markdown("""
