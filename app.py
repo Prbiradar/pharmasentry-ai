@@ -3363,104 +3363,104 @@ elif page == "About":
         "clinical causality."
     )
    
-# ==========================================
-# ABOUT PAGE - AUTHOR PROFILES
-# ==========================================
+    # ==========================================
+    # ABOUT PAGE - AUTHOR PROFILES
+    # ==========================================
 
-st.divider()
-st.subheader("👨‍⚕️ About the Authors")
+    st.divider()
+    st.subheader("👨‍⚕️ About the Authors")
 
-st.markdown("""
-<div style="text-align:center;">
-    <h3 style="color:#00BFFF;">Our Authors & Contributors</h3>
-    <p>Academic expertise supporting safer medication practices
-    and pharmacy education.</p>
-</div>
-""", unsafe_allow_html=True)
+    st.markdown("""
+    <div style="text-align:center;">
+        <h3 style="color:#00BFFF;">Our Authors & Contributors</h3>
+        <p>Academic expertise supporting safer medication practices
+        and pharmacy education.</p>
+    </div>
+    """, unsafe_allow_html=True)
 
-author1, author2 = st.columns(2)
+    author1, author2 = st.columns(2)
 
-# COMMON INSTITUTION
-institution = """
-**Shantha College of Pharmacy**  
-Peresandra, Chikkaballapura, Karnataka – 562104.
-"""
+    # COMMON INSTITUTION
+    institution = """
+    **Shantha College of Pharmacy**  
+    Peresandra, Chikkaballapura, Karnataka – 562104.
+    """
 
-# AUTHOR 1
-with author1:
-    with st.container(border=True):
-        st.markdown(
-            "<h3 style='text-align:center;color:#00BFFF;'>"
-            "Dr. Praveen Kumar Revansiddappa Biradar"
-            "</h3>",
-            unsafe_allow_html=True
-        )
+    # AUTHOR 1
+    with author1:
+        with st.container(border=True):
+            st.markdown(
+                "<h3 style='text-align:center;color:#00BFFF;'>"
+                "Dr. Praveen Kumar Revansiddappa Biradar"
+                "</h3>",
+                unsafe_allow_html=True
+            )
 
-        if os.path.exists("author_photo.jpg"):
-            st.image("author_photo.jpg", use_container_width=True)
-        else:
-            st.warning("First author photograph not found.")
+            if os.path.exists("author_photo.jpg"):
+                st.image("author_photo.jpg", use_container_width=True)
+            else:
+                st.warning("First author photograph not found.")
 
-        st.markdown("""
-**Designation:** Assistant Professor & Research Scholar
+            st.markdown("""
+    **Designation:** Assistant Professor & Research Scholar
 
-**Qualification:** Pharm.D
+    **Qualification:** Pharm.D
 
-**Department:** Pharmacology
+    **Department:** Pharmacology
 
-**Institution:**  
-Shantha College of Pharmacy, Peresandra, Chikkaballapura, Karnataka – 562104.
+    **Institution:**  
+    Shantha College of Pharmacy, Peresandra, Chikkaballapura, Karnataka – 562104.
 
-**Research Interests:**  
-Pharmacovigilance, Clinical Pharmacy, Drug Safety and Therapeutics.
+    **Research Interests:**  
+    Pharmacovigilance, Clinical Pharmacy, Drug Safety and Therapeutics.
 
-**Contribution to PharmaSentry AI:**  
-Concept, development and academic guidance.
-""")
+    **Contribution to PharmaSentry AI:**  
+    Concept, development and academic guidance.
+    """)
 
-# AUTHOR 2
-with author2:
-    with st.container(border=True):
-        st.markdown(
-            "<h3 style='text-align:center;color:#00BFFF;'>"
-            "Mr. Neela Madhav"
-            "</h3>",
-            unsafe_allow_html=True
-        )
+    # AUTHOR 2
+    with author2:
+        with st.container(border=True):
+            st.markdown(
+                "<h3 style='text-align:center;color:#00BFFF;'>"
+                "Mr. Neela Madhav"
+                "</h3>",
+                unsafe_allow_html=True
+            )
 
-        if os.path.exists("neela_madhav.jpg"):
-            st.image("neela_madhav.jpg", use_container_width=True)
-        else:
-            st.warning("Second author photograph not found.")
+            if os.path.exists("neela_madhav.jpg"):
+                st.image("neela_madhav.jpg", use_container_width=True)
+            else:
+                st.warning("Second author photograph not found.")
 
-        st.markdown("""
-**Designation:** Assistant Professor & Research Scholar
+            st.markdown("""
+    **Designation:** Assistant Professor & Research Scholar
 
-**Qualification:** M.Pharm (Pharmacology), MBA
+    **Qualification:** M.Pharm (Pharmacology), MBA
 
-**Department:** Pharmacology
+    **Department:** Pharmacology
 
-**Institution:**  
-Shantha College of Pharmacy, Peresandra, Chikkaballapura, Karnataka – 562104.
+    **Institution:**  
+    Shantha College of Pharmacy, Peresandra, Chikkaballapura, Karnataka – 562104.
 
-**Research Interests:**  
-Pharmacology and related areas of pharmaceutical research.
+    **Research Interests:**  
+    Pharmacology and related areas of pharmaceutical research.
 
-**Contribution to PharmaSentry AI:**  
-Academic and research contributions.
-""")
+    **Contribution to PharmaSentry AI:**  
+    Academic and research contributions.
+    """)
 
-st.divider()
+    st.divider()
 
-st.markdown("""
-<div style="text-align:center; padding:15px;">
-    <h3 style="color:#00BFFF;">
-        Advancing Pharmacy Through Technology
-    </h3>
-    <p>PharmaSentry AI | Smarter Screening | Safer Medicines |
-    Better Learning</p>
-</div>
-""", unsafe_allow_html=True)
+    st.markdown("""
+    <div style="text-align:center; padding:15px;">
+        <h3 style="color:#00BFFF;">
+            Advancing Pharmacy Through Technology
+        </h3>
+        <p>PharmaSentry AI | Smarter Screening | Safer Medicines |
+        Better Learning</p>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.divider()
 
