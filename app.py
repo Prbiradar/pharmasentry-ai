@@ -3362,54 +3362,105 @@ elif page == "About":
         "integrated AI language model or independently establish "
         "clinical causality."
     )
+   
+# ==========================================
+# ABOUT PAGE - AUTHOR PROFILES
+# ==========================================
 
-    st.divider()
+st.divider()
+st.subheader("👨‍⚕️ About the Authors")
 
-    st.subheader("👨‍⚕️ About the Author")
+st.markdown("""
+<div style="text-align:center;">
+    <h3 style="color:#00BFFF;">Our Authors & Contributors</h3>
+    <p>Academic expertise supporting safer medication practices
+    and pharmacy education.</p>
+</div>
+""", unsafe_allow_html=True)
 
-    author_col1, author_col2 = st.columns([1, 2])
+author1, author2 = st.columns(2)
 
-    with author_col1:
-        st.image(
-            "author_photo.jpg",
-            width=220
-        )
+# COMMON INSTITUTION
+institution = """
+**Shantha College of Pharmacy**  
+Peresandra, Chikkaballapura, Karnataka – 562104.
+"""
 
-    with author_col2:
-        st.markdown("### Dr. Praveen R Biradar")
-
+# AUTHOR 1
+with author1:
+    with st.container(border=True):
         st.markdown(
-            "**Pharm.D | Assistant Professor | Pharmacy Educator**"
+            "<h3 style='text-align:center;color:#00BFFF;'>"
+            "Dr. Praveen Kumar Revansiddappa Biradar"
+            "</h3>",
+            unsafe_allow_html=True
         )
 
-        st.write(
-            "Pharmacovigilance and Medication Safety Researcher"
+        if os.path.exists("author_photo.jpg"):
+            st.image("author_photo.jpg", use_container_width=True)
+        else:
+            st.warning("First author photograph not found.")
+
+        st.markdown("""
+**Designation:** Assistant Professor & Research Scholar
+
+**Qualification:** Pharm.D
+
+**Department:** Pharmacology
+
+**Institution:**  
+Shantha College of Pharmacy, Peresandra, Chikkaballapura, Karnataka – 562104.
+
+**Research Interests:**  
+Pharmacovigilance, Clinical Pharmacy, Drug Safety and Therapeutics.
+
+**Contribution to PharmaSentry AI:**  
+Concept, development and academic guidance.
+""")
+
+# AUTHOR 2
+with author2:
+    with st.container(border=True):
+        st.markdown(
+            "<h3 style='text-align:center;color:#00BFFF;'>"
+            "Mr. Neela Madhav"
+            "</h3>",
+            unsafe_allow_html=True
         )
 
-        st.write(
-            "Advancing pharmacy education through intelligent "
-            "drug information, safety screening and digital healthcare."
-        )
+        if os.path.exists("neela_madhav.jpg"):
+            st.image("neela_madhav.jpg", use_container_width=True)
+        else:
+            st.warning("Second author photograph not found.")
 
-    st.write("Institutional Affiliation")
+        st.markdown("""
+**Designation:** Assistant Professor & Research Scholar
 
-    st.write(
-        "Shantha College of Pharmacy, Peresandra, "
-        "Chikkaballapura, Karnataka – 562104"
-    )
+**Qualification:** M.Pharm (Pharmacology), MBA
 
-    st.write(
-        "The application is conceptualised and developed by "
-        "Dr. Praveen R Biradar as an academic and research-oriented "
-        "initiative to explore the integration of pharmaceutical "
-        "knowledge, pharmacovigilance and digital innovation."
-    )
+**Department:** Pharmacology
 
-    st.write(
-        "The project reflects an interest in promoting "
-        "pharmacovigilance education, ADR awareness, medication "
-        "safety research and technology-supported pharmacy practice."
-    )
+**Institution:**  
+Shantha College of Pharmacy, Peresandra, Chikkaballapura, Karnataka – 562104.
+
+**Research Interests:**  
+Pharmacology and related areas of pharmaceutical research.
+
+**Contribution to PharmaSentry AI:**  
+Academic and research contributions.
+""")
+
+st.divider()
+
+st.markdown("""
+<div style="text-align:center; padding:15px;">
+    <h3 style="color:#00BFFF;">
+        Advancing Pharmacy Through Technology
+    </h3>
+    <p>PharmaSentry AI | Smarter Screening | Safer Medicines |
+    Better Learning</p>
+</div>
+""", unsafe_allow_html=True)
 
     st.divider()
 
