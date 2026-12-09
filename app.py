@@ -245,6 +245,125 @@ section[data-testid="stSidebar"] * {
 """, unsafe_allow_html=True)
 
 # ==========================================
+# PHARMASENTRY AI - PROFESSIONAL APP THEME
+# ==========================================
+
+st.markdown("""
+<style>
+
+/* MAIN APPLICATION BACKGROUND */
+.stApp {
+    background: linear-gradient(
+        135deg,
+        #071A2F 0%,
+        #0B2945 50%,
+        #064B59 100%
+    ) !important;
+    color: #EAF6FF !important;
+}
+
+/* MAIN HEADINGS */
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4 {
+    color: #FFFFFF !important;
+    font-weight: 750 !important;
+}
+
+/* NORMAL TEXT */
+.stApp p,
+.stApp li,
+.stApp label {
+    color: #EAF6FF;
+}
+
+/* SIDEBAR BACKGROUND */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(
+        180deg,
+        #09233D,
+        #123B55
+    ) !important;
+}
+
+section[data-testid="stSidebar"] * {
+    color: #EAF6FF !important;
+}
+
+/* METRIC CARDS */
+div[data-testid="stMetric"] {
+    background: #123653 !important;
+    border: 1px solid #087E8B !important;
+    border-radius: 12px !important;
+    padding: 12px !important;
+}
+
+/* EXPANDER */
+div[data-testid="stExpander"] {
+    background: #123653 !important;
+    border: 1px solid #28758A !important;
+    border-radius: 10px !important;
+}
+
+/* INPUT FIELDS */
+.stTextInput input,
+.stTextArea textarea,
+.stNumberInput input {
+    background-color: #E8F4FA !important;
+    color: #102A43 !important;
+    border: 1px solid #36D6E4 !important;
+    border-radius: 8px !important;
+}
+
+/* SELECT BOX */
+.stSelectbox div[data-baseweb="select"] {
+    background-color: #E8F4FA !important;
+    color: #102A43 !important;
+}
+
+/* BUTTONS */
+.stButton button,
+.stDownloadButton button {
+    background: linear-gradient(
+        90deg,
+        #087E8B,
+        #126D9B
+    ) !important;
+    color: #FFFFFF !important;
+    border: 1px solid #36D6E4 !important;
+    border-radius: 9px !important;
+    font-weight: 700 !important;
+}
+
+/* BUTTON HOVER */
+.stButton button:hover,
+.stDownloadButton button:hover {
+    background: #0B91A5 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #FFFFFF !important;
+}
+
+/* TABLE BACKGROUND */
+[data-testid="stDataFrame"] {
+    background: #123653 !important;
+    border-radius: 10px !important;
+}
+
+/* CAPTIONS */
+[data-testid="stCaptionContainer"] {
+    color: #B8D8E8 !important;
+}
+
+/* DIVIDERS */
+hr {
+    border-color: #28758A !important;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+# ==========================================
 # PASSWORD RECOVERY LINK HANDLING
 # ==========================================
 
