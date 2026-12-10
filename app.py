@@ -278,6 +278,55 @@ div[data-testid="stMarkdownContainer"] h4 {
     -webkit-text-fill-color: #CD7F32 !important;
     opacity: 1 !important;
 }
+/* =====================================
+   QUIZ RESULT - COMPLETE TEXT VISIBILITY
+   ===================================== */
+
+/* Bronze Achievement Badge */
+div[data-testid="stMarkdownContainer"] h1,
+div[data-testid="stMarkdownContainer"] h2,
+div[data-testid="stMarkdownContainer"] h3,
+div[data-testid="stMarkdownContainer"] h4 {
+    color: #FFD166 !important;
+    -webkit-text-fill-color: #FFD166 !important;
+    opacity: 1 !important;
+}
+
+/* All quiz result paragraphs and text */
+div[data-testid="stMarkdownContainer"] p,
+div[data-testid="stMarkdownContainer"] span,
+div[data-testid="stMarkdownContainer"] li {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    opacity: 1 !important;
+}
+
+/* Bold score details */
+div[data-testid="stMarkdownContainer"] strong,
+div[data-testid="stMarkdownContainer"] b {
+    color: #00E5FF !important;
+    -webkit-text-fill-color: #00E5FF !important;
+    opacity: 1 !important;
+}
+
+/* Answer Review heading */
+div[data-testid="stMarkdownContainer"] h3 {
+    color: #FFD166 !important;
+}
+
+/* Success notification */
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span,
+div[data-testid="stAlert"] div {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    opacity: 1 !important;
+}
+
+/* Ensure text remains visible */
+div[data-testid="stMarkdownContainer"] {
+    opacity: 1 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
