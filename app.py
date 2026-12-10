@@ -260,6 +260,15 @@ div[data-testid="stMarkdownContainer"] p {
 div[data-testid="stMarkdownContainer"] strong {
     color: #FFD166 !important;
 }
+/* PRACTICE BADGE HEADING VISIBILITY */
+div[data-testid="stMarkdownContainer"] h1,
+div[data-testid="stMarkdownContainer"] h2,
+div[data-testid="stMarkdownContainer"] h3,
+div[data-testid="stMarkdownContainer"] h4 {
+    color: #FFD166 !important;
+    -webkit-text-fill-color: #FFD166 !important;
+    opacity: 1 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
