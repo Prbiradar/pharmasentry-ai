@@ -3375,56 +3375,23 @@ and regulations.
 
         if top_students:
 
-            leaderboard_rows = ""
-
-            for rank, student in enumerate(top_students, start=1):
-
-                name = html.escape(
-                    str(student.get("student_name", ""))
-                )
-
-                score_value = html.escape(
-                    str(student.get("score", ""))
-                )
-
-                try:
-                    percentage_value = (
-                        f'{float(student.get("percentage", 0)):.1f}%'
-                    )
-                except (TypeError, ValueError):
-                    percentage_value = "—"
-
-                achievement_value = html.escape(
-                    str(student.get("achievement", ""))
-                )
-
-                leaderboard_rows += f"""
-                    <tr>
-                        <td>{rank}</td>
-                        <td>{name}</td>
-                        <td>{score_value}</td>
-                        <td>{percentage_value}</td>
-                        <td>{achievement_value}</td>
-                    </tr>
-                """
-
             st.markdown(
                 f"""
                 <div style="overflow-x:auto;">
                     <table style="
                         width:100%;
                         border-collapse:collapse;
-                        background:#FFFFFF;
+                        background-color:#FFFFFF;
                         color:#123B5D;
                         font-size:14px;
                     ">
                         <thead>
-                            <tr style="background:#123B5D;color:#FFFFFF;">
-                                <th style="padding:10px;">Rank</th>
-                                <th style="padding:10px;text-align:left;">Student Name</th>
-                                <th style="padding:10px;">Score</th>
-                                <th style="padding:10px;">Percentage</th>
-                                <th style="padding:10px;">Achievement</th>
+                            <tr style="background-color:#123B5D;color:white;">
+                                <th style="padding:12px;">Rank</th>
+                                <th style="padding:12px;">Student Name</th>
+                                <th style="padding:12px;">Score</th>
+                                <th style="padding:12px;">Percentage</th>
+                                <th style="padding:12px;">Achievement</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -3435,7 +3402,6 @@ and regulations.
                 """,
                 unsafe_allow_html=True
             )
-
         else:
 
             st.info(
