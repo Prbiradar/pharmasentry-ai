@@ -3057,7 +3057,10 @@ Official reference:
                     achievement = "Practice"
 
                 try:
+                    user_id = st.session_state.user.id
+
                     supabase.table("daily_quiz_scores").insert({
+                        "user_id": user_id,
                         "student_name": student_name.strip(),
                         "topic": topic,
                         "score": score,
@@ -3065,10 +3068,14 @@ Official reference:
                         "achievement": achievement
                     }).execute()
 
-                    st.success("Your quiz score has been saved successfully!")
+                    st.success(
+                        "Your quiz score has been saved successfully!"
+                    )
 
                 except Exception:
-                    st.error("Unable to save your score. Please try again.")
+                    st.error(
+                        "Unable to save your quiz score. Please try again."
+                    )
 
                 st.write(
                     f"**Correct answers:** {score} / {len(questions)}"
