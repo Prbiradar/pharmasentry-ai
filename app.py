@@ -772,7 +772,7 @@ if st.session_state.authenticated_user is None:
                                 "full_name": name.strip()
                             }
                         }
-                    })
+                                     })
 
                     st.success(
                         "Registration request submitted successfully."
@@ -783,8 +783,8 @@ if st.session_state.authenticated_user is None:
                         "account before signing in."
                     )
 
-                except Exception as e:
-                st.error("Registration failed. Please try again.")
+                except Exception:
+                    st.error("Registration failed. Please try again.")
 
     # ======================================
     # FORGOT PASSWORD
@@ -793,7 +793,6 @@ if st.session_state.authenticated_user is None:
     elif auth_option == "Forgot Password":
 
         st.subheader("Reset Your Password")
-
         st.write(
             "Open the secure PharmaSentry AI recovery page "
             "to request a password reset email and create a new password."
