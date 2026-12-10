@@ -3268,64 +3268,102 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
-
 # TOPIC REVISION MESSAGE
 st.markdown(
     """
-    <div style="background:#EAF4FB; color:#123B5D;
-    padding:12px; border-radius:8px; font-weight:bold;">
+    <div style="
+        background-color:#EAF4FB;
+        color:#123B5D;
+        padding:12px;
+        border-radius:8px;
+        font-weight:bold;
+        margin-bottom:15px;">
         Keep practising and revise this topic:
         1. About Pharmacovigilance.
     </div>
     """,
     unsafe_allow_html=True
 )
-    
-                    for i, q in enumerate(questions):
-    
-                        correct_answer = q[1][q[2]]
-    
-                        st.markdown(
-                            f"**Question {i + 1}: {q[0]}**"
-                        )
-    
-                        with st.expander(
-                            "View Answer and Explanation"
-                        ):
-    
-                            st.write(
-                                f"**Your answer:** {answers[i]}"
-                            )
-    
-                            st.write(
-                                f"**Correct answer:** {correct_answer}"
-                            )
-    
-                            st.info(
-                                f"**Explanation:** {q[3]}"
-                            )
-    
-                            if answers[i] == correct_answer:
-    
-                                st.success(
-                                    "✓ Correct answer"
-                                )
-    
-                            else:
-    
-                                st.error(
-                                    "✗ Incorrect answer"
-                                )
-    
-                    # Retake quiz
-                    if st.button(
-                        "Retake Quiz",
-                        use_container_width=True
-                    ):
-    
-                        st.session_state[attempt_key] = (
-                            quiz_attempt + 1
-                        )
+
+# ANSWER REVIEW
+for i, q in enumerate(questions):
+
+    correct_answer = q[1][q[2]]
+
+    st.markdown(
+        f"""
+        <div style="color:#123B5D; font-weight:bold;">
+            Question {i + 1}: {q[0]}
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    with st.expander("View Answer and Explanation"):
+
+        st.markdown(
+            f"<p style='color:#075985;'><b>Your answer:</b> {answers[i]}</p>",
+            unsafe_allow_html=True
+        )
+
+        st.markdown(
+            f"<p style='color:#166534;'><b>Correct answer:</b> {correct_answer}</p>",
+            unsafe_allow_html=True
+        )
+
+        st.markdown(
+            f"""
+            <div style="
+                background-color:#EAF4FB;
+                color:#123B5D;
+                padding:10px;
+                border-radius:8px;">
+                <b>Explanation:</b> {q[3]}
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+        if answers[i] == correct_answer:
+
+            st.markdown(
+                """
+                <div style="
+                    background-color:#D1FAE5;
+                    color:#065F46;
+                    padding:10px;
+                    border-radius:8px;
+                    font-weight:bold;">
+                    ✓ Correct answer
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+
+        else:
+
+            st.markdown(
+                """
+                <div style="
+                    background-color:#FCE4EC;
+                    color:#880E4F;
+                    padding:10px;
+                    border-radius:8px;
+                    font-weight:bold;">
+                    ✗ Incorrect answer
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+
+# RETAKE QUIZ
+if st.button(
+    "Retake Quiz",
+    use_container_width=True
+):
+
+    st.session_state[attempt_key] = quiz_attempt + 1
+    st.rerun()
     
                         st.rerun()
     
