@@ -3408,11 +3408,9 @@ and regulations.
                 "No quiz scores submitted today. Be the first to participate!"
             )
 
-    except Exception as e:
-
-        st.error("Leaderboard is temporarily unavailable.")
-        st.caption(f"Database message: {str(e)}")
-
+  except Exception as e:
+    st.error("Leaderboard loading failed.")
+    st.exception(e)
 # ------------------------------------------
 # END OF PHARMACOVIGILANCE LEARNING CENTRE
 # NEXT PAGE: ADR SIGNAL EXPLORER
