@@ -712,8 +712,7 @@ if st.session_state.authenticated_user is None:
                         st.error("Unable to sign in. Please try again.")
 
                 except Exception as e:
-                    st.error("Login failed. Please check your credentials.")
-                    st.code(str(e))
+                  st.error("Login failed. Please check your credentials.")
 
     # ======================================
     # CREATE ACCOUNT
@@ -785,8 +784,7 @@ if st.session_state.authenticated_user is None:
                     )
 
                 except Exception as e:
-                    st.error("Registration failed.")
-                    st.code(str(e))
+                st.error("Registration failed. Please try again.")
 
     # ======================================
     # FORGOT PASSWORD
