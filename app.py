@@ -2949,15 +2949,32 @@ Official reference:
              0, "DCGI stands for Drugs Controller General (India).")
         ]
     }
+   
+# ------------------------------------------
+# PHARMACOVIGILANCE LEARNING CENTRE QUIZ
+# ------------------------------------------
 
-    if topic in quiz_data:
+today = pd.Timestamp.now(
+    tz="Asia/Kolkata"
+).date().isoformat()
 
-        questions = quiz_data[topic]
+if topic in quiz_data:
 
-        st.write("**Number of questions:** 10")
-        st.write("**Maximum marks:** 10")
+    questions = quiz_data[topic]
+
+    if not questions:
+        st.warning("No questions are currently available for this topic.")
+
+    else:
+        st.write(f"**Number of questions:** {len(questions)}")
+        st.write(f"**Maximum marks:** {len(questions)}")
+
+        # Unique attempt key for retaking the quiz
+        attempt_key = f"pv_quiz_attempt_{topic}"
+        quiz_attempt = st.session_state.get(attempt_key, 0)
 
         with st.form("pv_quiz_form"):
+
             student_name = st.text_input(
                 "Enter Your Name",
                 max_chars=80,
@@ -2965,16 +2982,18 @@ Official reference:
             )
 
             st.divider()
+
             answers = []
 
             for i, q in enumerate(questions):
+
                 st.markdown(f"**Q{i + 1}. {q[0]}**")
 
                 selected = st.radio(
                     "Choose your answer:",
                     q[1],
                     index=None,
-                    key=f"pv_{topic}_{i}",
+                    key=f"pv_{topic}_{quiz_attempt}_{i}",
                     label_visibility="collapsed"
                 )
 
@@ -2989,23 +3008,32 @@ Official reference:
         if submitted:
 
             if not student_name.strip():
-                st.warning("Please enter your name before submitting the quiz.")
+
+                st.warning(
+                    "Please enter your name before submitting the quiz."
+                )
 
             elif any(answer is None for answer in answers):
-                st.warning("Please answer all 10 questions before submitting.")
+
+                st.warning(
+                    f"Please answer all {len(questions)} questions."
+                )
 
             else:
-                score = 0
 
-                for i, q in enumerate(questions):
-                    if answers[i] == q[1][q[2]]:
-                        score += 1
+                # Calculate score
+                score = sum(
+                    answers[i] == q[1][q[2]]
+                    for i, q in enumerate(questions)
+                )
 
-                percentage = (score / len(questions)) * 100
+                total_questions = len(questions)
 
-                st.subheader("Your Quiz Result")
-                st.metric("Score", f"{score}/10")
-                st.metric("Percentage", f"{percentage:.0f}%")
+                percentage = (
+                    score / total_questions
+                ) * 100
+
+                # Performance grade
                 if percentage >= 90:
                     grade = "A+"
                 elif percentage >= 80:
@@ -3017,37 +3045,7 @@ Official reference:
                 else:
                     grade = "Needs Improvement"
 
-                st.metric("Performance Grade", grade)
-                st.progress(int(percentage))
-                if percentage >= 90:
-                    st.markdown(
-                        '<div style="background-color:#FFF3CD;color:#7A4B00;'
-                        'padding:14px;border-radius:10px;font-weight:800;'
-                        'font-size:18px;">🥇 Gold Achievement Badge</div>',
-                        unsafe_allow_html=True
-                    )
-                elif percentage >= 75:
-                    st.markdown(
-                        '<div style="background-color:#E3F2FD;color:#0D47A1;'
-                        'padding:14px;border-radius:10px;font-weight:800;'
-                        'font-size:18px;">🥈 Silver Achievement Badge</div>',
-                        unsafe_allow_html=True
-                    )
-                elif percentage >= 60:
-                    st.markdown(
-                        '<div style="background-color:#E8F5E9;color:#1B5E20;'
-                        'padding:14px;border-radius:10px;font-weight:800;'
-                        'font-size:18px;">🥉 Bronze Achievement Badge</div>',
-                        unsafe_allow_html=True
-                    )
-                else:
-                    st.markdown(
-                        '<div style="background-color:#FCE4EC;color:#880E4F;'
-                        'padding:14px;border-radius:10px;font-weight:800;'
-                        'font-size:18px;">🎯 Practice Badge - Keep Improving!</div>',
-                        unsafe_allow_html=True
-                    )
-
+                # Achievement
                 if percentage >= 90:
                     achievement = "Gold"
                 elif percentage >= 75:
@@ -3057,16 +3055,63 @@ Official reference:
                 else:
                     achievement = "Practice"
 
-                try:
-                    user_id = st.session_state.user.id
+                # Display results
+                st.subheader("Your Quiz Result")
 
-                    supabase.table("daily_quiz_scores").insert({
+                col1, col2 = st.columns(2)
+
+                with col1:
+                    st.metric(
+                        "Score",
+                        f"{score}/{total_questions}"
+                    )
+
+                with col2:
+                    st.metric(
+                        "Percentage",
+                        f"{percentage:.0f}%"
+                    )
+
+                st.metric(
+                    "Performance Grade",
+                    grade
+                )
+
+                st.progress(int(percentage))
+
+                # Achievement badge
+                if achievement == "Gold":
+                    st.success("🥇 Gold Achievement Badge")
+
+                elif achievement == "Silver":
+                    st.info("🥈 Silver Achievement Badge")
+
+                elif achievement == "Bronze":
+                    st.success("🥉 Bronze Achievement Badge")
+
+                else:
+                    st.warning(
+                        "🎯 Practice Badge - Keep Improving!"
+                    )
+
+                # Save score to Supabase
+                try:
+
+                    user = st.session_state.user
+                    user_id = user.id
+
+                    supabase.table(
+                        "daily_quiz_scores"
+                    ).insert({
+
                         "user_id": user_id,
                         "student_name": student_name.strip(),
                         "topic": topic,
                         "score": score,
                         "percentage": round(percentage, 2),
-                        "achievement": achievement
+                        "achievement": achievement,
+                        "quiz_date": today
+
                     }).execute()
 
                     st.success(
@@ -3075,185 +3120,229 @@ Official reference:
 
                 except Exception:
                     st.error(
-                        "Unable to save your quiz score. Please try again."
+                        "Unable to save your quiz score. "
+                        "Please contact the administrator if the problem persists."
                     )
 
+                # Correct and incorrect answers
                 st.write(
-                    f"**Correct answers:** {score} / {len(questions)}"
+                    f"**Correct answers:** {score}/{total_questions}"
                 )
 
                 st.write(
-                    f"**Incorrect answers:** {len(questions) - score}"
+                    f"**Incorrect answers:** "
+                    f"{total_questions - score}"
                 )
 
+                # Performance message
                 if percentage == 100:
-                    message = "🏆 Perfect Score! You have mastered this topic."
-                    bg = "#FFF3CD"
-                    fg = "#7A4B00"
+
+                    message = (
+                        "🏆 Perfect Score! You have mastered this topic."
+                    )
+                    st.success(message)
+
                 elif percentage >= 80:
-                    message = "🌟 Excellent! Outstanding knowledge. Keep up the great work!"
-                    bg = "#E3F2FD"
-                    fg = "#0D47A1"
+
+                    message = (
+                        "🌟 Excellent! Outstanding knowledge. "
+                        "Keep up the great work!"
+                    )
+                    st.info(message)
+
                 elif percentage >= 60:
-                    message = "👍 Good effort! Revise the incorrect answers to improve."
-                    bg = "#E8F5E9"
-                    fg = "#1B5E20"
+
+                    message = (
+                        "👍 Good effort! Revise the incorrect answers "
+                        "to improve."
+                    )
+                    st.success(message)
+
                 else:
-                    message = "📚 More practice is needed. Review the explanations and try again."
-                    bg = "#FCE4EC"
-                    fg = "#880E4F"
 
-                st.markdown(
-                    f'<div style="background-color:{bg};color:{fg};padding:14px;'
-                    'border-radius:10px;font-weight:700;font-size:16px;">'
-                    f'{message}</div>',
-                    unsafe_allow_html=True
-                )
+                    message = (
+                        "📚 More practice is needed. Review the "
+                        "explanations and try again."
+                    )
+                    st.warning(message)
 
+                # Answer review
                 st.subheader("Answer Review")
 
-                st.markdown(
-                    f'<div style="background-color:#E3F2FD;color:#0D47A1;'
-                    'padding:12px;border-radius:8px;font-size:15px;font-weight:700;">'
-                    f'📖 Keep practising and revise this topic: {topic}.'
-                    '</div>',
-                    unsafe_allow_html=True
+                st.info(
+                    f"📖 Keep practising and revise this topic: {topic}."
                 )
 
                 for i, q in enumerate(questions):
 
+                    correct_answer = q[1][q[2]]
+
                     st.markdown(
-                        f'<div style="background:linear-gradient(90deg,#0D47A1,#1976D2);'
-                        f'color:#FFFFFF;padding:12px 15px;border-radius:9px;'
-                        f'font-size:15px;font-weight:700;'
-                        f'border-left:5px solid #FFD166;margin:8px 0;">'
-                        f'📝 Question {i + 1}: {q[0]}'
-                        f'</div>',
-                        unsafe_allow_html=True
+                        f"**Question {i + 1}: {q[0]}**"
                     )
 
-                    with st.expander("View Answer and Explanation"):
+                    with st.expander(
+                        "View Answer and Explanation"
+                    ):
 
-                        correct_answer = q[1][q[2]]
-
-                        st.markdown(
-                            f'<p style="color:#FFFFFF;font-size:15px;">'
-                            f'Your answer: {answers[i]}</p>',
-                            unsafe_allow_html=True
+                        st.write(
+                            f"**Your answer:** {answers[i]}"
                         )
 
-                        st.markdown(
-                            f'<p style="color:#86EFAC;font-size:15px;font-weight:700;">'
-                            f'Correct answer: {correct_answer}</p>',
-                            unsafe_allow_html=True
+                        st.write(
+                            f"**Correct answer:** {correct_answer}"
                         )
 
-                        st.markdown(
-                            f'<div style="background-color:#E3F2FD;color:#0D47A1;'
-                            f'padding:10px;border-radius:8px;font-size:14px;">'
-                            f'<b>Explanation:</b> {q[3]}</div>',
-                            unsafe_allow_html=True
+                        st.info(
+                            f"**Explanation:** {q[3]}"
                         )
 
                         if answers[i] == correct_answer:
-                            st.markdown(
-                                '<div style="background-color:#D1FAE5;color:#065F46;'
-                                'padding:9px 12px;border-radius:8px;font-weight:800;'
-                                'border-left:5px solid #059669;">'
-                                '✓ Correct answer</div>',
-                                unsafe_allow_html=True
-                            )
-                        else:
-                            st.markdown(
-                                '<div style="background-color:#FCE4EC;color:#880E4F;'
-                                'padding:9px 12px;border-radius:8px;font-weight:800;'
-                                'border-left:5px solid #C2185B;">'
-                                '✗ Incorrect answer</div>',
-                                unsafe_allow_html=True
+
+                            st.success(
+                                "✓ Correct answer"
                             )
 
-                if st.button("Retake Quiz"):
-                    for i in range(len(questions)):
-                        key = f"pv_{topic}_{i}"
-                        if key in st.session_state:
-                            del st.session_state[key]
+                        else:
+
+                            st.error(
+                                "✗ Incorrect answer"
+                            )
+
+                # Retake quiz
+                if st.button(
+                    "Retake Quiz",
+                    use_container_width=True
+                ):
+
+                    st.session_state[attempt_key] = (
+                        quiz_attempt + 1
+                    )
 
                     st.rerun()
 
-    st.markdown(
-        '<div style="background-color:#E3F2FD;color:#0D47A1;'
-        'padding:12px 16px;border-radius:8px;font-size:14px;'
-        'font-weight:600;border-left:4px solid #1565C0;">'
-        'Educational content for pharmacy students and healthcare professionals. '
-        'Refer to current official guidelines and regulatory documents for professional practice.'
-        '</div>',
-        unsafe_allow_html=True
+# ------------------------------------------
+# EDUCATIONAL DISCLAIMER
+# ------------------------------------------
+
+st.markdown(
+    '<div style="background-color:#E3F2FD;color:#0D47A1;'
+    'padding:12px 16px;border-radius:8px;font-size:14px;'
+    'font-weight:600;border-left:4px solid #1565C0;">'
+    'Educational content for pharmacy students and healthcare professionals. '
+    'Refer to current official guidelines and regulatory documents for professional practice.'
+    '</div>',
+    unsafe_allow_html=True
+)
+
+# ------------------------------------------
+# DAILY STUDENT LEADERBOARD
+# ------------------------------------------
+
+st.divider()
+
+st.subheader("🏆 Daily Student Leaderboard")
+
+st.caption(
+    f"Leaderboard date: {today} (Indian Standard Time)"
+)
+
+try:
+
+    response = (
+        supabase.table("daily_quiz_scores")
+        .select(
+            "user_id, student_name, score, percentage, "
+            "achievement, created_at"
+        )
+        .eq("quiz_date", today)
+        .order("score", desc=True)
+        .order("created_at")
+        .execute()
     )
 
-    st.divider()
-    st.subheader("🏆 Daily Student Leaderboard")
+    leaderboard_data = response.data or []
 
-    today = pd.Timestamp.now(
-        tz="Asia/Kolkata"
-    ).date().isoformat()
+    top_students = []
+    seen_students = set()
 
-    try:
-        response = (
-            supabase.table("daily_quiz_scores")
-            .select("student_name, score, percentage, achievement, created_at")
-            .eq("quiz_date", today)
-            .order("score", desc=True)
-            .order("created_at")
-            .execute()
+    for student in leaderboard_data:
+
+        student_id = student.get("user_id")
+
+        # Use authenticated user ID for identifying students
+        if student_id:
+            student_key = str(student_id)
+        else:
+            student_key = (
+                student.get("student_name", "")
+                .strip()
+                .casefold()
+            )
+
+        if not student_key:
+            continue
+
+        if student_key not in seen_students:
+
+            seen_students.add(student_key)
+            top_students.append(student)
+
+        if len(top_students) >= 10:
+            break
+
+    if top_students:
+
+        leaderboard_df = pd.DataFrame(top_students)
+
+        leaderboard_df.insert(
+            0,
+            "Rank",
+            range(1, len(leaderboard_df) + 1)
         )
 
-        leaderboard_data = response.data or []
+        leaderboard_df = leaderboard_df.rename(
+            columns={
+                "student_name": "Student Name",
+                "score": "Score",
+                "percentage": "Percentage",
+                "achievement": "Achievement"
+            }
+        )
 
-        top_students = []
-        seen_students = set()
-
-        for student in leaderboard_data:
-            name_key = student["student_name"].strip().casefold()
-
-            if name_key not in seen_students:
-                seen_students.add(name_key)
-                top_students.append(student)
-
-            if len(top_students) == 10:
-                break
-
-        if top_students:
-            leaderboard_df = pd.DataFrame(top_students)
-
-            leaderboard_df.insert(
-                0,
-                "Rank",
-                range(1, len(leaderboard_df) + 1)
+        leaderboard_df["Percentage"] = (
+            leaderboard_df["Percentage"].map(
+                lambda x: f"{float(x):.1f}%"
             )
+        )
 
-            leaderboard_df = leaderboard_df.rename(
-                columns={
-                    "student_name": "Student Name",
-                    "score": "Score",
-                    "percentage": "Percentage",
-                    "achievement": "Achievement"
-                }
-            )
+        st.dataframe(
+            leaderboard_df[
+                [
+                    "Rank",
+                    "Student Name",
+                    "Score",
+                    "Percentage",
+                    "Achievement"
+                ]
+            ],
+            use_container_width=True,
+            hide_index=True
+        )
 
-            st.dataframe(
-                leaderboard_df[
-                    ["Rank", "Student Name", "Score",
-                     "Percentage", "Achievement"]
-                ],
-                use_container_width=True,
-                hide_index=True
-            )
+    else:
 
-        else:
-            st.info("No quiz scores submitted today. Be the first to participate!")
+        st.info(
+            "No quiz scores submitted today. "
+            "Be the first to participate!"
+        )
 
-    except Exception as e:
-        st.warning("Leaderboard is temporarily unavailable.")
+except Exception:
+
+    st.warning(
+        "Leaderboard is temporarily unavailable. "
+        "Please try again later."
+    )
 
 elif page == "🧬 ADR Signal Explorer":
     adr_signal_explorer(drugs)
