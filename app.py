@@ -3222,7 +3222,7 @@ st.markdown(
     <div style="color:#123B5D; background:#EAF4FB;
     padding:14px; border-radius:8px; margin-top:10px;">
     <p style="color:#123B5D;"><b>Correct answers:</b> {sum(1 for i, q in enumerate(questions) if answers[i] == q[1][q[2]])}/10</p>
-    <p style="color:#B42318;"><b>Incorrect answers:</b> {incorrect_count}</p>
+    <p style="color:#B42318;"><b>Incorrect answers:</b> {sum(1 for i, q in enumerate(questions) if answers[i] != q[1][q[2]])}</p>
     </div>
     """,
     unsafe_allow_html=True
