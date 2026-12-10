@@ -3094,32 +3094,43 @@ Official reference:
                             "🎯 Practice Badge - Keep Improving!"
                         )
     
-                    # Save score to Supabase
+                                       # Save score to Supabase
                     try:
-    
-                        user = st.session_state.user
-                        user_id = user.id
-    
-                        supabase.table(
-                            "daily_quiz_scores"
-                        ).insert({
-    
-                            "user_id": user_id,
-                            "student_name": student_name.strip(),
-                            "topic": topic,
-                            "score": score,
-                            "percentage": round(percentage, 2),
-                            "achievement": achievement,
-                            "quiz_date": today
-    
-                        }).execute()
-    
-                        st.success(
-                            "Your quiz score has been saved successfully!"
-                        )
-    
+                        auth_response = supabase.auth.get_user()
+
+                        if (
+                            not auth_response
+                            or not auth_response.user
+                            or not auth_response.user.id
+                        ):
+                            st.error(
+                                "Your login session has expired. "
+                                "Please sign in again before saving your score."
+                            )
+
+                        else:
+                            user_id = auth_response.user.id
+
+                            supabase.table(
+                                "daily_quiz_scores"
+                            ).insert({
+                                "user_id": user_id,
+                                "student_name": student_name.strip(),
+                                "topic": topic,
+                                "score": score,
+                                "percentage": round(percentage, 2),
+                                "achievement": achievement,
+                                "quiz_date": today
+                            }).execute()
+
+                            st.success(
+                                "Your quiz score has been saved successfully!"
+                            )
+
                     except Exception as e:
-                        st.error("Unable to save your quiz score.")
+                        st.error(
+                            "Unable to save your quiz score."
+                        )
 
                         st.code(
                             str(e),
