@@ -269,6 +269,15 @@ div[data-testid="stMarkdownContainer"] h4 {
     -webkit-text-fill-color: #FFD166 !important;
     opacity: 1 !important;
 }
+/* BRONZE ACHIEVEMENT BADGE VISIBILITY */
+div[data-testid="stMarkdownContainer"] h1,
+div[data-testid="stMarkdownContainer"] h2,
+div[data-testid="stMarkdownContainer"] h3,
+div[data-testid="stMarkdownContainer"] h4 {
+    color: #CD7F32 !important;
+    -webkit-text-fill-color: #CD7F32 !important;
+    opacity: 1 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
