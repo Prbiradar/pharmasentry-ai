@@ -3389,7 +3389,7 @@ and regulations.
                 "No quiz scores are available for today's leaderboard."
             )
 
- except Exception as e:
+                except Exception as e:
     st.error("Quiz score could not be saved.")
     st.exception(e)
 
