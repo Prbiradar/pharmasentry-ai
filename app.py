@@ -243,37 +243,6 @@ section[data-testid="stSidebar"] * {
 }
 
 </style>
-/* PHARMASENTRY QUIZ TEXT VISIBILITY FIX */
-
-.stApp p,
-.stApp label,
-.stApp .stMarkdown,
-.stApp .stMarkdown p,
-.stApp .stMarkdown li {
-    color: #EAF6FF !important;
-}
-
-.stApp h1,
-.stApp h2,
-.stApp h3 {
-    color: #35D6E5 !important;
-}
-
-.stAlert p,
-.stAlert div,
-.stAlert span {
-    color: #FFFFFF !important;
-}
-
-.stRadio label,
-.stRadio p {
-    color: #FFFFFF !important;
-}
-
-.stCaption,
-small {
-    color: #B9D9E8 !important;
-}
 """, unsafe_allow_html=True)
 
 # ==========================================
