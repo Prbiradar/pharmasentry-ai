@@ -3118,10 +3118,12 @@ Official reference:
                             "Your quiz score has been saved successfully!"
                         )
     
-                    except Exception:
-                        st.error(
-                            "Unable to save your quiz score. "
-                            "Please contact the administrator if the problem persists."
+                    except Exception as e:
+                        st.error("Unable to save your quiz score.")
+
+                        st.code(
+                            str(e),
+                            language="text"
                         )
     
                     # Correct and incorrect answers
