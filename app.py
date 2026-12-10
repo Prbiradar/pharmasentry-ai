@@ -3361,7 +3361,7 @@ if st.button("Retake Quiz", use_container_width=True):
     st.session_state[attempt_key] = quiz_attempt + 1
     st.rerun()
     
-                        st.rerun()
+    st.rerun()
     
     # ------------------------------------------
     # EDUCATIONAL DISCLAIMER
