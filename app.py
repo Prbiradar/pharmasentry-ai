@@ -3332,85 +3332,67 @@ and regulations.
     # ------------------------------------------
 
     st.divider()
+   
     st.subheader("🏆 Daily Student Leaderboard")
 
-    st.caption(
-        f"Leaderboard date: {today} (Indian Standard Time)"
-    )
+    st.caption(f"Leaderboard date: {today} (Indian Standard Time)")
 
     try:
-
-        response = (
+        leaderboard_response = (
             supabase.table("daily_quiz_scores")
             .select(
-                "student_name, score, percentage, achievement, created_at"
+                "student_name, score, percentage, achievement"
             )
             .eq("quiz_date", today)
             .order("score", desc=True)
-            .order("created_at")
             .execute()
         )
 
-        leaderboard_data = response.data or []
-
-        top_students = []
-        seen_students = set()
-
-        for student in leaderboard_data:
-
-            student_key = (
-                str(student.get("student_name", "")).strip().casefold()
-            )
-
-            if not student_key:
-                continue
-
-            if student_key not in seen_students:
-
-                seen_students.add(student_key)
-                top_students.append(student)
-
-            if len(top_students) >= 10:
-                break
+        top_students = leaderboard_response.data or []
 
         if top_students:
 
-            st.markdown(
-                f"""
-                <div style="overflow-x:auto;">
-                    <table style="
-                        width:100%;
-                        border-collapse:collapse;
-                        background-color:#FFFFFF;
-                        color:#123B5D;
-                        font-size:14px;
-                    ">
-                        <thead>
-                            <tr style="background-color:#123B5D;color:white;">
-                                <th style="padding:12px;">Rank</th>
-                                <th style="padding:12px;">Student Name</th>
-                                <th style="padding:12px;">Score</th>
-                                <th style="padding:12px;">Percentage</th>
-                                <th style="padding:12px;">Achievement</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {leaderboard_rows}
-                        </tbody>
-                    </table>
-                </div>
-                """,
-                unsafe_allow_html=True
+            leaderboard_data = []
+
+            for rank, student in enumerate(top_students, start=1):
+
+                try:
+                    percentage = float(
+                        student.get("percentage", 0)
+                    )
+                    percentage_text = f"{percentage:.1f}%"
+                except (TypeError, ValueError):
+                    percentage_text = "—"
+
+                leaderboard_data.append({
+                    "Rank": rank,
+                    "Student Name": str(
+                        student.get("student_name", "")
+                    ),
+                    "Score": student.get("score", 0),
+                    "Percentage": percentage_text,
+                    "Achievement": str(
+                        student.get("achievement", "")
+                    )
+                })
+
+            leaderboard_df = pd.DataFrame(leaderboard_data)
+
+            st.dataframe(
+                leaderboard_df,
+                use_container_width=True,
+                hide_index=True
             )
+
         else:
-
             st.info(
-                "No quiz scores submitted today. Be the first to participate!"
+                "No quiz scores are available for today's leaderboard."
             )
 
-  except Exception as e:
-    st.error("Leaderboard loading failed.")
-    st.exception(e)
+    except Exception as e:
+        st.error("Leaderboard loading failed.")
+        st.exception(e)
+
 # ------------------------------------------
 # END OF PHARMACOVIGILANCE LEARNING CENTRE
 # NEXT PAGE: ADR SIGNAL EXPLORER
