@@ -2327,11 +2327,19 @@ elif page == "ADR Completeness Checker":
         st.info("This is a basic educational completeness check, not an official ADR reporting assessment.")
 
 elif page == "Pharmacovigilance Learning Centre":
-    st.header("Pharmacovigilance Learning Centre")
+
+    import html
+
+    st.header("📚 Pharmacovigilance Learning Centre")
+
     st.write(
-        "An educational resource covering the principles, "
-        "processes and regulatory framework of pharmacovigilance."
+        "An educational resource covering the principles, processes "
+        "and regulatory framework of pharmacovigilance."
     )
+
+    # ------------------------------------------
+    # LEARNING TOPICS
+    # ------------------------------------------
 
     topics = {
 
@@ -2340,1152 +2348,1109 @@ elif page == "Pharmacovigilance Learning Centre":
 
 Pharmacovigilance (PV) is the science and activities relating to the
 detection, assessment, understanding and prevention of adverse effects
-or any other drug-related problems.
+or any other medicine-related problem.
 
-**Main objectives**
+### Objectives
 - Improve patient safety.
 - Detect previously unknown adverse drug reactions.
 - Identify changes in the frequency or severity of known reactions.
-- Evaluate the benefit-risk balance of medicines.
 - Promote rational and safe use of medicines.
-- Support regulatory decision-making.
+- Support regulatory decisions.
 
-### Scope of Pharmacovigilance
+### Importance
+Pharmacovigilance helps identify medicine-related risks during routine
+clinical use, including risks that may not have been detected during
+clinical trials.
 
-Pharmacovigilance covers:
-- Prescription medicines.
-- Over-the-counter medicines.
-- Vaccines and biological products.
-- Herbal and traditional medicines.
-- Medical devices (through relevant safety-monitoring programmes).
-- Medication errors and medication-related problems.
-
-### Important Activities
-
-1. ADR reporting and collection.
-2. Case processing and assessment.
-3. Signal detection and evaluation.
-4. Risk assessment and risk minimisation.
-5. Safety communication.
-6. Post-marketing surveillance.
-
-### Pharmacovigilance Cycle
-
-Detection → Reporting → Assessment → Signal Evaluation →
-Regulatory Action → Risk Communication.
-
-**Remember:** Pharmacovigilance continues throughout the life cycle
-of a medicine, including after marketing approval.
-
-**Reference:** [WHO – Pharmacovigilance](https://www.who.int/teams/regulation-prequalification/regulation-and-safety/pharmacovigilance)
+### Key terms
+- ADR: Adverse Drug Reaction.
+- AE: Adverse Event.
+- ICSR: Individual Case Safety Report.
+- PV: Pharmacovigilance.
 """,
 
-        "2. ADR and Its Types": """
-### Definition of ADR
+        "2. Adverse Drug Reactions": """
+### Definition
 
 An adverse drug reaction (ADR) is a harmful and unintended response
 to a medicinal product.
 
-An adverse event is any unfavourable medical occurrence following
-medicine use; it does not necessarily have a causal relationship
-with the medicine.
-
 ### Classification of ADRs
 
-The Rawlins and Thompson classification describes six types.
+- Type A (Augmented): Dose-related and predictable.
+- Type B (Bizarre): Not predictable and generally not dose-related.
+- Type C (Chronic): Associated with prolonged use.
+- Type D (Delayed): Appears after some time.
+- Type E (End of use): Associated with withdrawal.
+- Type F (Failure): Unexpected failure of therapy.
 
-**Type A – Augmented**
-- Dose-related and predictable.
-- Related to the known pharmacological action.
-- Usually more common.
-- Example: Hypoglycaemia caused by insulin.
+### Examples
+- Hypoglycaemia with insulin.
+- Anaphylaxis with certain medicines.
+- Gastric irritation with some NSAIDs.
 
-**Type B – Bizarre**
-- Not dose-related in the usual way.
-- Unpredictable and often uncommon.
-- Example: Anaphylaxis associated with penicillin.
-
-**Type C – Chronic**
-- Related to prolonged medicine use.
-- Example: Adrenal suppression following prolonged
-  glucocorticoid therapy.
-
-**Type D – Delayed**
-- Appears after a time interval.
-- Example: Certain cancers developing years after exposure
-  to a causative medicine.
-
-**Type E – End-of-use**
-- Associated with withdrawal or discontinuation.
-- Example: Rebound hypertension after abrupt withdrawal
-  of certain antihypertensive medicines.
-
-**Type F – Failure**
-- Unexpected failure of therapy.
-- Example: Reduced contraceptive effectiveness due to
-  a clinically significant drug interaction.
-
-### Other Classifications
-
-**According to seriousness**
-- Serious ADR
-- Non-serious ADR
-
-**According to severity**
-- Mild
-- Moderate
-- Severe
-
-**Important distinction:**
-Seriousness is a regulatory classification based on outcomes,
-whereas severity describes the clinical intensity of a reaction.
-
-### Criteria for a Serious Adverse Event
-
-- Death.
-- Life-threatening condition.
-- Hospitalisation or prolongation of hospitalisation.
-- Persistent or significant disability.
-- Congenital anomaly or birth defect.
-- Other medically important events requiring intervention
-  to prevent serious outcomes.
-
-**Remember:** A severe headache is not automatically a
-serious adverse event. Severity and seriousness are different concepts.
+### Management
+- Identify and assess the suspected reaction.
+- Assess severity and seriousness.
+- Take appropriate clinical action.
+- Document and report the suspected ADR.
 """,
 
         "3. Individual Case Safety Report (ICSR)": """
 ### Definition
 
 An Individual Case Safety Report (ICSR) is a structured report
-containing information about one individual who experienced one
-or more suspected adverse events associated with one or more
-medicinal products.
+containing information about a suspected adverse event or adverse
+drug reaction in an individual patient.
 
-### Four Minimum Elements of a Valid ICSR
+### Minimum criteria for a valid ICSR
 
 1. An identifiable patient.
 2. An identifiable reporter.
 3. A suspected medicinal product.
-4. A suspected adverse reaction.
+4. A suspected adverse event or reaction.
 
-All four elements are necessary for a valid individual case report.
-
-### Important Components of an ICSR
-
-**A. Patient Information**
-- Patient identification code.
-- Age or date of birth.
-- Sex.
+### Important information
+- Patient demographics.
+- Description of the reaction.
+- Suspected medicine details.
+- Dose, route and dates of treatment.
 - Relevant medical history.
+- Dechallenge and rechallenge information, when available.
+- Reporter details.
 
-**B. Reporter Information**
-- Reporter qualification.
-- Contact details.
-- Country of report.
+### Importance
 
-**C. Suspected Medicine Information**
-- Generic and brand name.
-- Dose and dosage form.
-- Route of administration.
-- Therapy start and stop dates.
-- Indication for use.
-- Batch number, where relevant.
-
-**D. Adverse Reaction Information**
-- Description of reaction.
-- Date of onset.
-- Seriousness criteria.
-- Outcome.
-- Relevant investigations.
-
-**E. Additional Information**
-- Concomitant medicines.
-- Dechallenge information.
-- Rechallenge information.
-- Medical history.
-- Laboratory findings.
-
-### ICSR Processing Workflow
-
-1. Receipt of the safety report.
-2. Validation of minimum case information.
-3. Duplicate case detection.
-4. Data entry and medical coding.
-5. Seriousness and expectedness assessment.
-6. Causality assessment.
-7. Follow-up for missing information.
-8. Regulatory reporting, where applicable.
-9. Case storage and signal evaluation.
-
-### Important Terminology
-
-- Dechallenge: Observation of the reaction after stopping
-  or reducing the suspected medicine.
-- Rechallenge: Observation after reintroducing the medicine.
-- Concomitant medicine: Another medicine used during the
-  relevant treatment period.
-- Follow-up: Additional information collected after the  
-  initial case report.
-
-### ICSR Example
-
-A patient develops a skin rash after taking a suspected medicine.
-
-The reporter provides patient details, medicine information,
-reaction description and relevant dates.
-
-This information can form the basis of an ICSR if all four
-minimum elements are present.
-
-**Remember:** An ICSR documents a suspected association;
-it does not automatically prove causality.
-
-Reference: [WHO Programme for International Drug Monitoring](https://www.who.int/teams/regulation-prequalification/regulation-and-safety/pharmacovigilance/networks/pidm)
+ICSRs support safety monitoring, signal detection and evaluation of
+potential medicine-related risks.
 """,
 
         "4. Signal Detection": """
 ### Definition
 
-A safety signal is information from one or more sources that
-suggests a new potentially causal association, or a new aspect
-of a known association, between an intervention and an adverse event
-that warrants further investigation.
+Signal detection is the process of identifying information that
+suggests a new potentially causal association, or a new aspect of a
+known association, between a medicine and an adverse event.
 
-### Objectives of Signal Detection
+### Sources of safety signals
+- Spontaneous ADR reports.
+- Clinical studies.
+- Published literature.
+- Electronic health records.
+- Post-marketing surveillance.
+- Regulatory safety databases.
 
-- Identify previously unrecognised ADRs.
-- Detect changes in known ADR patterns.
-- Identify vulnerable patient populations.
-- Detect potential drug interactions.
-- Support benefit-risk evaluation.
-- Initiate further safety investigations when necessary.
-
-### Sources of Safety Signals
-
-1. Spontaneous ADR reports.
-2. Clinical trials.
-3. Published medical literature.
-4. Observational studies.
-5. Electronic health records.
-6. Prescription and healthcare databases.
-7. Patient and healthcare professional reports.
-
-### Methods of Signal Detection
-
-**1. Qualitative Methods**
-- Clinical review of individual reports.
-- Medical literature review.
-- Expert evaluation.
-- Review of case series.
-
-**2. Quantitative Methods**
-- Proportional Reporting Ratio (PRR).
-- Reporting Odds Ratio (ROR).
-- Information Component (IC).
-- Empirical Bayes methods.
-
-These statistical methods identify disproportionate reporting
-patterns. They do not independently establish causality.
-
-### Signal Management Process
-
-1. Signal detection.
-2. Signal validation.
-3. Signal prioritisation.
+### General steps
+1. Collection of safety data.
+2. Identification of potential signals.
+3. Validation and prioritisation.
 4. Signal assessment.
-5. Recommendation and regulatory action.
-6. Communication and monitoring.
+5. Regulatory or clinical action, when appropriate.
 
-### Example
+### Important point
 
-Suppose multiple reports describe a previously unrecognised
-serious reaction associated with a particular medicine.
-
-The reports are reviewed for duplicates, clinical consistency,
-alternative explanations and supporting evidence.
-
-If the association warrants investigation, it may be treated
-as a safety signal.
-
-### Important Point
-
-A signal is a hypothesis that requires evaluation.
-It is not proof that a medicine causes the reported reaction.
-
-**Remember:** Signal detection is an essential activity in
-post-marketing pharmacovigilance.
+A safety signal is a reason for further investigation. It does not
+automatically establish that a medicine caused the event.
 """,
 
-        "5. Establishment and Development of PvPI": """
-### What is PvPI?
+        "5. Pharmacovigilance Programme of India (PvPI)": """
+### Introduction
 
-The Pharmacovigilance Programme of India (PvPI) is the
-Government of India's national programme for monitoring
-the safety of medicines.
+The Pharmacovigilance Programme of India (PvPI) is India's national
+programme for monitoring the safety of medicines.
 
-### Establishment
+### Objectives
+- Monitor adverse drug reactions in India.
+- Improve patient safety.
+- Encourage ADR reporting.
+- Identify potential safety concerns.
+- Promote awareness of pharmacovigilance.
 
-- July 2010: PvPI was launched by the Ministry of Health
-  and Family Welfare, Government of India.
-- Initially, AIIMS, New Delhi, served as the National
-  Coordination Centre (NCC).
-- The programme initially included 22 ADR Monitoring Centres.
-- 15 April 2011: The National Coordination Centre was shifted
-  from AIIMS to the Indian Pharmacopoeia Commission (IPC),
-  Ghaziabad.
-- 30 October 2017: IPC-NCC PvPI was launched as a WHO
-  Collaborating Centre for Pharmacovigilance in Public Health
-  Programmes and Regulatory Services.
+### Important functions
+- Collection of suspected ADR reports.
+- Assessment and analysis of safety information.
+- Communication of medicine safety information.
+- Collaboration with healthcare professionals and reporting centres.
 
-### Objectives of PvPI
+### ADR reporting
 
-1. Establish a nationwide medicine-safety reporting system.
-2. Collect and evaluate suspected ADR reports.
-3. Detect and analyse safety signals.
-4. Assess the benefit-risk balance of medicines.
-5. Support evidence-based regulatory decisions.
-6. Communicate medicine-safety information.
-7. Promote awareness among healthcare professionals
-   and the public.
-
-### Organisational Structure
-
-**Ministry of Health and Family Welfare**
-↓
-**Indian Pharmacopoeia Commission (IPC)**
-↓
-**National Coordination Centre – PvPI**
-↓
-**ADR Monitoring Centres (AMCs)**
-↓
-**Healthcare professionals and consumers reporting
-suspected adverse reactions**
-
-### Role of ADR Monitoring Centres
-
-- Receive suspected ADR reports.
-- Review and process case information.
-- Follow up for missing details.
-- Forward reports through the programme's reporting system.
-- Promote ADR-reporting awareness.
-
-### How to Report an ADR in India
-
-Healthcare professionals and consumers can report suspected
-adverse reactions through the official PvPI reporting channels
-and ADR Monitoring Centres.
-
-**Remember:** Reporting a suspected ADR does not require
-the reporter to establish definite causality.
-
-Official reference:
-[Pharmacovigilance Programme of India – IPC](https://www.ipc.gov.in/PvPI/about.html)
+Healthcare professionals and other eligible reporters can report
+suspected adverse drug reactions through the applicable official
+reporting channels.
 """,
 
-        "6. CDSCO – Functions and Role in Pharmacovigilance": """
-### What is CDSCO?
+        "6. CDSCO and Drug Safety Regulation": """
+### Introduction
 
-The Central Drugs Standard Control Organisation (CDSCO) is
-India's central drug regulatory authority under the Ministry
-of Health and Family Welfare.
+The Central Drugs Standard Control Organisation (CDSCO) is India's
+national regulatory authority for drugs, cosmetics and certain
+medical devices.
 
-It is headed by the Drugs Controller General (India), commonly
-known as DCGI.
+### Drug safety responsibilities
+- Regulatory oversight of medicines.
+- Evaluation of safety information.
+- Monitoring of medicine-related risks.
+- Regulatory actions when required.
+- Communication of important drug safety information.
 
-### Major Functions of CDSCO
+### Pharmacovigilance and regulation
 
-1. Approval of new drugs.
-2. Regulation of clinical trials.
-3. Regulation of imported drugs.
-4. Coordination of drug regulatory activities.
-5. Setting and enforcement of applicable regulatory standards.
-6. Regulation of specified categories of drugs and medical devices.
-7. Regulatory action concerning unsafe or non-compliant products.
-8. Pharmacovigilance-related regulatory activities.
+Pharmacovigilance information can support regulatory decisions such
+as label updates, safety communications, restrictions or other
+appropriate risk-minimisation measures.
 
-### Role of CDSCO in Drug Safety
+### Important distinction
 
-- Supports the regulatory framework for medicine safety.
-- Receives and considers safety recommendations and evidence.
-- Takes appropriate regulatory decisions within its authority.
-- May require safety-related labelling changes.
-- May restrict or suspend the use of medicines when justified.
-- Coordinates with relevant national safety-monitoring programmes.
-
-### Relationship Between CDSCO and PvPI
-
-**PvPI**
-- Collects suspected ADR reports.
-- Evaluates and analyses safety information.
-- Identifies potential safety signals.
-- Provides safety recommendations.
-
-**CDSCO**
-- Acts as the central drug regulatory authority.
-- Considers scientific and safety evidence.
-- Makes appropriate regulatory decisions.
-- Implements regulatory measures within its authority.
-
-### Difference Between PvPI and CDSCO
-
-| Parameter | PvPI | CDSCO |
-|---|---|---|
-| Full form | Pharmacovigilance Programme of India | Central Drugs Standard Control Organisation |
-| Main role | Medicine safety monitoring | Drug regulation |
-| Main activity | ADR collection and evaluation | Regulatory oversight |
-| National structure | NCC and AMCs | Central regulatory organisation |
-| Outcome | Safety recommendations | Regulatory decisions |
-
-**Remember:** PvPI and CDSCO have complementary roles
-in protecting public health through medicine safety monitoring
-and regulation.
-
-Official reference:
-[CDSCO – Government of India](https://cdsco.gov.in/)
+PvPI focuses on the national pharmacovigilance programme, while
+CDSCO performs regulatory functions under applicable Indian laws
+and regulations.
 """
     }
 
-    topic = st.selectbox(
-        "Select a learning topic",
-        list(topics.keys())
-    )
-
-    st.divider()
-
-    st.subheader(topic)
-    st.markdown(topics[topic])
-
-    st.divider()
-    st.header("📝 Interactive Pharmacovigilance Quiz")
-    st.write("Test your knowledge of the selected topic.")
+    # ------------------------------------------
+    # QUIZ QUESTION BANK
+    # Format:
+    # Question, options, correct option index, explanation
+    # ------------------------------------------
 
     quiz_data = {
 
         "1. About Pharmacovigilance": [
-            ("What is the primary objective of pharmacovigilance?",
-             ["Increasing drug sales", "Improving patient safety",
-              "Reducing medicine prices", "Manufacturing medicines"],
-             1, "Pharmacovigilance aims to improve patient safety through medicine safety monitoring."),
-            ("Which organisation launched the WHO Programme for International Drug Monitoring?",
-             ["WHO", "UNICEF", "UNESCO", "World Bank"],
-             0, "WHO established the international programme to promote global ADR monitoring."),
-            ("When was the WHO international monitoring programme established?",
-             ["1950", "1968", "1985", "2000"],
-             1, "The WHO Programme for International Drug Monitoring was established in 1968."),
-            ("Pharmacovigilance mainly deals with:",
-             ["Only drug manufacturing", "Detection and prevention of medicine-related problems",
-              "Only drug marketing", "Only prescription writing"],
-             1, "It covers detection, assessment, understanding and prevention of adverse effects and other drug-related problems."),
-            ("Which activity is part of pharmacovigilance?",
-             ["Signal detection", "Drug packaging design", "Tablet coating only",
-              "Pharmaceutical advertising"],
-             0, "Signal detection is an important pharmacovigilance activity."),
-            ("Pharmacovigilance is important during:",
-             ["Only clinical trials", "Only drug development",
-              "The entire medicine life cycle", "Only drug manufacturing"],
-             2, "Medicine safety must be monitored throughout its life cycle."),
-            ("Who can report a suspected ADR?",
-             ["Only doctors", "Only pharmacists", "Only nurses",
-              "Healthcare professionals and consumers"],
-             3, "Suspected ADRs can be reported by healthcare professionals and consumers."),
-            ("Which is a source of pharmacovigilance information?",
-             ["Spontaneous ADR reports", "Clinical studies",
-              "Medical literature", "All of the above"],
-             3, "All these sources contribute to medicine safety monitoring."),
-            ("What does benefit-risk assessment evaluate?",
-             ["Medicine colour", "Balance between therapeutic benefits and risks",
-              "Tablet size", "Packaging cost"],
-             1, "Benefit-risk assessment considers the medicine's benefits in relation to its risks."),
-            ("Which term describes monitoring medicine safety after marketing?",
-             ["Post-marketing surveillance", "Preclinical formulation",
-              "Drug packaging", "Inventory management"],
-             0, "Post-marketing surveillance monitors medicine safety after approval and marketing.")
+
+            (
+                "What is pharmacovigilance?",
+                [
+                    "Study of drug manufacturing",
+                    "Science of detecting and preventing adverse effects",
+                    "Study of drug pricing",
+                    "Study of drug packaging"
+                ],
+                1,
+                "Pharmacovigilance involves detection, assessment, understanding "
+                "and prevention of adverse effects and other medicine-related problems."
+            ),
+
+            (
+                "Which is a major objective of pharmacovigilance?",
+                [
+                    "Increasing medicine prices",
+                    "Improving patient safety",
+                    "Reducing medicine availability",
+                    "Promoting self-medication"
+                ],
+                1,
+                "The primary purpose of pharmacovigilance is to improve patient safety "
+                "through monitoring of medicine-related risks."
+            ),
+
+            (
+                "What does ADR stand for?",
+                [
+                    "Adverse Drug Reaction",
+                    "Advanced Drug Research",
+                    "Approved Drug Regulation",
+                    "Active Dose Response"
+                ],
+                0,
+                "ADR stands for Adverse Drug Reaction."
+            ),
+
+            (
+                "When is pharmacovigilance important?",
+                [
+                    "Only before drug discovery",
+                    "Only during manufacturing",
+                    "Throughout the medicine lifecycle",
+                    "Only during packaging"
+                ],
+                2,
+                "Medicine safety monitoring continues throughout development "
+                "and post-marketing use."
+            ),
+
+            (
+                "Which activity is part of pharmacovigilance?",
+                [
+                    "ADR reporting",
+                    "Drug advertisement design",
+                    "Tablet colouring",
+                    "Packaging selection"
+                ],
+                0,
+                "ADR reporting is an important activity in pharmacovigilance."
+            )
         ],
 
-        "2. ADR and Its Types": [
-            ("What does ADR stand for?",
-             ["Adverse Drug Reaction", "Approved Drug Regulation",
-              "Active Drug Research", "Adverse Dose Requirement"],
-             0, "ADR means Adverse Drug Reaction."),
-            ("Type A ADRs are generally:",
-             ["Unpredictable", "Dose-related and predictable",
-              "Always delayed", "Withdrawal reactions"],
-             1, "Type A reactions are augmented pharmacological effects and are generally dose-related."),
-            ("Anaphylaxis due to penicillin is an example of:",
-             ["Type A", "Type B", "Type C", "Type E"],
-             1, "Type B reactions are bizarre and generally unpredictable."),
-            ("Type C ADRs are associated with:",
-             ["Chronic use", "Drug withdrawal",
-              "Immediate allergy", "Treatment failure"],
-             0, "Type C reactions are associated with prolonged or chronic medicine use."),
-            ("Type D ADRs are:",
-             ["Dose-related", "Delayed", "Withdrawal-related",
-              "Treatment failures"],
-             1, "Type D reactions appear after a time interval."),
-            ("Type E ADRs occur due to:",
-             ["Drug withdrawal", "Drug overdose",
-              "Chronic exposure", "Drug allergy"],
-             0, "Type E refers to reactions associated with the end of treatment or withdrawal."),
-            ("Type F ADRs refer to:",
-             ["Treatment failure", "Delayed reactions",
-              "Chronic reactions", "Bizarre reactions"],
-             0, "Type F describes unexpected failure of therapy."),
-            ("Which is a criterion for a serious adverse event?",
-             ["Mild headache only", "Hospitalisation",
-              "Temporary unpleasant taste", "Mild nausea only"],
-             1, "Hospitalisation is one of the regulatory seriousness criteria."),
-            ("Severity and seriousness are:",
-             ["Always identical", "Different concepts",
-              "Unrelated to ADRs", "Synonyms"],
-             1, "Severity describes intensity; seriousness is based on regulatory outcome criteria."),
-            ("An adverse event necessarily proves drug causality:",
-             ["True", "False", "Only in adults", "Only in clinical trials"],
-             1, "An adverse event does not automatically establish a causal relationship with a medicine.")
+        "2. Adverse Drug Reactions": [
+
+            (
+                "What is an adverse drug reaction?",
+                [
+                    "A beneficial effect of a medicine",
+                    "A harmful and unintended response to a medicine",
+                    "A medicine's colour",
+                    "A method of drug storage"
+                ],
+                1,
+                "An ADR is a harmful and unintended response associated with the use "
+                "of a medicinal product."
+            ),
+
+            (
+                "Which ADR type is dose-related and predictable?",
+                [
+                    "Type A",
+                    "Type B",
+                    "Type D",
+                    "Type E"
+                ],
+                0,
+                "Type A reactions are augmented pharmacological effects and are "
+                "generally dose-related and predictable."
+            ),
+
+            (
+                "Which ADR type is generally unpredictable?",
+                [
+                    "Type A",
+                    "Type B",
+                    "Type C",
+                    "Type F"
+                ],
+                1,
+                "Type B reactions are bizarre and generally not predictable from "
+                "the known pharmacological action."
+            ),
+
+            (
+                "Which ADR type is associated with prolonged use?",
+                [
+                    "Type A",
+                    "Type B",
+                    "Type C",
+                    "Type E"
+                ],
+                2,
+                "Type C reactions are associated with chronic or prolonged use."
+            ),
+
+            (
+                "What is an important first step when an ADR is suspected?",
+                [
+                    "Ignore the event",
+                    "Identify and assess the suspected reaction",
+                    "Stop all medicines permanently",
+                    "Avoid documentation"
+                ],
+                1,
+                "The suspected reaction should be identified, assessed and "
+                "appropriately documented."
+            )
         ],
 
         "3. Individual Case Safety Report (ICSR)": [
-            ("What is the full form of ICSR?",
-             ["Individual Case Safety Report", "International Clinical Safety Review",
-              "Individual Clinical Study Record", "Internal Case Summary Report"],
-             0, "ICSR stands for Individual Case Safety Report."),
-            ("How many minimum elements are needed for a valid ICSR?",
-             ["Two", "Three", "Four", "Six"],
-             2, "Four elements are required: identifiable patient, reporter, suspected product and suspected reaction."),
-            ("Which is NOT one of the four minimum ICSR elements?",
-             ["Identifiable patient", "Identifiable reporter",
-              "Suspected medicinal product", "Laboratory investigation"],
-             3, "A laboratory investigation may support a case but is not one of the four minimum elements."),
-            ("What is dechallenge?",
-             ["Stopping or reducing the suspected medicine and observing the reaction",
-              "Increasing the dose", "Changing the brand",
-              "Starting another medicine"],
-             0, "Dechallenge assesses what happens after withdrawal or reduction of the suspected medicine."),
-            ("What is rechallenge?",
-             ["Stopping treatment permanently", "Reintroducing the suspected medicine and observing the reaction",
-              "Changing the dosage form", "Reporting a new patient"],
-             1, "Rechallenge involves re-exposure to the suspected medicine."),
-            ("Which information belongs to patient details?",
-             ["Age and sex", "Medicine price", "Manufacturer profit",
-              "Hospital building details"],
-             0, "Patient demographics such as age and sex are relevant ICSR information."),
-            ("What is duplicate case detection?",
-             ["Identifying repeated reports of the same case",
-              "Deleting all serious cases", "Changing the patient identity",
-              "Ignoring follow-up reports"],
-             0, "Duplicate detection prevents the same case from being counted more than once."),
-            ("Which is an example of concomitant medication information?",
-             ["Other medicines used by the patient",
-              "The patient's occupation only", "Medicine packaging",
-              "Hospital location"],
-             0, "Concomitant medicines are other medicines used during the relevant period."),
-            ("Does a valid ICSR automatically prove causality?",
-             ["Yes", "No", "Only for serious cases", "Only for new drugs"],
-             1, "An ICSR records a suspected association; causality requires further assessment."),
-            ("What is the purpose of follow-up in ICSR processing?",
-             ["To obtain missing or additional case information",
-              "To increase medicine sales", "To change the reporter",
-              "To remove the suspected reaction"],
-             0, "Follow-up improves the completeness and quality of case information.")
+
+            (
+                "What does ICSR stand for?",
+                [
+                    "Individual Case Safety Report",
+                    "International Clinical Study Record",
+                    "Internal Case Screening Register",
+                    "Individual Clinical Safety Review"
+                ],
+                0,
+                "ICSR stands for Individual Case Safety Report."
+            ),
+
+            (
+                "How many minimum criteria are generally required for a valid ICSR?",
+                [
+                    "Two",
+                    "Three",
+                    "Four",
+                    "Six"
+                ],
+                2,
+                "The four minimum criteria are an identifiable patient, identifiable "
+                "reporter, suspected medicinal product and suspected adverse event."
+            ),
+
+            (
+                "Which is a minimum ICSR criterion?",
+                [
+                    "Identifiable patient",
+                    "Patient's bank details",
+                    "Hospital building number",
+                    "Medicine advertisement"
+                ],
+                0,
+                "An identifiable patient is one of the four minimum criteria."
+            ),
+
+            (
+                "Which information is useful in an ICSR?",
+                [
+                    "Suspected medicine details",
+                    "Unrelated shopping history",
+                    "Reporter hobbies",
+                    "Product advertisement budget"
+                ],
+                0,
+                "Suspected medicine details help assess the reported safety event."
+            ),
+
+            (
+                "Why are ICSRs important?",
+                [
+                    "They replace clinical diagnosis",
+                    "They support medicine safety monitoring",
+                    "They determine medicine colour",
+                    "They calculate medicine prices"
+                ],
+                1,
+                "ICSRs contribute to safety monitoring, signal detection and "
+                "evaluation of possible medicine-related risks."
+            )
         ],
 
         "4. Signal Detection": [
-            ("What is a safety signal?",
-             ["A hypothesis suggesting a potentially new or changed safety association",
-              "Proof of drug toxicity", "A prescription order",
-              "A manufacturing licence"],
-             0, "A signal suggests a potential association that warrants further investigation."),
-            ("Which is a source of safety signals?",
-             ["Spontaneous reports", "Medical literature",
-              "Clinical studies", "All of the above"],
-             3, "Safety signals can arise from multiple data sources."),
-            ("What is PRR?",
-             ["Proportional Reporting Ratio", "Patient Reaction Record",
-              "Pharmaceutical Risk Review", "Product Registration Report"],
-             0, "PRR is a statistical method used in signal detection."),
-            ("What does ROR stand for?",
-             ["Reporting Odds Ratio", "Reaction Outcome Record",
-              "Risk Observation Review", "Regulatory Order Report"],
-             0, "ROR is Reporting Odds Ratio, a disproportionality measure."),
-            ("Which stage follows signal detection in signal management?",
-             ["Signal validation", "Drug advertising",
-              "Product packaging", "Prescription renewal"],
-             0, "Potential signals are validated before further assessment."),
-            ("Does a statistical signal prove causality?",
-             ["Yes, always", "No, it requires further evaluation",
-              "Only in children", "Only for vaccines"],
-             1, "Disproportionality methods identify reporting patterns, not proof of causation."),
-            ("Which method is used for quantitative signal detection?",
-             ["ROR", "Tablet hardness test", "Friability test",
-              "Dissolution test"],
-             0, "ROR is a quantitative pharmacovigilance signal detection method."),
-            ("What is signal prioritisation?",
-             ["Ranking signals according to their potential importance",
-              "Deleting all signals", "Changing medicine names",
-              "Stopping all clinical trials"],
-             0, "Prioritisation helps focus assessment on important potential safety concerns."),
-            ("What may follow confirmation of an important safety concern?",
-             ["Further investigation and regulatory action where appropriate",
 
-                  "Automatic approval of the drug", "Ignoring the reports",
-              "Deleting the database"],
-             0, "Evidence may support additional investigation and appropriate safety measures."),
-            ("Which is an important source of spontaneous safety information?",
-             ["Healthcare professional reports", "Product advertisements",
-              "Packaging artwork", "Sales invoices"],
-             0, "Healthcare professionals can submit suspected ADR reports.")
+            (
+                "What is signal detection?",
+                [
+                    "Detection of medicine packaging defects only",
+                    "Identification of information suggesting a potential safety concern",
+                    "Measurement of tablet size",
+                    "Calculation of medicine cost"
+                ],
+                1,
+                "Signal detection identifies information that may indicate a new "
+                "or changed medicine-related safety concern."
+            ),
+
+            (
+                "Which is a source of safety signals?",
+                [
+                    "Spontaneous ADR reports",
+                    "Medicine advertisements only",
+                    "Packaging colour charts",
+                    "Retail price lists"
+                ],
+                0,
+                "Spontaneous ADR reports are an important source of safety information."
+            ),
+
+            (
+                "Does a safety signal automatically prove causality?",
+                [
+                    "Yes, always",
+                    "No, further investigation is required",
+                    "Only for antibiotics",
+                    "Only for injections"
+                ],
+                1,
+                "A signal indicates a potential safety concern and requires further "
+                "assessment; it does not establish causality by itself."
+            ),
+
+            (
+                "What generally follows signal identification?",
+                [
+                    "Ignoring the signal",
+                    "Signal validation and assessment",
+                    "Immediate destruction of all medicines",
+                    "Changing all prescriptions"
+                ],
+                1,
+                "Potential signals are validated, prioritised and assessed before "
+                "appropriate action is considered."
+            ),
+
+            (
+                "Which information may support signal detection?",
+                [
+                    "Clinical study data",
+                    "Medicine package colour",
+                    "Retail shop decoration",
+                    "Advertising slogans"
+                ],
+                0,
+                "Clinical study data can contribute to the identification and "
+                "assessment of potential safety signals."
+            )
         ],
 
-        "5. Establishment and Development of PvPI": [
-            ("What is the full form of PvPI?",
-             ["Pharmacovigilance Programme of India", "Pharmaceutical Vaccine Programme of India",
-              "Patient Verification Programme of India", "Pharmacy Validation Programme of India"],
-             0, "PvPI stands for Pharmacovigilance Programme of India."),
-            ("In which year was PvPI launched?",
-             ["2005", "2010", "2015", "2020"],
-             1, "PvPI was launched in July 2010."),
-            ("Which ministry launched PvPI?",
-             ["Ministry of Health and Family Welfare",
-              "Ministry of Education", "Ministry of Finance",
-              "Ministry of Commerce"],
-             0, "PvPI was launched under the Ministry of Health and Family Welfare."),
-            ("Which institution is the current National Coordination Centre of PvPI?",
-             ["Indian Pharmacopoeia Commission",
-              "AIIMS Mumbai", "ICMR New Delhi", "NIPER Mohali"],
-             0, "IPC in Ghaziabad is the National Coordination Centre of PvPI."),
-            ("Where was the initial National Coordination Centre located?",
-             ["AIIMS New Delhi", "IPC Ghaziabad",
-              "CDSCO Mumbai", "NIPER Hyderabad"],
-             0, "AIIMS New Delhi initially served as the National Coordination Centre."),
-            ("In which year was the NCC shifted to IPC?",
-             ["2010", "2011", "2015", "2018"],
-             1, "The National Coordination Centre shifted to IPC on 15 April 2011."),
-            ("What does AMC stand for in PvPI?",
-             ["ADR Monitoring Centre", "Approved Medicine Committee",
-              "Adverse Medicine Council", "Annual Monitoring Cell"],
-             0, "AMCs are ADR Monitoring Centres participating in the programme."),
-            ("What is a major function of PvPI?",
-             ["Collection and evaluation of suspected ADR reports",
-              "Manufacturing all medicines", "Issuing driving licences",
-              "Conducting pharmacy admissions"],
-             0, "PvPI collects and evaluates suspected adverse drug reaction reports."),
-            ("Who can submit suspected ADR reports to PvPI?",
-             ["Only physicians", "Only pharmacists",
-              "Healthcare professionals and consumers", "Only manufacturers"],
-             2, "Healthcare professionals and consumers can report suspected ADRs."),
-            ("What is the main purpose of PvPI?",
-             ["Improving medicine safety in India",
-              "Increasing drug advertisements", "Controlling pharmacy fees",
-              "Manufacturing vaccines"],
-             0, "PvPI supports patient safety through medicine safety monitoring.")
+        "5. Pharmacovigilance Programme of India (PvPI)": [
+
+            (
+                "What does PvPI stand for?",
+                [
+                    "Pharmacovigilance Programme of India",
+                    "Pharmaceutical Product Institute",
+                    "Patient Verification Programme of India",
+                    "Pharmacy Practice Initiative"
+                ],
+                0,
+                "PvPI stands for Pharmacovigilance Programme of India."
+            ),
+
+            (
+                "What is a major objective of PvPI?",
+                [
+                    "Monitoring medicine safety",
+                    "Promoting medicine advertisements",
+                    "Fixing retail medicine prices",
+                    "Manufacturing all medicines"
+                ],
+                0,
+                "PvPI supports the monitoring of adverse drug reactions and medicine safety."
+            ),
+
+            (
+                "Which activity supports PvPI?",
+                [
+                    "ADR reporting",
+                    "Medicine package designing",
+                    "Retail billing",
+                    "Drug promotion"
+                ],
+                0,
+                "ADR reporting contributes safety information to pharmacovigilance."
+            ),
+
+            (
+                "Who can contribute to ADR reporting?",
+                [
+                    "Healthcare professionals",
+                    "Only medicine manufacturers",
+                    "Only medicine distributors",
+                    "Only hospital administrators"
+                ],
+                0,
+                "Healthcare professionals are important contributors to ADR reporting."
+            ),
+
+            (
+                "What is the overall purpose of PvPI?",
+                [
+                    "Improve medicine safety in India",
+                    "Increase medicine consumption",
+                    "Replace all clinical trials",
+                    "Control pharmacy examination marks"
+                ],
+                0,
+                "PvPI aims to strengthen medicine safety monitoring in India."
+            )
         ],
 
-        "6. CDSCO – Functions and Role in Pharmacovigilance": [
-            ("What is the full form of CDSCO?",
-             ["Central Drugs Standard Control Organisation",
-              "Central Drug Safety Coordination Office",
-              "Council for Drug Standards and Clinical Operations",
-              "Central Department of Scientific Clinical Oversight"],
-             0, "CDSCO stands for Central Drugs Standard Control Organisation."),
-            ("CDSCO functions under which ministry?",
-             ["Ministry of Health and Family Welfare",
-              "Ministry of Education", "Ministry of Finance",
-              "Ministry of Agriculture"],
-             0, "CDSCO functions under the Ministry of Health and Family Welfare."),
-            ("Who heads CDSCO?",
-             ["Drugs Controller General (India)",
-              "Director of WHO", "President of PCI",
-              "Director of AICTE"],
-             0, "The Drugs Controller General (India), or DCGI, heads CDSCO."),
-            ("Which is a major function of CDSCO?",
-             ["Regulation of new drugs and clinical trials",
-              "Conducting university examinations", "Teaching pharmacology",
-              "Manufacturing all generic medicines"],
-             0, "CDSCO performs regulatory functions relating to new drugs and clinical trials."),
-            ("What is the relationship between PvPI and CDSCO?",
-             ["They have complementary roles in medicine safety",
-              "They are the same organisation", "They are unrelated to drug safety",
-              "Both are pharmaceutical manufacturers"],
-             0, "PvPI monitors medicine safety and CDSCO performs regulatory functions."),
-            ("Which organisation is the National Coordination Centre of PvPI?",
-             ["IPC", "CDSCO headquarters", "AICTE", "UGC"],
-             0, "Indian Pharmacopoeia Commission is the National Coordination Centre."),
-            ("Which activity falls within CDSCO regulatory functions?",
-             ["Regulation of imported drugs",
-              "Conducting college sports", "Awarding university degrees",
-              "Issuing driving licences"],
-             0, "CDSCO has regulatory responsibilities concerning imported drugs."),
-            ("What may be an outcome of a regulatory safety review?",
-             ["Appropriate labelling changes or other regulatory measures",
-              "Automatic withdrawal of every medicine",
-              "No action under any circumstances", "Changing the patient's diagnosis"],
-             0, "Regulatory decisions depend on evidence and may include appropriate safety measures."),
-            ("Which is the correct distinction?",
-             ["PvPI monitors and evaluates safety information; CDSCO performs regulatory oversight",
-              "CDSCO collects all prescriptions; PvPI manufactures drugs",
-              "Both only conduct clinical examinations",
-              "Neither has a medicine safety role"],
-             0, "PvPI and CDSCO have complementary medicine-safety and regulatory roles."),
-            ("What does DCGI stand for?",
-             ["Drugs Controller General (India)",
-              "Drug Clinical Guidance Institute",
-              "Director of Clinical Government Inspection",
-              "Drug Coordination Group of India"],
-             0, "DCGI stands for Drugs Controller General (India).")
+        "6. CDSCO and Drug Safety Regulation": [
+
+            (
+                "What does CDSCO stand for?",
+                [
+                    "Central Drugs Standard Control Organisation",
+                    "Central Drug Safety Clinical Office",
+                    "Council for Drug Supply Control",
+                    "Central Department of Scientific Operations"
+                ],
+                0,
+                "CDSCO stands for Central Drugs Standard Control Organisation."
+            ),
+
+            (
+                "CDSCO is India's national regulatory authority for which area?",
+                [
+                    "Drugs and cosmetics",
+                    "Road transport",
+                    "Agriculture taxation",
+                    "Banking services"
+                ],
+                0,
+                "CDSCO has regulatory responsibilities relating to drugs, cosmetics "
+                "and certain medical devices."
+            ),
+
+            (
+                "Which activity is associated with drug safety regulation?",
+                [
+                    "Evaluation of safety information",
+                    "Designing medicine advertisements",
+                    "Setting pharmacy examination papers",
+                    "Selecting hospital uniforms"
+                ],
+                0,
+                "Evaluation of medicine safety information can support regulatory decisions."
+            ),
+
+            (
+                "What can pharmacovigilance information support?",
+                [
+                    "Medicine label safety updates",
+                    "Hospital building design",
+                    "Pharmacy furniture selection",
+                    "Retail shop decoration"
+                ],
+                0,
+                "Safety information may support appropriate regulatory actions, "
+                "including updates to product information."
+            ),
+
+            (
+                "Which statement is correct?",
+                [
+                    "PvPI and CDSCO have identical functions",
+                    "PvPI is a national pharmacovigilance programme and CDSCO performs regulatory functions",
+                    "CDSCO only manufactures medicines",
+                    "PvPI is a medicine manufacturing company"
+                ],
+                1,
+                "PvPI focuses on pharmacovigilance activities, while CDSCO performs "
+                "regulatory functions under applicable Indian laws and regulations."
+            )
         ]
     }
-   
+
     # ------------------------------------------
-    # PHARMACOVIGILANCE LEARNING CENTRE QUIZ
+    # SELECT AND DISPLAY TOPIC
     # ------------------------------------------
-    
-    today = pd.Timestamp.now(
-        tz="Asia/Kolkata"
-    ).date().isoformat()
-    
-    if topic in quiz_data:
-    
-        questions = quiz_data[topic]
-    
-        if not questions:
-            st.warning("No questions are currently available for this topic.")
-    
-        else:
-            st.write(f"**Number of questions:** {len(questions)}")
-            st.write(f"**Maximum marks:** {len(questions)}")
-    
-            # Unique attempt key for retaking the quiz
-            attempt_key = f"pv_quiz_attempt_{topic}"
-            quiz_attempt = st.session_state.get(attempt_key, 0)
-    
-            with st.form("pv_quiz_form"):
-    
-                student_name = st.text_input(
-                    "Enter Your Name",
-                    max_chars=80,
-                    placeholder="Enter your full name"
-                )
-    
-                st.divider()
-    
-                answers = []
-    
-                for i, q in enumerate(questions):
-    
-                    st.markdown(f"**Q{i + 1}. {q[0]}**")
-    
-                    selected = st.radio(
-                        "Choose your answer:",
-                        q[1],
-                        index=None,
-                        key=f"pv_{topic}_{quiz_attempt}_{i}",
-                        label_visibility="collapsed"
-                    )
-    
-                    answers.append(selected)
-                    st.divider()
-    
-                submitted = st.form_submit_button(
-                    "Submit Quiz",
-                    use_container_width=True
-                )
-    
-            if submitted:
-    
-                if not student_name.strip():
-    
-                    st.warning(
-                        "Please enter your name before submitting the quiz."
-                    )
-    
-                elif any(answer is None for answer in answers):
-    
-                    st.warning(
-                        f"Please answer all {len(questions)} questions."
-                    )
-    
-                else:
-    
-                    # Calculate score
-                    score = sum(
-                        answers[i] == q[1][q[2]]
-                        for i, q in enumerate(questions)
-                    )
-    
-                    total_questions = len(questions)
-    
-                    percentage = (
-                        score / total_questions
-                    ) * 100
-    
-                    # Performance grade
-                    if percentage >= 90:
-                        grade = "A+"
-                    elif percentage >= 80:
-                        grade = "A"
-                    elif percentage >= 70:
-                        grade = "B"
-                    elif percentage >= 60:
-                        grade = "C"
-                    else:
-                        grade = "Needs Improvement"
-    
-                    # Achievement
-                    if percentage >= 90:
-                        achievement = "Gold"
-                    elif percentage >= 75:
-                        achievement = "Silver"
-                    elif percentage >= 60:
-                        achievement = "Bronze"
-                    else:
-                        achievement = "Practice"
-    
-                    # Display results
-                    st.subheader("Your Quiz Result")
-    
-                    col1, col2 = st.columns(2)
-    
-                    with col1:
-                        st.metric(
-                            "Score",
-                            f"{score}/{total_questions}"
-                        )
-    
-                    with col2:
-                        st.metric(
-                            "Percentage",
-                            f"{percentage:.0f}%"
-                        )
-    
-                    st.metric(
-                        "Performance Grade",
-                        grade
-                    )
-    
-                    st.progress(int(percentage))
-    
-# ACHIEVEMENT BADGE COLOURS
-if percentage >= 90:
-    badge_title = "🏆 Gold Achievement Badge"
-    badge_bg = "#FFF3CD"
-    badge_text = "#7A4B00"
 
-elif percentage >= 75:
-    badge_title = "🥈 Silver Achievement Badge"
-    badge_bg = "#E3F2FD"
-    badge_text = "#0D47A1"
-
-elif percentage >= 60:
-    badge_title = "🥉 Bronze Achievement Badge"
-    badge_bg = "#FCE8D5"
-    badge_text = "#713F12"
-
-else:
-    badge_title = "🎯 Practice Badge - Keep Improving!"
-    badge_bg = "#FCE4EC"
-    badge_text = "#880E4F"
-
-
-# DISPLAY ACHIEVEMENT BADGE
-st.markdown(
-    f"""
-    <div style="
-        background-color: {badge_bg};
-        color: {badge_text};
-        padding: 16px;
-        border-radius: 12px;
-        text-align: center;
-        font-size: 22px;
-        font-weight: bold;
-        border: 2px solid {badge_text};
-    ">
-        {badge_title}
-    </div>
-    """,
-    unsafe_allow_html=True
-)
-
-# SCORE SAVING MESSAGE
-st.markdown(
-    """
-    <div style="color:#065F46; background:#D1FAE5;
-    padding:12px; border-radius:8px; font-weight:bold;">
-    Your quiz score has been saved successfully! 📚
-    </div>
-    """,
-    unsafe_allow_html=True
-)
-
-# SCORE DETAILS
-st.markdown(
-    f"""
-    <div style="color:#123B5D; background:#EAF4FB;
-    padding:14px; border-radius:8px; margin-top:10px;">
-    <p style="color:#123B5D;"><b>Correct answers:</b> {sum(1 for i, q in enumerate(questions) if answers[i] == q[1][q[2]])}/10</p>
-    <p style="color:#B42318;"><b>Incorrect answers:</b> {sum(1 for i, q in enumerate(questions) if answers[i] != q[1][q[2]])}</p>
-    </div>
-    """,
-    unsafe_allow_html=True
-)
-
-# PERFORMANCE FEEDBACK
-if percentage >= 90:
-    feedback = "Excellent performance! Keep up the great work."
-    feedback_bg = "#D1FAE5"
-    feedback_text = "#065F46"
-
-elif percentage >= 75:
-    feedback = "Very good! Continue practising to improve further."
-    feedback_bg = "#DBEAFE"
-    feedback_text = "#1E40AF"
-
-elif percentage >= 60:
-    feedback = "Good effort! Revise the incorrect answers to improve."
-    feedback_bg = "#FEF3C7"
-    feedback_text = "#92400E"
-
-else:
-    feedback = "More practice is needed. Review the explanations and try again."
-    feedback_bg = "#FCE4EC"
-    feedback_text = "#880E4F"
-
-st.markdown(
-    f"""
-    <div style="background:{feedback_bg}; color:{feedback_text};
-    padding:14px; border-radius:8px; font-weight:bold;">
-        {feedback}
-    </div>
-    """,
-    unsafe_allow_html=True
-)
-
-# ANSWER REVIEW HEADING
-st.markdown(
-    """
-    <h3 style="color:#FFD166;">
-        📖 Answer Review
-    </h3>
-    """,
-    unsafe_allow_html=True
-)
-# TOPIC REVISION MESSAGE
-st.markdown(
-    """
-    <div style="
-        background-color:#EAF4FB;
-        color:#123B5D;
-        padding:12px;
-        border-radius:8px;
-        font-weight:bold;
-        margin-bottom:15px;">
-        Keep practising and revise this topic:
-        1. About Pharmacovigilance.
-    </div>
-    """,
-    unsafe_allow_html=True
-)
-
-# ANSWER REVIEW
-for i, q in enumerate(questions):
-
-    correct_answer = q[1][q[2]]
+    topic = st.selectbox(
+        "Select a Pharmacovigilance Topic",
+        list(topics.keys()),
+        key="pv_learning_topic"
+    )
 
     st.markdown(
-        f"""
-        <div style="color:#123B5D; font-weight:bold;">
-            Question {i + 1}: {q[0]}
+        """
+        <div style="
+            background:#EAF4FB;
+            color:#123B5D;
+            padding:12px;
+            border-radius:8px;
+            font-weight:bold;
+        ">
+            Study the topic below and complete the knowledge assessment.
         </div>
         """,
         unsafe_allow_html=True
     )
 
-    with st.expander("View Answer and Explanation"):
+    st.markdown(topics[topic])
 
-        st.markdown(
-            f"<p style='color:#075985;'><b>Your answer:</b> {answers[i]}</p>",
-            unsafe_allow_html=True
+    st.divider()
+
+    # ------------------------------------------
+    # PHARMACOVIGILANCE LEARNING CENTRE QUIZ
+    # ------------------------------------------
+
+    today = pd.Timestamp.now(
+        tz="Asia/Kolkata"
+    ).date().isoformat()
+
+    questions = quiz_data[topic]
+
+    st.subheader("📝 Knowledge Assessment")
+
+    st.write(f"Number of questions: {len(questions)}")
+    st.write(f"Maximum marks: {len(questions)}")
+
+    attempt_key = f"pv_quiz_attempt_{topic}"
+    result_key = f"pv_quiz_result_{topic}"
+
+    quiz_attempt = st.session_state.get(attempt_key, 0)
+
+    with st.form(f"pv_quiz_form_{quiz_attempt}"):
+
+        student_name = st.text_input(
+            "Enter Your Name",
+            max_chars=80,
+            placeholder="Enter your full name",
+            key=f"pv_student_name_{quiz_attempt}"
         )
 
-        st.markdown(
-            f"<p style='color:#166534;'><b>Correct answer:</b> {correct_answer}</p>",
-            unsafe_allow_html=True
+        st.divider()
+
+        answers = []
+
+        for i, q in enumerate(questions):
+
+            st.markdown(f"**Q{i + 1}. {q[0]}**")
+
+            selected = st.radio(
+                "Choose your answer:",
+                q[1],
+                index=None,
+                key=f"pv_answer_{quiz_attempt}_{i}",
+                label_visibility="collapsed"
+            )
+
+            answers.append(selected)
+            st.divider()
+
+        submitted = st.form_submit_button(
+            "Submit Quiz",
+            use_container_width=True
         )
+
+    # ------------------------------------------
+    # PROCESS QUIZ SUBMISSION
+    # ------------------------------------------
+
+    if submitted:
+
+        if not student_name.strip():
+
+            st.warning("Please enter your name before submitting.")
+
+        elif any(answer is None for answer in answers):
+
+            st.warning(
+                f"Please answer all {len(questions)} questions."
+            )
+
+        else:
+
+            total_questions = len(questions)
+
+            correct_count = sum(
+                answers[i] == q[1][q[2]]
+                for i, q in enumerate(questions)
+            )
+
+            incorrect_count = total_questions - correct_count
+            score = correct_count
+            percentage = (score / total_questions) * 100
+
+            if percentage >= 90:
+                grade = "A+"
+                achievement = "Gold"
+            elif percentage >= 80:
+                grade = "A"
+                achievement = "Silver"
+            elif percentage >= 75:
+                grade = "B"
+                achievement = "Silver"
+            elif percentage >= 70:
+                grade = "B"
+                achievement = "Bronze"
+            elif percentage >= 60:
+                grade = "C"
+                achievement = "Bronze"
+            else:
+                grade = "Needs Improvement"
+                achievement = "Practice"
+
+            save_success = False
+            save_error = ""
+
+            try:
+
+                supabase.table("daily_quiz_scores").insert({
+                    "student_name": student_name.strip(),
+                    "score": int(score),
+                    "percentage": float(percentage),
+                    "achievement": achievement,
+                    "quiz_date": today
+                }).execute()
+
+                save_success = True
+
+            except Exception as e:
+
+                save_error = str(e)
+
+            st.session_state[result_key] = {
+                "attempt": quiz_attempt,
+                "student_name": student_name.strip(),
+                "answers": answers,
+                "score": score,
+                "total_questions": total_questions,
+                "percentage": percentage,
+                "correct_count": correct_count,
+                "incorrect_count": incorrect_count,
+                "grade": grade,
+                "achievement": achievement,
+                "save_success": save_success,
+                "save_error": save_error
+            }
+
+    # ------------------------------------------
+    # DISPLAY RESULTS
+    # ------------------------------------------
+
+    result = st.session_state.get(result_key)
+
+    if result and result["attempt"] == quiz_attempt:
+
+        score = result["score"]
+        percentage = result["percentage"]
+        achievement = result["achievement"]
+        saved_answers = result["answers"]
+
+        st.divider()
+        st.subheader("Your Quiz Result")
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.metric(
+                "Score",
+                f'{result["score"]}/{result["total_questions"]}'
+            )
+
+        with col2:
+            st.metric(
+                "Percentage",
+                f'{percentage:.1f}%'
+            )
+
+        st.metric(
+            "Performance Grade",
+            result["grade"]
+        )
+
+        st.progress(int(percentage))
+
+        # ------------------------------------------
+        # ACHIEVEMENT BADGES
+        # ------------------------------------------
+
+        badge_styles = {
+            "Gold": ("🏆 Gold Achievement Badge", "#FFF3CD", "#7A4B00"),
+            "Silver": ("🥈 Silver Achievement Badge", "#E3F2FD", "#0D47A1"),
+            "Bronze": ("🥉 Bronze Achievement Badge", "#E8F5E9", "#1B5E20"),
+            "Practice": ("🎯 Practice Badge - Keep Improving!", "#FCE4EC", "#880E4F")
+        }
+
+        badge_title, badge_bg, badge_text = badge_styles[achievement]
 
         st.markdown(
             f"""
             <div style="
-                background-color:#EAF4FB;
-                color:#123B5D;
-                padding:10px;
-                border-radius:8px;">
-                <b>Explanation:</b> {q[3]}
+                background:{badge_bg};
+                color:{badge_text};
+                padding:16px;
+                border-radius:12px;
+                text-align:center;
+                font-size:22px;
+                font-weight:bold;
+                border:2px solid {badge_text};
+            ">
+                {badge_title}
             </div>
             """,
             unsafe_allow_html=True
         )
 
-        if answers[i] == correct_answer:
+        # ------------------------------------------
+        # DATABASE SAVE STATUS
+        # ------------------------------------------
+
+        if result["save_success"]:
+
+            st.success("Your quiz score has been saved successfully!")
+
+        else:
+
+            st.error(
+                "Your result was calculated, but could not be saved "
+                "to the database."
+            )
+
+            st.caption(result["save_error"])
+
+        # ------------------------------------------
+        # SCORE DETAILS
+        # ------------------------------------------
+
+        st.markdown(
+            f"""
+            <div style="
+                background:#EAF4FB;
+                color:#123B5D;
+                padding:14px;
+                border-radius:8px;
+            ">
+                <p style="color:#123B5D;">
+                    <b>Correct answers:</b> {result["correct_count"]}
+                </p>
+                <p style="color:#B42318;">
+                    <b>Incorrect answers:</b> {result["incorrect_count"]}
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+        # ------------------------------------------
+        # PERFORMANCE FEEDBACK
+        # ------------------------------------------
+
+        if percentage >= 90:
+            feedback = "Excellent performance! Keep up the great work."
+            feedback_bg = "#D1FAE5"
+            feedback_text = "#065F46"
+
+        elif percentage >= 75:
+            feedback = "Very good! Continue practising to improve further."
+            feedback_bg = "#DBEAFE"
+            feedback_text = "#1E40AF"
+
+        elif percentage >= 60:
+            feedback = "Good effort! Revise the incorrect answers."
+            feedback_bg = "#FEF3C7"
+            feedback_text = "#92400E"
+
+        else:
+            feedback = "More practice is needed. Review the explanations and try again."
+            feedback_bg = "#FCE4EC"
+            feedback_text = "#880E4F"
+
+        st.markdown(
+            f"""
+            <div style="
+                background:{feedback_bg};
+                color:{feedback_text};
+                padding:14px;
+                border-radius:8px;
+                font-weight:bold;
+            ">
+                {feedback}
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+        # ------------------------------------------
+        # ANSWER REVIEW
+        # ------------------------------------------
+
+        st.markdown(
+            """
+            <h3 style="color:#075985;">📖 Answer Review</h3>
+            """,
+            unsafe_allow_html=True
+        )
+
+        for i, q in enumerate(questions):
+
+            correct_answer = q[1][q[2]]
 
             st.markdown(
-                """
-                <div style="
-                    background-color:#D1FAE5;
-                    color:#065F46;
-                    padding:10px;
-                    border-radius:8px;
-                    font-weight:bold;">
-                    ✓ Correct answer
+                f"""
+                <div style="color:#123B5D;font-weight:bold;">
+                    Question {i + 1}: {html.escape(str(q[0]))}
                 </div>
                 """,
                 unsafe_allow_html=True
             )
 
-        else:
+            with st.expander("View Answer and Explanation"):
 
-            st.markdown(
-                """
-                <div style="
-                    background-color:#FCE4EC;
-                    color:#880E4F;
-                    padding:10px;
-                    border-radius:8px;
-                    font-weight:bold;">
-                    ✗ Incorrect answer
-                </div>
-                """,
-                unsafe_allow_html=True
-            ) 
-            
-# RETAKE QUIZ
-if st.button("Retake Quiz", use_container_width=True):
-    st.session_state[attempt_key] = quiz_attempt + 1
-    st.rerun()
-    
-    st.rerun()
-    
+                st.markdown(
+                    f"""
+                    <p style="color:#075985;">
+                        <b>Your answer:</b>
+                        {html.escape(str(saved_answers[i]))}
+                    </p>
+                    """,
+                    unsafe_allow_html=True
+                )
+
+                st.markdown(
+                    f"""
+                    <p style="color:#166534;">
+                        <b>Correct answer:</b>
+                        {html.escape(str(correct_answer))}
+                    </p>
+                    """,
+                    unsafe_allow_html=True
+                )
+
+                st.markdown(
+                    f"""
+                    <div style="
+                        background:#EAF4FB;
+                        color:#123B5D;
+                        padding:10px;
+                        border-radius:8px;
+                    ">
+                        <b>Explanation:</b>
+                        {html.escape(str(q[3]))}
+                    </div>
+                    """,
+                    unsafe_allow_html=True
+                )
+
+                if saved_answers[i] == correct_answer:
+
+                    st.success("✓ Correct answer")
+
+                else:
+
+                    st.error("✗ Incorrect answer")
+
+        # ------------------------------------------
+        # RETAKE QUIZ
+        # ------------------------------------------
+
+        if st.button(
+            "Retake Quiz",
+            use_container_width=True,
+            key=f"pv_retake_{quiz_attempt}"
+        ):
+
+            st.session_state[attempt_key] = quiz_attempt + 1
+            st.session_state.pop(result_key, None)
+            st.rerun()
+
     # ------------------------------------------
     # EDUCATIONAL DISCLAIMER
     # ------------------------------------------
-    
+
     st.markdown(
-        '<div style="background-color:#E3F2FD;color:#0D47A1;'
-        'padding:12px 16px;border-radius:8px;font-size:14px;'
-        'font-weight:600;border-left:4px solid #1565C0;">'
-        'Educational content for pharmacy students and healthcare professionals. '
-        'Refer to current official guidelines and regulatory documents for professional practice.'
-        '</div>',
+        """
+        <div style="
+            background:#E3F2FD;
+            color:#0D47A1;
+            padding:12px 16px;
+            border-radius:8px;
+            font-size:14px;
+            font-weight:600;
+            border-left:4px solid #1565C0;
+        ">
+            Educational content for pharmacy students and healthcare
+            professionals. Refer to current official guidelines and
+            regulatory documents for professional practice.
+        </div>
+        """,
         unsafe_allow_html=True
     )
-    
+
     # ------------------------------------------
     # DAILY STUDENT LEADERBOARD
     # ------------------------------------------
-    
+
     st.divider()
-    
     st.subheader("🏆 Daily Student Leaderboard")
-    
+
     st.caption(
         f"Leaderboard date: {today} (Indian Standard Time)"
     )
-    
+
     try:
-    
+
         response = (
             supabase.table("daily_quiz_scores")
             .select(
-                "user_id, student_name, score, percentage, "
-                "achievement, created_at"
+                "student_name, score, percentage, achievement, created_at"
             )
             .eq("quiz_date", today)
             .order("score", desc=True)
             .order("created_at")
             .execute()
         )
-    
+
         leaderboard_data = response.data or []
-    
+
         top_students = []
         seen_students = set()
-    
+
         for student in leaderboard_data:
-    
-            student_id = student.get("user_id")
-    
-            # Use authenticated user ID for identifying students
-            if student_id:
-                student_key = str(student_id)
-            else:
-                student_key = (
-                    student.get("student_name", "")
-                    .strip()
-                    .casefold()
-                )
-    
+
+            student_key = (
+                str(student.get("student_name", "")).strip().casefold()
+            )
+
             if not student_key:
                 continue
-    
+
             if student_key not in seen_students:
-    
+
                 seen_students.add(student_key)
                 top_students.append(student)
-    
+
             if len(top_students) >= 10:
                 break
-    
-        if top_students:
-    
-            leaderboard_df = pd.DataFrame(top_students)
-    
-            leaderboard_df.insert(
-                0,
-                "Rank",
-                range(1, len(leaderboard_df) + 1)
-            )
-    
-            leaderboard_df = leaderboard_df.rename(
-                columns={
-                    "student_name": "Student Name",
-                    "score": "Score",
-                    "percentage": "Percentage",
-                    "achievement": "Achievement"
-                }
-            )
-    
-            leaderboard_df["Percentage"] = (
-                leaderboard_df["Percentage"].map(
-                    lambda x: f"{float(x):.1f}%"
-                )
-            )
-    
-            st.dataframe(
-                leaderboard_df[
-                    [
-                        "Rank",
-                        "Student Name",
-                        "Score",
-                        "Percentage",
-                        "Achievement"
-                    ]
-                ],
-                use_container_width=True,
-                hide_index=True
-            )
-    
-        else:
-    
-            st.info(
-                "No quiz scores submitted today. "
-                "Be the first to participate!"
-            )
-    
-    except Exception:
-    
-        st.warning(
-            "Leaderboard is temporarily unavailable. "
-            "Please try again later."
-        )
 
+        if top_students:
+
+            leaderboard_rows = ""
+
+            for rank, student in enumerate(top_students, start=1):
+
+                name = html.escape(
+                    str(student.get("student_name", ""))
+                )
+
+                score_value = html.escape(
+                    str(student.get("score", ""))
+                )
+
+                try:
+                    percentage_value = (
+                        f'{float(student.get("percentage", 0)):.1f}%'
+                    )
+                except (TypeError, ValueError):
+                    percentage_value = "—"
+
+                achievement_value = html.escape(
+                    str(student.get("achievement", ""))
+                )
+
+                leaderboard_rows += f"""
+                    <tr>
+                        <td>{rank}</td>
+                        <td>{name}</td>
+                        <td>{score_value}</td>
+                        <td>{percentage_value}</td>
+                        <td>{achievement_value}</td>
+                    </tr>
+                """
+
+            st.markdown(
+                f"""
+                <div style="overflow-x:auto;">
+                    <table style="
+                        width:100%;
+                        border-collapse:collapse;
+                        background:#FFFFFF;
+                        color:#123B5D;
+                        font-size:14px;
+                    ">
+                        <thead>
+                            <tr style="background:#123B5D;color:#FFFFFF;">
+                                <th style="padding:10px;">Rank</th>
+                                <th style="padding:10px;text-align:left;">Student Name</th>
+                                <th style="padding:10px;">Score</th>
+                                <th style="padding:10px;">Percentage</th>
+                                <th style="padding:10px;">Achievement</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {leaderboard_rows}
+                        </tbody>
+                    </table>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+
+        else:
+
+            st.info(
+                "No quiz scores submitted today. Be the first to participate!"
+            )
+
+    except Exception as e:
+
+        st.error("Leaderboard is temporarily unavailable.")
+        st.caption(f"Database message: {str(e)}")
+
+# ------------------------------------------
+# END OF PHARMACOVIGILANCE LEARNING CENTRE
+# NEXT PAGE: ADR SIGNAL EXPLORER
+# ------------------------------------------
 elif page == "🧬 ADR Signal Explorer":
     adr_signal_explorer(drugs)
     
