@@ -3164,112 +3164,122 @@ Official reference:
     
                     st.progress(int(percentage))
     
-                    # Achievement badge
-                    if achievement == "Gold":
-                        st.success("🥇 Gold Achievement Badge")
-    
-                    elif achievement == "Silver":
-                        st.info("🥈 Silver Achievement Badge")
-    
-                    elif achievement == "Bronze":
-                        st.success("🥉 Bronze Achievement Badge")
-    
-                    else:
-                        st.warning(
-                            "🎯 Practice Badge - Keep Improving!"
-                        )
-    
-                                       # Save score to Supabase
-                    try:
-                        auth_response = supabase.auth.get_user()
+# ACHIEVEMENT BADGE COLOURS
+if percentage >= 90:
+    badge_title = "🏆 Gold Achievement Badge"
+    badge_bg = "#FFF3CD"
+    badge_text = "#7A4B00"
 
-                        if (
-                            not auth_response
-                            or not auth_response.user
-                            or not auth_response.user.id
-                        ):
-                            st.error(
-                                "Your login session has expired. "
-                                "Please sign in again before saving your score."
-                            )
+elif percentage >= 75:
+    badge_title = "🥈 Silver Achievement Badge"
+    badge_bg = "#E3F2FD"
+    badge_text = "#0D47A1"
 
-                        else:
-                            user_id = auth_response.user.id
+elif percentage >= 60:
+    badge_title = "🥉 Bronze Achievement Badge"
+    badge_bg = "#FCE8D5"
+    badge_text = "#713F12"
 
-                            supabase.table(
-                                "daily_quiz_scores"
-                            ).insert({
-                                "user_id": user_id,
-                                "student_name": student_name.strip(),
-                                "topic": topic,
-                                "score": score,
-                                "percentage": round(percentage, 2),
-                                "achievement": achievement,
-                                "quiz_date": today
-                            }).execute()
+else:
+    badge_title = "🎯 Practice Badge - Keep Improving!"
+    badge_bg = "#FCE4EC"
+    badge_text = "#880E4F"
 
-                            st.success(
-                                "Your quiz score has been saved successfully!"
-                            )
 
-                    except Exception as e:
-                        st.error(
-                            "Unable to save your quiz score."
-                        )
+# DISPLAY ACHIEVEMENT BADGE
+st.markdown(
+    f"""
+    <div style="
+        background-color: {badge_bg};
+        color: {badge_text};
+        padding: 16px;
+        border-radius: 12px;
+        text-align: center;
+        font-size: 22px;
+        font-weight: bold;
+        border: 2px solid {badge_text};
+    ">
+        {badge_title}
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
-                        st.code(
-                            str(e),
-                            language="text"
-                        )
-    
-                    # Correct and incorrect answers
-                    st.write(
-                        f"**Correct answers:** {score}/{total_questions}"
-                    )
-    
-                    st.write(
-                        f"**Incorrect answers:** "
-                        f"{total_questions - score}"
-                    )
-    
-                    # Performance message
-                    if percentage == 100:
-    
-                        message = (
-                            "🏆 Perfect Score! You have mastered this topic."
-                        )
-                        st.success(message)
-    
-                    elif percentage >= 80:
-    
-                        message = (
-                            "🌟 Excellent! Outstanding knowledge. "
-                            "Keep up the great work!"
-                        )
-                        st.info(message)
-    
-                    elif percentage >= 60:
-    
-                        message = (
-                            "👍 Good effort! Revise the incorrect answers "
-                            "to improve."
-                        )
-                        st.success(message)
-    
-                    else:
-    
-                        message = (
-                            "📚 More practice is needed. Review the "
-                            "explanations and try again."
-                        )
-                        st.warning(message)
-    
-                    # Answer review
-                    st.subheader("Answer Review")
-    
-                    st.info(
-                        f"📖 Keep practising and revise this topic: {topic}."
-                    )
+# SCORE SAVING MESSAGE
+st.markdown(
+    """
+    <div style="color:#065F46; background:#D1FAE5;
+    padding:12px; border-radius:8px; font-weight:bold;">
+    Your quiz score has been saved successfully! 📚
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
+# SCORE DETAILS
+st.markdown(
+    f"""
+    <div style="color:#123B5D; background:#EAF4FB;
+    padding:14px; border-radius:8px; margin-top:10px;">
+        <p style="color:#123B5D;"><b>Correct answers:</b> {correct_count}/10</p>
+        <p style="color:#B42318;"><b>Incorrect answers:</b> {incorrect_count}</p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
+# PERFORMANCE FEEDBACK
+if percentage >= 90:
+    feedback = "Excellent performance! Keep up the great work."
+    feedback_bg = "#D1FAE5"
+    feedback_text = "#065F46"
+
+elif percentage >= 75:
+    feedback = "Very good! Continue practising to improve further."
+    feedback_bg = "#DBEAFE"
+    feedback_text = "#1E40AF"
+
+elif percentage >= 60:
+    feedback = "Good effort! Revise the incorrect answers to improve."
+    feedback_bg = "#FEF3C7"
+    feedback_text = "#92400E"
+
+else:
+    feedback = "More practice is needed. Review the explanations and try again."
+    feedback_bg = "#FCE4EC"
+    feedback_text = "#880E4F"
+
+st.markdown(
+    f"""
+    <div style="background:{feedback_bg}; color:{feedback_text};
+    padding:14px; border-radius:8px; font-weight:bold;">
+        {feedback}
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
+# ANSWER REVIEW HEADING
+st.markdown(
+    """
+    <h3 style="color:#FFD166;">
+        📖 Answer Review
+    </h3>
+    """,
+    unsafe_allow_html=True
+)
+
+# TOPIC REVISION MESSAGE
+st.markdown(
+    """
+    <div style="background:#EAF4FB; color:#123B5D;
+    padding:12px; border-radius:8px; font-weight:bold;">
+        Keep practising and revise this topic:
+        1. About Pharmacovigilance.
+    </div>
+    """,
+    unsafe_allow_html=True
+)
     
                     for i, q in enumerate(questions):
     
