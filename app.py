@@ -241,7 +241,25 @@ section[data-testid="stSidebar"] * {
         font-size: 11px !important;
     }
 }
+/* QUIZ RESULT VISIBILITY FIX */
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] div,
+div[data-testid="stAlert"] span {
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+}
 
+div[data-testid="stMarkdownContainer"] h3 {
+    color: #FFD166 !important;
+}
+
+div[data-testid="stMarkdownContainer"] p {
+    color: #FFFFFF !important;
+}
+
+div[data-testid="stMarkdownContainer"] strong {
+    color: #FFD166 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
