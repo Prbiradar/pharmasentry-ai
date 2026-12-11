@@ -3335,7 +3335,26 @@ and regulations.
 
     leaderboard_data = []
 
+    # Prepare leaderboard data safely
+    top_students = []
+
+    try:
+        leaderboard_response = (
+            supabase.table("daily_quiz_scores")
+            .select("*")
+            .order("percentage", desc=True)
+            .limit(10)
+            .execute()
+        )
+
+        top_students = leaderboard_response.data or []
+
+    except Exception as e:
+        st.warning("Unable to load the quiz leaderboard.")
+        st.error(str(e))
+
     if top_students:
+        leaderboard_data = []
 
         for rank, student in enumerate(top_students, start=1):
 
@@ -3344,7 +3363,6 @@ and regulations.
                     student.get("percentage", 0) or 0
                 )
                 percentage_text = f"{percentage:.1f}%"
-
             except (TypeError, ValueError):
                 percentage_text = "0.0%"
 
