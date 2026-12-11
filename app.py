@@ -3357,19 +3357,19 @@ if top_students:
                 student.get("achievement", "")
             )
         })
+    
+            leaderboard_df = pd.DataFrame(leaderboard_data)
 
-    leaderboard_df = pd.DataFrame(leaderboard_data)
+            st.dataframe(
+                leaderboard_df,
+                use_container_width=True,
+                hide_index=True
+            )
 
-    st.dataframe(
-        leaderboard_df,
-        use_container_width=True,
-        hide_index=True
-    )
-
-else:
-    st.info(
-        "No quiz scores are available for today's leaderboard."
-    )
+        else:
+            st.info(
+                "No quiz scores are available for today's leaderboard."
+            )
 
 # ------------------------------------------
 # END OF PHARMACOVIGILANCE LEARNING CENTRE
@@ -3378,7 +3378,7 @@ else:
 
 elif page == "🧬 ADR Signal Explorer":
     adr_signal_explorer(drugs)
-    
+
 elif page == "Research Dashboard":
 
     st.header("📊 Research Dashboard")
