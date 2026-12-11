@@ -3355,15 +3355,12 @@ and regulations.
             leaderboard_data = []
 
             for rank, student in enumerate(top_students, start=1):
+         
+try:
+    if top_students:
+        leaderboard_data = []
 
-                try:
-                    percentage = float(
-                        student.get("percentage", 0)
-                    )
-                    percentage_text = f"{percentage:.1f}%"
-                except (TypeError, ValueError):
-                    percentage_text = "—"
-
+        for rank, student in enumerate(top_students, start=1):
             leaderboard_data.append({
                 "Rank": rank,
                 "Student Name": str(
@@ -3390,7 +3387,7 @@ and regulations.
         )
 
 except Exception as e:
-    st.error("Quiz score could not be saved.")
+    st.error("Quiz leaderboard could not be displayed.")
     st.exception(e)
 
 # ------------------------------------------
