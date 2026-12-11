@@ -3326,50 +3326,50 @@ and regulations.
         """,
         unsafe_allow_html=True
     )
-    
-        # DAILY QUIZ LEADERBOARD
+      
+# DAILY QUIZ LEADERBOARD
 
-        st.subheader("🏆 Daily Quiz Leaderboard")
+st.subheader("🏆 Daily Quiz Leaderboard")
 
-        leaderboard_data = []
+leaderboard_data = []
 
-        if top_students:
+if top_students:
 
-            for rank, student in enumerate(top_students, start=1):
+    for rank, student in enumerate(top_students, start=1):
 
-                try:
-                    percentage = float(
-                        student.get("percentage", 0) or 0
-                    )
-                    percentage_text = f"{percentage:.1f}%"
-
-                except (TypeError, ValueError):
-                    percentage_text = "0.0%"
-
-                leaderboard_data.append({
-                    "Rank": rank,
-                    "Student Name": str(
-                        student.get("student_name", "")
-                    ),
-                    "Score": student.get("score", 0),
-                    "Percentage": percentage_text,
-                    "Achievement": str(
-                        student.get("achievement", "")
-                    )
-                })
-
-            leaderboard_df = pd.DataFrame(leaderboard_data)
-
-            st.dataframe(
-                leaderboard_df,
-                use_container_width=True,
-                hide_index=True
+        try:
+            percentage = float(
+                student.get("percentage", 0) or 0
             )
+            percentage_text = f"{percentage:.1f}%"
 
-        else:
-            st.info(
-                "No quiz scores are available for today's leaderboard."
+        except (TypeError, ValueError):
+            percentage_text = "0.0%"
+
+        leaderboard_data.append({
+            "Rank": rank,
+            "Student Name": str(
+                student.get("student_name", "")
+            ),
+            "Score": student.get("score", 0),
+            "Percentage": percentage_text,
+            "Achievement": str(
+                student.get("achievement", "")
             )
+        })
+
+    leaderboard_df = pd.DataFrame(leaderboard_data)
+
+    st.dataframe(
+        leaderboard_df,
+        use_container_width=True,
+        hide_index=True
+    )
+
+else:
+    st.info(
+        "No quiz scores are available for today's leaderboard."
+    )
 
         except Exception as e:
             st.error("Quiz leaderboard could not be displayed.")
