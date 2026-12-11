@@ -3326,50 +3326,52 @@ and regulations.
         """,
         unsafe_allow_html=True
     )
-      
-# DAILY QUIZ LEADERBOARD
+     
+    # ==========================================
+    # DAILY QUIZ LEADERBOARD
+    # ==========================================
 
-st.subheader("🏆 Daily Quiz Leaderboard")
+    st.subheader("🏆 Daily Quiz Leaderboard")
 
-leaderboard_data = []
+    leaderboard_data = []
 
-if top_students:
+    if top_students:
 
-    for rank, student in enumerate(top_students, start=1):
+        for rank, student in enumerate(top_students, start=1):
 
-        try:
-            percentage = float(
-                student.get("percentage", 0) or 0
-            )
-            percentage_text = f"{percentage:.1f}%"
+            try:
+                percentage = float(
+                    student.get("percentage", 0) or 0
+                )
+                percentage_text = f"{percentage:.1f}%"
 
-        except (TypeError, ValueError):
-            percentage_text = "0.0%"
+            except (TypeError, ValueError):
+                percentage_text = "0.0%"
 
-        leaderboard_data.append({
-            "Rank": rank,
-            "Student Name": str(
-                student.get("student_name", "")
-            ),
-            "Score": student.get("score", 0),
-            "Percentage": percentage_text,
-            "Achievement": str(
-                student.get("achievement", "")
-            )
-        })
-    
-            leaderboard_df = pd.DataFrame(leaderboard_data)
+            leaderboard_data.append({
+                "Rank": rank,
+                "Student Name": str(
+                    student.get("student_name", "")
+                ),
+                "Score": student.get("score", 0),
+                "Percentage": percentage_text,
+                "Achievement": str(
+                    student.get("achievement", "")
+                )
+            })
 
-            st.dataframe(
-                leaderboard_df,
-                use_container_width=True,
-                hide_index=True
-            )
+        leaderboard_df = pd.DataFrame(leaderboard_data)
 
-        else:
-            st.info(
-                "No quiz scores are available for today's leaderboard."
-            )
+        st.dataframe(
+            leaderboard_df,
+            use_container_width=True,
+            hide_index=True
+        )
+
+    else:
+        st.info(
+            "No quiz scores are available for today's leaderboard."
+        )
 
 # ------------------------------------------
 # END OF PHARMACOVIGILANCE LEARNING CENTRE
@@ -3380,7 +3382,6 @@ elif page == "🧬 ADR Signal Explorer":
     adr_signal_explorer(drugs)
 
 elif page == "Research Dashboard":
-
     st.header("📊 Research Dashboard")
 
     if not drugs.empty:
