@@ -3326,73 +3326,50 @@ and regulations.
         """,
         unsafe_allow_html=True
     )
+    
+        # DAILY QUIZ LEADERBOARD
 
-    # ------------------------------------------
-    # DAILY STUDENT LEADERBOARD
-    # ------------------------------------------
+        st.subheader("🏆 Daily Quiz Leaderboard")
 
-    st.divider()
-   
-    st.subheader("🏆 Daily Student Leaderboard")
-
-    st.caption(f"Leaderboard date: {today} (Indian Standard Time)")
-
-    try:
-        leaderboard_response = (
-            supabase.table("daily_quiz_scores")
-            .select(
-                "student_name, score, percentage, achievement"
-            )
-            .eq("quiz_date", today)
-            .order("score", desc=True)
-            .execute()
-        )
-
-        top_students = leaderboard_response.data or []
+        leaderboard_data = []
 
         if top_students:
 
-            leaderboard_data = []
-
             for rank, student in enumerate(top_students, start=1):
-   
-        try:
-            if top_students:
-                leaderboard_data = []
 
-                for rank, student in enumerate(top_students, start=1):
+                try:
+                    percentage = float(
+                        student.get("percentage", 0) or 0
+                    )
+                    percentage_text = f"{percentage:.1f}%"
 
-                    try:
-                        percentage_text = (
-                            f'{float(student.get("percentage", 0)):.1f}%'
-                        )
-                    except (TypeError, ValueError):
-                        percentage_text = "0.0%"
+                except (TypeError, ValueError):
+                    percentage_text = "0.0%"
 
-                    leaderboard_data.append({
-                        "Rank": rank,
-                        "Student Name": str(
-                            student.get("student_name", "")
-                        ),
-                        "Score": student.get("score", 0),
-                        "Percentage": percentage_text,
-                        "Achievement": str(
-                            student.get("achievement", "")
-                        )
-                    })
+                leaderboard_data.append({
+                    "Rank": rank,
+                    "Student Name": str(
+                        student.get("student_name", "")
+                    ),
+                    "Score": student.get("score", 0),
+                    "Percentage": percentage_text,
+                    "Achievement": str(
+                        student.get("achievement", "")
+                    )
+                })
 
-                leaderboard_df = pd.DataFrame(leaderboard_data)
+            leaderboard_df = pd.DataFrame(leaderboard_data)
 
-                st.dataframe(
-                    leaderboard_df,
-                    use_container_width=True,
-                    hide_index=True
-                )
+            st.dataframe(
+                leaderboard_df,
+                use_container_width=True,
+                hide_index=True
+            )
 
-            else:
-                st.info(
-                    "No quiz scores are available for today's leaderboard."
-                )
+        else:
+            st.info(
+                "No quiz scores are available for today's leaderboard."
+            )
 
         except Exception as e:
             st.error("Quiz leaderboard could not be displayed.")
