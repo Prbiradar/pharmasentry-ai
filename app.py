@@ -3355,31 +3355,33 @@ and regulations.
             leaderboard_data = []
 
             for rank, student in enumerate(top_students, start=1):
-         
-try:
-    if top_students:
-        leaderboard_data = []
 
-        for rank, student in enumerate(top_students, start=1):
-            leaderboard_data.append({
-                "Rank": rank,
-                "Student Name": str(
-                    student.get("student_name", "")
-                ),
-                "Score": student.get("score", 0),
-                "Percentage": percentage_text,
-                "Achievement": str(
-                    student.get("achievement", "")
-                )
-            })
+                try:
+                    percentage_text = (
+                        f'{float(student.get("percentage", 0)):.1f}%'
+                    )
+                except (TypeError, ValueError):
+                    percentage_text = "0.0%"
 
-        leaderboard_df = pd.DataFrame(leaderboard_data)
+                leaderboard_data.append({
+                    "Rank": rank,
+                    "Student Name": str(
+                        student.get("student_name", "")
+                    ),
+                    "Score": student.get("score", 0),
+                    "Percentage": percentage_text,
+                    "Achievement": str(
+                        student.get("achievement", "")
+                    )
+                })
 
-        st.dataframe(
-            leaderboard_df,
-            use_container_width=True,
-            hide_index=True
-        )
+            leaderboard_df = pd.DataFrame(leaderboard_data)
+
+            st.dataframe(
+                leaderboard_df,
+                use_container_width=True,
+                hide_index=True
+            )
 
     else:
         st.info(
