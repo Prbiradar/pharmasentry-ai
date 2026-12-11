@@ -3375,6 +3375,7 @@ else:
 # END OF PHARMACOVIGILANCE LEARNING CENTRE
 # NEXT PAGE: ADR SIGNAL EXPLORER
 # ------------------------------------------
+
 elif page == "🧬 ADR Signal Explorer":
     adr_signal_explorer(drugs)
     
