@@ -3364,32 +3364,32 @@ and regulations.
                 except (TypeError, ValueError):
                     percentage_text = "—"
 
-                leaderboard_data.append({
-                    "Rank": rank,
-                    "Student Name": str(
-                        student.get("student_name", "")
-                    ),
-                    "Score": student.get("score", 0),
-                    "Percentage": percentage_text,
-                    "Achievement": str(
-                        student.get("achievement", "")
-                    )
-                })
+            leaderboard_data.append({
+                "Rank": rank,
+                "Student Name": str(
+                    student.get("student_name", "")
+                ),
+                "Score": student.get("score", 0),
+                "Percentage": percentage_text,
+                "Achievement": str(
+                    student.get("achievement", "")
+                )
+            })
 
-            leaderboard_df = pd.DataFrame(leaderboard_data)
+        leaderboard_df = pd.DataFrame(leaderboard_data)
 
-            st.dataframe(
-                leaderboard_df,
-                use_container_width=True,
-                hide_index=True
-            )
+        st.dataframe(
+            leaderboard_df,
+            use_container_width=True,
+            hide_index=True
+        )
 
-        else:
-            st.info(
-                "No quiz scores are available for today's leaderboard."
-            )
+    else:
+        st.info(
+            "No quiz scores are available for today's leaderboard."
+        )
 
-                except Exception as e:
+except Exception as e:
     st.error("Quiz score could not be saved.")
     st.exception(e)
 
