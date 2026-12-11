@@ -3371,10 +3371,6 @@ else:
         "No quiz scores are available for today's leaderboard."
     )
 
-        except Exception as e:
-            st.error("Quiz leaderboard could not be displayed.")
-            st.exception(e)
-
 # ------------------------------------------
 # END OF PHARMACOVIGILANCE LEARNING CENTRE
 # NEXT PAGE: ADR SIGNAL EXPLORER
