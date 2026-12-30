@@ -3155,7 +3155,8 @@ and regulations.
             st.error(
                 "Your result was calculated, but could not be saved "
                 "to the database."
-            )
+            ) 
+            st.error(f"Actual database error: {result.get('save_error', 'Unknown error')}")
 
             st.caption(result["save_error"])
 
