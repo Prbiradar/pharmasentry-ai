@@ -3045,14 +3045,16 @@ and regulations.
 
             try:
 
-                supabase.table("daily_quiz_scores").insert({
-                    "student_name": student_name.strip(),
-                    "score": int(score),
-                    "percentage": float(percentage),
-                    "achievement": achievement,
-                    "quiz_date": today
-                }).execute()
-
+supabase.table("daily_quiz_scores").insert({
+    "user_id": st.session_state.user.id,
+    "student_name": student_name.strip(),
+    "topic": topic,
+    "score": int(score),
+    "percentage": float(percentage),
+    "achievement": achievement,
+    "quiz_date": today
+}).execute() 
+            
                 save_success = True
 
             except Exception as e:
